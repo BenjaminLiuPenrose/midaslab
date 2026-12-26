@@ -16,7 +16,7 @@ classification:
   msc2020: ["41A05"]
 sources:
   - title: "Chebyshev–Lagrange limit sets and the variants of an Erdős problem"
-    authors: ["Przemysław Chojecki"]
+    authors: ["Przemek Chojecki"]
     id: "https://www.ulam.ai/research/erdos1151.pdf"
     type: paper
     relationship: formalizes
