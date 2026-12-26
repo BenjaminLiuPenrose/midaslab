@@ -1,0 +1,81 @@
+version: "v0.4"
+project:
+  name: "Three obstructions for Chebyshev interpolation in Erdős problem 1151"
+  description: >-
+    For Lagrange interpolation of continuous real functions at the Chebyshev roots
+    on the closed interval from minus one to one, every node recurs in infinitely
+    many rows. This rules out an empty finite cluster set at zero. The domain of
+    points with a finite cluster value must be the whole interval if it is closed.
+    No one function can have exactly the two endpoints as its cluster set at every
+    point. The proofs use density of recurring nodes.
+  authors: ["Benjamin Liu"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["41A05"]
+sources:
+  - title: "Chebyshev–Lagrange limit sets and the variants of an Erdős problem"
+    authors: ["Przemysław Chojecki"]
+    id: "https://www.ulam.ai/research/erdos1151.pdf"
+    type: paper
+    relationship: formalizes
+    note: "Lemma 6.3 at zero, the closed-domain consequence of Theorem 7.1 and Proposition 7.2."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Erdős Problem 1151"
+    id: "https://www.erdosproblems.com/1151"
+    contributors:
+      - name: "Thomas Bloom"
+        role: editor
+    type: web discussion
+    relationship: background
+    note: "The evaluation point is ambiguous. The README distinguishes three readings."
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/12001"
+    relationship: adapts
+    note: "Standalone version of the three inline proofs at 92094f892f6820be1eb00b32c4be5e4715e03464, without the separate classification."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/3978"
+    relationship: builds-on
+    note: "The interpolation and cluster set definitions follow Allen Hart's conventions. His nonempty realization proof is outside this submission."
+  - id: "https://github.com/rolottr/erdos-1151-cluster-sets/tree/4d949636cb15c36f37688591bac86b4036d538cc"
+    relationship: independent
+    note: "Nicolas Fernando Martini formalized the same three conclusions earlier. Our argument uses a sequence of recurring nodes explicitly approximating each point."
+status:
+  scope: "Three obstructions only. No general fixed-point classification or existence result is submitted."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Codex wrote Lean proofs, ran Lean checks, compared prior work and prepared the standalone project."
+  notes: "Benjamin Liu selected the scope and directed the work. Codex carried out the formalization and verification."
+fidelity:
+  divergences: "The first theorem refutes the arbitrary prescribed-point reading with empty targets permitted. The domain theorem states only the closed-domain conclusion."
+review:
+  status: self-assessed
+  notes: "Lean builds and axiom checks by the authoring agent. No separate human review is claimed."
+alignment:
+  namespace: Erdos1151
+  statements:
+    - source: "Lemma 6.3, node at zero"
+      lean: Erdos1151.erdos_1151
+      module: Solution
+      status: proved
+      note: "Refutes the universal reading for the empty target at zero."
+    - source: "Theorem 7.1"
+      lean: Erdos1151.erdos_1151.variants.domain
+      module: Solution
+      status: proved
+      note: "Closed-domain conclusion."
+    - source: "Proposition 7.2"
+      lean: Erdos1151.erdos_1151.variants.simultaneous
+      module: Solution
+      status: proved
+      note: "One function for every point, with target {-1,1}."
+acknowledgements: "Lean, Mathlib, Formal Conjectures contributors and the authors credited in the README."
