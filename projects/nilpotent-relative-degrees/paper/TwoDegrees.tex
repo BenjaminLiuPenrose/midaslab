@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdfauthor={MidasLab},
+pdftitle={Relative subgroup commutativity degrees in finite nilpotent groups}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.14}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill PREPRINT \quad 1 JAN 2027 \quad \textbar \quad #1 / 03}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\all}{\mathcal L}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbf F_p}
+\newcommand{\done}{\hfill{\color{teal}$\square$}}
+\begin{document}
+
+\head{01}{Relative subgroup commutativity degrees\\in finite nilpotent groups}
+{\sffamily\large MidasLab research note\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proofs and formalization \enspace OpenAI Codex agents\par}
+
+Fix a finite group $G$. Choose a subgroup $X$ of $H\le G$ and a subgroup $Y$ of $G$ independently and uniformly. Can the probability of $XY=YX$ take exactly two values as $H$ varies?
+
+Write $\all(H)$ for the set of all subgroups of $H$, including $1$ and $H$, and $\ell(H)=|\all(H)|$. The \emph{relative subgroup commutativity degree} is
+\[
+  \sd(H,G)=
+  \frac{|\{(X,Y)\in \all(H)\times\all(G):XY=YX\}|}
+       {\ell(H)\ell(G)}.
+\]
+Here $XY=\{xy:x\in X,\ y\in Y\}$. We say that $X$ and $Y$ \emph{permute} when their two product sets coincide.
+
+\claim{\textbf{Theorem.} For every finite nilpotent group $G$,
+\[
+  \bigl|\{\,\sd(H,G):H\le G\,\}\bigr|\ne 2.
+\]
+If all subgroups permute in pairs, the only value is $1$. Otherwise at least three distinct values occur.}
+
+This answers \href{https://publi.math.unideb.hu/paper/2285/download/10_5486_PMD_2019_8290.pdf\#page=7}{Problem 2.7 of Lazorec and Tărnăuceanu [1]} in the negative. Problem 2.6 asks for a classification of all finite groups with exactly two values. The non-nilpotent case lies outside our theorem.
+
+\sect{Three values can occur}
+The dihedral group $D_8$ of order eight attains the lower bound [1, proof of Corollary 3.2]. Its ten subgroups consist of six normal subgroups and four reflection subgroups. Each reflection subgroup fails to permute with exactly two others, those whose axes meet its axis at $45^\circ$. Thus each reflection subgroup contained in $H$ accounts for two failures.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Choice of $H$ & $\ell(H)$ & Failed pairs & $\sd(H,D_8)$\\
+\midrule
+Any subgroup of the rotation group & $1,2$ or $3$ & 0 & $1$\\
+A reflection subgroup & 2 & 2 & $9/10$\\
+A Klein four subgroup & 5 & 4 & $23/25$\\
+$D_8$ & 10 & 8 & $23/25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\foot{The proof compares a Sylow subgroup with one of its maximal subgroups. Two probability values would force both subgroup counts to vanish modulo the same prime. Their residues differ by one.}
+
+\newpage
+\head{02}{Counting failures inside a Sylow subgroup}
+Suppose that $G$ is finite and nilpotent, and exactly two values occur. One is $\sd(1,G)=1$. Write $t<1$ for the other. For $X\le G$ set
+\[
+  d(X)=|\{Y\le G:XY\ne YX\}|,\qquad
+  c=(1-t)\ell(G),\qquad w(X)=\frac{d(X)}{c}.
+\]
+The constant $c$ is positive. Counting the failed pairs for each $H\le G$ gives
+\begin{equation}
+ \sum_{X\le H}w(X)
+  =\frac{(1-\sd(H,G))\ell(H)\ell(G)}{c}
+  =
+  \begin{cases}
+   0 &\text{if }\sd(H,G)=1,\\
+   \ell(H)&\text{if }\sd(H,G)=t.
+  \end{cases}
+  \tag{1}
+\end{equation}
+
+\sect{The weights are integers}
+The denominator $c$ is rational. Yet $w(H)$ is an integer for every $H$, since
+\[
+ w(H)=\sum_{X\le H}w(X)-\sum_{X<H}w(X).
+\]
+The first sum is integral by (1). Every term of the second is integral by induction on $|H|$, starting with an empty sum for $H=1$. The weights are nonnegative, so if $X\le H$ and $w(X)>0$, then (1) gives the value $\ell(H)$.
+
+\sect{A failure in a single factor}
+The value $t<1$ ensures that some $A,B\le G$ satisfy $AB\ne BA$. A finite nilpotent group is the direct product of its Sylow subgroups $P_q$. Every subgroup $A$ splits as $\prod_q(A\cap P_q)$. Indeed, for $a\in A$ the component in $P_q$ is a power of $a$, by the Chinese remainder theorem applied to the pairwise coprime component orders.
+
+Products of these subgroups are computed coordinate by coordinate. Thus for some prime $p$, the subgroups $X=A\cap P_p$ and $Y=B\cap P_p$ fail to permute. Put $P=P_p$. Since $P$ permutes with every subgroup it contains, $X<P$. In particular $w(X)>0$.
+
+\sect{Conjugation forces divisibility}
+Let $N\trianglelefteq P$ contain $X$. Conjugation by $P$ acts on $\all(N)$. The weight $w(U)$ is constant on each orbit, since simultaneous conjugation of $U$ and its partners preserves permutability. By orbit--stabilizer each orbit has size a power of $p$. Every orbit of size greater than one therefore contributes a multiple of $p$ to the sum in (1).
+
+A fixed subgroup $U$ is normal in $P$. The other Sylow factors centralize $P$, so $U$ is normal in $G$. Consequently $d(U)=0$, and the fixed points contribute zero. Equation (1) now gives
+\[
+             \ell(N)=\sum_{U\le N} w(U)\equiv 0\pmod p.
+             \tag{2}
+\]
+
+\foot{The second subgroup in every count still ranges over all of $G$. Normality of a fixed subgroup in the ambient group is what makes its contribution vanish.}
+
+\newpage
+\head{03}{Two consecutive residues}
+\sect{A subgroup count modulo the prime}
+\textbf{Lemma.} If $K$ is a finite group of order $p^n$ for a prime $p$, then
+\[
+                     \ell(K)\equiv n+1\pmod p.
+                     \tag{3}
+\]
+
+This follows by summing \href{https://sambale.be/pdfs/frobenius.pdf\#page=1}{Frobenius's congruence (Sambale, Theorem 1)} over all possible subgroup orders. We give a direct proof.
+
+\textit{Proof.} For $n=0$ there is one subgroup. Suppose $n\ge1$ and assume the formula for groups of order $p^{n-1}$. Let $V=\Hom(K,(\F,+))$, a vector space over $\F$. Count incidences
+\[
+      \mathcal I=\{(U,f): U\le K,\ f\in V,\ U\le\ker f\}.
+\]
+For a proper subgroup $U<K$, choose a maximal subgroup $D$ of $K$ containing $U$. In a finite $p$-group each maximal subgroup is normal of index $p$. The quotient by $D$ gives a nonzero homomorphism to $(\F,+)$ vanishing on $U$. Hence the maps vanishing on $U$ form a nonzero subspace of $V$, of size divisible by $p$. Only the zero map vanishes on $K$ itself. Hence $|\mathcal I|\equiv1\pmod p$.
+
+Counting by maps instead, the zero map contributes $\ell(K)$. Each nonzero map is surjective, and its kernel has order $p^{n-1}$, so it contributes $n$ modulo $p$ by induction. Taking $U=1$ above gives $p\mid |V|$. We obtain
+\[
+  1\equiv |\mathcal I|\equiv \ell(K)+(|V|-1)n
+  \equiv \ell(K)-n\pmod p,
+\]
+as required.\done
+
+\sect{Proof of the theorem}
+Return to $X<P$ on page 2. Choose a maximal subgroup $M$ of $P$ containing $X$. Write $|P|=p^n$, so $M\trianglelefteq P$ and $|M|=p^{n-1}$. We may take both $N=P$ and $N=M$ in (2). But (3) gives
+\[
+             0\equiv\ell(P)-\ell(M)\equiv(n+1)-n=1\pmod p.
+\]
+This contradiction rules out exactly two values. The trivial subgroup always gives $1$, and any failure of permutability gives $\sd(G,G)<1$. The stated alternatives follow.\done
+
+\sect{Lean statements}
+\texttt{Rel.answer} covers all finite nilpotent groups, and \texttt{Rel.pgroup\_answer} specializes it to $p$-groups. If a pair fails to permute, \texttt{Rel.third\_value} gives a proper subgroup with degree different from $1$ and $\sd(G,G)$. The example on page 1 is a separate illustration.
+
+{\small [1] M.-S.~Lazorec and M.~Tărnăuceanu.
+\href{https://doi.org/10.5486/PMD.2019.8290}{Finite groups with two relative subgroup commutativity degrees}.
+\emph{Publ. Math. Debrecen} \textbf{94} (2019), 157--169.
+\href{https://publi.math.unideb.hu/paper/2285/download/10_5486_PMD_2019_8290.pdf\#page=7}{Problems 2.6 and 2.7, p.~163}.
+\href{https://arxiv.org/pdf/1801.09133v1\#page=9}{Preprint, Problems 5.1 and 5.2}.}
+
+\foot{Benjamin Liu directed the research. OpenAI Codex agents developed the proof, manuscript and Lean formalization. We make no claim of priority or external peer review.}
+\end{document}

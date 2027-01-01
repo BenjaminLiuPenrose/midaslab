@@ -1,0 +1,93 @@
+version: "v0.4"
+project:
+  name: Relative subgroup commutativity degrees in finite nilpotent groups
+  description: >-
+    Choose a subgroup of H and a subgroup of G independently and uniformly.
+    For a finite nilpotent group G, the probability that the two subgroups
+    permute never takes exactly two values as H ranges over all subgroups of G.
+    Whenever a pair fails to permute, some proper subgroup gives a probability
+    distinct from both one and the probability for H equal to G.
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D15", "20D60", "20D30"]
+sources:
+  - title: Relative subgroup commutativity degrees in finite nilpotent groups
+    type: original-proof
+    relationship: other
+    note: >-
+      The proof was developed for this project. Normalized failure counts are
+      integers and orbit counting forces contradictory subgroup counts modulo p.
+      Priority remains unconfirmed.
+  - title: Finite groups with two relative subgroup commutativity degrees
+    type: paper
+    authors: ["Mihai-Silviu Lazorec", "Marius Tărnăuceanu"]
+    id: "https://doi.org/10.5486/PMD.2019.8290"
+    relationship: background
+    note: >-
+      Problem 2.7 on page 163 asks whether a finite nilpotent group can have
+      exactly two relative degrees. It appears as Problem 5.2 in arXiv:1801.09133v1.
+      Problem 2.6, the general classification, lies outside this result.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: Pseudo Frobenius numbers
+    type: paper
+    authors: ["Benjamin Sambale"]
+    id: "https://sambale.be/pdfs/frobenius.pdf"
+    relationship: background
+    note: >-
+      Theorem 1 records the classical congruence of Frobenius. Our subgroup
+      count follows by summation. The project proves the count directly.
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: >-
+    The negative solution for all finite nilpotent groups, its specialization
+    to p-groups, and a proper subgroup giving a third probability whenever
+    some pair of subgroups fails to permute.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        Agents searched the public literature, developed the proof, wrote
+        the manuscript and Lean code, compiled an independent restatement,
+        replayed the proof modules and checked the dihedral illustration.
+  notes: "Benjamin Liu directed the research. OpenAI Codex agents developed the proof and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate agent reviewed the definitions and proof against the published
+    question. A second Lean statement uses a subgroup of H mapped into G.
+    No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The probability is rational. A subgroup of H is represented by an
+    ambient subgroup contained in H. The independent check proves the
+    equivalence using the inclusion map. The dihedral example is outside
+    the comparison statements.
+alignment:
+  namespace: Rel
+  statements:
+    - source: "Lazorec and Tărnăuceanu, Problem 2.7 on page 163"
+      lean: Rel.answer
+      module: Solution
+      status: proved
+      note: "No finite nilpotent group has exactly two relative degrees."
+    - source: "Accompanying paper, page 3"
+      lean: Rel.pgroup_answer
+      module: Solution
+      status: proved
+      note: "No finite p-group has exactly two relative degrees."
+    - source: "Accompanying paper, pages 1 and 3"
+      lean: Rel.third_value
+      module: Solution
+      status: proved
+      note: "A nonpermuting pair implies a third probability at a proper subgroup."

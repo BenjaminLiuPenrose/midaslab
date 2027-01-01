@@ -1,0 +1,76 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+'Independent.relative_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.no_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct statements compiled.
+def Rel.sd : {G : Type} → [inst : Group G] → Subgroup G → ℚ :=
+fun {G} [Group G] H =>
+  ↑(Nat.card { r // r.1 ≤ H ∧ ↑r.1 * ↑r.2 = ↑r.2 * ↑r.1 }) / (↑(Nat.card (Subgroup ↥H)) * ↑(Nat.card (Subgroup G)))
+def Rel.bad : {G : Type} → [inst : Group G] → Subgroup G → ℕ :=
+fun {G} [Group G] X => Nat.card { Y // ↑X * ↑Y ≠ ↑Y * ↑X }
+Rel.lattice_card {p n : ℕ} [Fact (Nat.Prime p)] (K : Type) [Group K] [Finite K] (h : Nat.card K = p ^ n) :
+  Nat.card (Subgroup K) ≡ n + 1 [MOD p]
+'Rel.lattice_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.weighted_orbit_sum {A Ω : Type} [Group A] [Fintype Ω] [MulAction A Ω] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp : IsPGroup p A) (f : Ω → ℤ) (hinv : ∀ (g : A) (x : Ω), f (g • x) = f x)
+  (hzero : ∀ (x : Ω), (∀ (g : A), g • x = x) → f x = 0) : ↑p ∣ ∑ x, f x
+'Rel.weighted_orbit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.orbit_zero {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] {p : ℕ} [Fact (Nat.Prime p)] (P N : Subgroup G)
+  (hp : IsPGroup p ↥P) (hn : N ≤ P) (hi : ∀ (g : ↥P), ∀ x ∈ N, ↑g * x * (↑g)⁻¹ ∈ N) (w : Subgroup G → ℤ)
+  (hw : ∀ (g : G) (X : Subgroup G), w (Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) X) = w X)
+  (hz : ∀ X ≤ P, (∀ (g : ↥P), ∀ x ∈ X, ↑g * x * (↑g)⁻¹ ∈ X) → w X = 0) : ↑p ∣ ∑ X with X ≤ N, w X
+'Rel.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.primary {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] (H K : Subgroup G) (h : ↑H * ↑K ≠ ↑K * ↑H) :
+  ∃ p, ∃ (_ : Nat.Prime p), ∃ P X Y, IsPGroup p ↥P ∧ X < P ∧ ↑X * ↑Y ≠ ↑Y * ↑X
+'Rel.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.fixed_normal {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] {p : ℕ} [Fact (Nat.Prime p)] (P : Sylow p G)
+  (X : Subgroup G) (hX : X ≤ ↑P) (h : ∀ (g : ↥↑P), ∀ x ∈ X, ↑g * x * (↑g)⁻¹ ∈ X) : X.Normal
+'Rel.fixed_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.bad_normal {G : Type} [Group G] (X : Subgroup G) [X.Normal] : Rel.bad X = 0
+'Rel.bad_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.bad_conj {G : Type} [Group G] (g : G) (X : Subgroup G) :
+  Rel.bad (Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) X) = Rel.bad X
+'Rel.bad_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.mem_below {G : Type} [Group G] [Fintype (Subgroup G)] {H X : Subgroup G} : X ∈ Rel.below H ↔ X ≤ H
+'Rel.mem_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.card_below {G : Type} [Group G] [Fintype (Subgroup G)] (H : Subgroup G) :
+  (Rel.below H).card = Nat.card (Subgroup ↥H)
+'Rel.card_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.complement {G : Type} [Group G] [Fintype (Subgroup G)] [Finite G] (H : Subgroup G) :
+  ∑ X ∈ Rel.below H, ↑(Rel.bad X) = (1 - Rel.sd H) * (↑(Nat.card (Subgroup ↥H)) * ↑(Nat.card (Subgroup G)))
+'Rel.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.witness_iff {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] (H : Subgroup G) :
+  Rel.sd H ≠ 1 ↔ ∃ X ≤ H, ∃ Y, ↑X * ↑Y ≠ ↑Y * ↑X
+'Rel.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.two_values {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] (h : (Set.range Rel.sd).ncard = 2) :
+  ∃ t, t ≠ 1 ∧ (∃ H, Rel.sd H = t) ∧ ∀ (H : Subgroup G), Rel.sd H ≠ 1 → Rel.sd H = t
+'Rel.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.integral {G : Type} [Group G] [Fintype (Subgroup G)] (f : Subgroup G → ℚ)
+  (hyp : ∀ (H : Subgroup G), ∃ z, ↑z = ∑ X ∈ Rel.below H, f X) (H : Subgroup G) : ∃ z, ↑z = f H
+'Rel.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.weights {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] (t : ℚ) (ht : t ≠ 1)
+  (htwo : ∀ (H : Subgroup G), Rel.sd H ≠ 1 → Rel.sd H = t) :
+  ∃ w,
+    (∀ (g : G) (X : Subgroup G), w (Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) X) = w X) ∧
+      (∀ (X : Subgroup G), X.Normal → w X = 0) ∧
+        ∀ (H : Subgroup G), Rel.sd H ≠ 1 → ∑ X ∈ Rel.below H, w X = ↑(Nat.card (Subgroup ↥H))
+'Rel.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.consecutive {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] {p : ℕ} [Fact (Nat.Prime p)] (P : Sylow p G)
+  (X : Subgroup G) (hx : X < ↑P) :
+  ∃ M m, X ≤ M ∧ M ≤ ↑P ∧ (∀ (g : ↥↑P), ∀ x ∈ M, ↑g * x * (↑g)⁻¹ ∈ M) ∧ Nat.card ↥M = p ^ m ∧ Nat.card ↥↑P = p ^ (m + 1)
+'Rel.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.answer (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] : (Set.range Rel.sd).ncard ≠ 2
+'Rel.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.pgroup_answer (G : Type) [Group G] [Finite G] (p : ℕ) [Fact (Nat.Prime p)] (h : IsPGroup p G) :
+  (Set.range Rel.sd).ncard ≠ 2
+'Rel.pgroup_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.third_value (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] (A B : Subgroup G) (hf : ↑A * ↑B ≠ ↑B * ↑A) :
+  ∃ H, H ≠ ⊤ ∧ Rel.sd H ≠ 1 ∧ Rel.sd H ≠ Rel.sd ⊤
+'Rel.third_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RelProof.Card
+replaying RelProof.Orbit
+replaying RelProof.Primary
+replaying RelProof.Score
+replaying RelProof.Weights
+replaying Solution
+Passed 18 axiom checks and 6 kernel replays.

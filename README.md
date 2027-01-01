@@ -7,6 +7,7 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 | ID | Project | Contribution | Materials |
 |:---|:---|:---|:---|
+| M0010 | [Relative subgroup degrees](projects/nilpotent-relative-degrees) | A finite nilpotent group cannot have exactly two relative subgroup commutativity degrees | [Paper](projects/nilpotent-relative-degrees/paper/TwoDegrees.pdf) · [Proofs](projects/nilpotent-relative-degrees/Solution.lean) · [Source audit](projects/nilpotent-relative-degrees/SOURCES.md) |
 | M0009 | [Equal subgroup commutativity degrees](projects/equal-subgroup-degrees) | Both probabilities equal $5/6$ at order 96 and their common values are dense in $[0,1]$ | [Paper](projects/equal-subgroup-degrees/paper/EqualDegrees.pdf) · [Proofs](projects/equal-subgroup-degrees/Solution.lean) · [Source audit](projects/equal-subgroup-degrees/SOURCES.md) |
 | M0008 | [Absolute centers](projects/absolute-centers) | Every finite abelian group is completely $L$-realisable | [Paper](projects/absolute-centers/paper/AbsoluteCenters.pdf) · [Proofs](projects/absolute-centers/Solution.lean) · [Source audit](projects/absolute-centers/SOURCES.md) |
 | M0007 | [Perfect totient groups](projects/perfect-totient-groups) | A noncyclic perfect totient group can have order that fails the integer condition | [Paper](projects/perfect-totient-groups/paper/PerfectTotient.pdf) · [Proofs](projects/perfect-totient-groups/Solution.lean) · [Source audit](projects/perfect-totient-groups/SOURCES.md) |
@@ -16,6 +17,12 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 | M0003 | [Factorizations of finite p-groups](projects/prime-power-factorizations) | Conjecture 6 proved with a unique maximizer and bounds at fixed factor orders | [Paper](projects/prime-power-factorizations/paper/Factorizations.pdf) · [Proofs](projects/prime-power-factorizations/Solution.lean) · [Verification](verification/M0003.json) |
 | M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
 | M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
+
+## M0010 · Relative subgroup commutativity degrees
+
+Fix a finite group $G$. For each $H\le G$, choose a subgroup of $H$ and a subgroup of $G$ independently and uniformly. [Lazorec and Tărnăuceanu, Problem 2.7](https://publi.math.unideb.hu/paper/2285/download/10_5486_PMD_2019_8290.pdf#page=7) asks whether the probability that the chosen subgroups permute can take exactly two values when $G$ is nilpotent.
+
+**No.** Either the probability is always one or at least three distinct values occur. The [Lean proof](projects/nilpotent-relative-degrees/Solution.lean) shows that two values would force the numbers of subgroups of a Sylow group and of one of its maximal subgroups to be divisible by the same prime. Those counts differ by one modulo that prime. The classification in Problem 2.6 remains outside this result. See the [source audit](projects/nilpotent-relative-degrees/SOURCES.md) for related work.
 
 ## M0009 · Equal subgroup commutativity degrees
 

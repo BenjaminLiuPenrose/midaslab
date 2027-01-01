@@ -1,0 +1,50 @@
+import Solution
+
+namespace Independent
+
+open scoped Pointwise
+
+/-- Sample one subgroup of H and one subgroup of G, independently and uniformly.
+The product sets are compared inside G after embedding the first subgroup. -/
+noncomputable def relative {G : Type} [Group G] (H : Subgroup G) : ℚ :=
+  (Nat.card {r : Subgroup H × Subgroup G //
+    (H.subtype '' (r.1 : Set H)) * (r.2 : Set G) =
+    (r.2 : Set G) * (H.subtype '' (r.1 : Set H))} : ℚ) /
+  (Nat.card (Subgroup H × Subgroup G) : ℚ)
+
+theorem relative_eq {G : Type} [Group G] (H : Subgroup G) :
+    relative H = Rel.sd H := by
+  unfold relative Rel.sd
+  rw [Nat.card_prod, Nat.cast_mul]
+  congr 2
+  apply Nat.card_congr
+  refine {
+    toFun := fun r => ⟨(r.1.1.map H.subtype, r.1.2), Subgroup.map_subtype_le _, r.2⟩
+    invFun := fun r => ⟨(r.1.1.subgroupOf H, r.1.2), ?_⟩
+    left_inv := ?_
+    right_inv := ?_
+  }
+  · change ((r.1.1.subgroupOf H).map H.subtype : Set G) * (r.1.2 : Set G) =
+      (r.1.2 : Set G) * ((r.1.1.subgroupOf H).map H.subtype : Set G)
+    rw [Subgroup.map_subgroupOf_eq_of_le r.2.1]
+    exact r.2.2
+  · intro r
+    apply Subtype.ext
+    exact Prod.ext ((Subgroup.MapSubtype.orderIso H).symm_apply_apply r.1.1) rfl
+  · intro r
+    apply Subtype.ext
+    exact Prod.ext (Subgroup.map_subgroupOf_eq_of_le r.2.1) rfl
+
+/-- Negative answer to Problem 2.7 of Lazorec and Tărnăuceanu. -/
+theorem no_example :
+    ¬ ∃ (G : Type) (_ : Group G), Finite G ∧ Group.IsNilpotent G ∧
+      Nat.card (Set.range (relative (G := G))) = 2 := by
+  rintro ⟨G, grp, fin, nil, eq⟩
+  have h : relative (G := G) = Rel.sd := funext relative_eq
+  rw [h] at eq
+  exact Rel.answer G eq
+
+end Independent
+
+#print axioms Independent.relative_eq
+#print axioms Independent.no_example

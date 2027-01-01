@@ -14,6 +14,7 @@ on:
           - M0007
           - M0008
           - M0009
+          - M0010
 permissions:
   contents: read
 
@@ -95,3 +96,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"projects/equal-subgroup-degrees","comparator_config_path":"projects/equal-subgroup-degrees/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0010:
+    if: inputs.project == 'M0010'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0010
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/nilpotent-relative-degrees","comparator_config_path":"projects/nilpotent-relative-degrees/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

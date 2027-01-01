@@ -1,0 +1,6 @@
+1 choice(s) of H, |L(H)| = 1, 0 failures, sd(H,D8) = 1
+1 choice(s) of H, |L(H)| = 2, 0 failures, sd(H,D8) = 1
+4 choice(s) of H, |L(H)| = 2, 2 failures, sd(H,D8) = 9/10
+1 choice(s) of H, |L(H)| = 3, 0 failures, sd(H,D8) = 1
+2 choice(s) of H, |L(H)| = 5, 4 failures, sd(H,D8) = 23/25
+1 choice(s) of H, |L(H)| = 10, 8 failures, sd(H,D8) = 23/25
