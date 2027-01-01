@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=18mm,bottom=18mm,left=21mm,right=21mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{18304A}
+\definecolor{teal}{HTML}{00655F}
+\definecolor{pale}{HTML}{EAF4F2}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={Benjamin Liu},pdftitle={Two failures of lexicographic monotonicity in subgroup lattices}]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\linespread{1.05}
+\setlength\emergencystretch{1em}
+\raggedbottom
+\newcommand{\head}[3]{{\color{teal}\sffamily\small\bfseries SUBGROUP LATTICES\quad / \quad #1\hfill 1 JAN 2027\quad \textbar\quad #2 / 04}\par
+{\color{ink}\rule{\linewidth}{0.7pt}}\par\smallskip
+{\color{ink}\huge\bfseries #3\par}\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{ink}\large\bfseries #1}\par}
+\newcommand{\boxline}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\foot}[1]{\vfill {\color{teal}\rule{\linewidth}{0.5pt}}\par{\small #1}\par}
+\newcommand{\dm}{\operatorname{dm}}
+\newcommand{\cs}{\operatorname{cs}_2}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tarn}{T\u{a}rn\u{a}uceanu}
+\newcommand{\firstref}[1]{\href{https://inf.ucv.ro/~ami/index.php/ami/article/download/470/440\#page=6}{#1}}
+\newcommand{\secondref}[1]{\href{https://www.anstuocmath.ro/mathematics/ANALE2016VOL2/Fodor_D.G.__Tuarnuauceanu_M..pdf\#page=10}{#1}}
+\begin{document}
+\head{RESULT}{01}{Two failures of lexicographic monotonicity in subgroup lattices}
+{\color{teal}\textbf{Benjamin Liu}\qquad\href{https://github.com/BenjaminLiuPenrose/subgroup-diamonds}{Lean source and verification instructions}}\par
+{\small OpenAI Codex agents found the examples, wrote the proofs and prepared this note under the author's direction.}\par
+Two papers by \Tarn{} and Fodor ask whether increasing the type of an abelian group of order $p^n$ in lexicographic order strictly decreases a sublattice count. We answer both questions in the negative with the same pair of groups. We also give partition formulas for both counts in arbitrary rank.
+
+\sub{What is counted}
+Write $C_m$ for a cyclic group of order $m$, and $L(G)$ for the subgroup lattice of $G$.
+The statistic $\dm(G)$ counts five-element diamond sublattices. Each diamond has three incomparable middle subgroups with a common pairwise intersection and a common pairwise join. These two bounds complete the diamond. Conversely, if the three distinct middle subgroups have equal pairwise meets and equal pairwise joins, they are incomparable. Indeed, if $X\le Y$, then $Y\cap Z=X$ and $X+Z=Y$, forcing $X=Z=Y$.
+
+For a finite abelian $p$-group, $\cs(G)$ counts intervals $[H,K]$ for which $K/H\cong C_p^2$, as specified on pp.~106--108 of the \firstref{2013 paper}. Each such interval contains exactly $p+1$ intermediate subgroups. For $p=2$ these are precisely the convex diamonds.
+
+\boxline{\textbf{Theorem 1.} For every prime $p$, let $A=C_{p^2}^3$ and $B=C_{p^3}\times C_p^3$.
+Then $A$ precedes $B$ in lexicographic order, yet
+\[
+  \dm(A)<\dm(B) \qquad\text{and}\qquad \cs(A)<\cs(B).
+\]
+Both groups have order $p^6$. Their types, written as in the \href{https://arxiv.org/pdf/1805.11693\#page=3}{authors' definition}, satisfy
+$(2,2,2,0,0,0)<(3,1,1,1,0,0)$.}
+
+\sub{The counterexample of order 64}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Group & Subgroups & All diamonds & Convex diamonds\\
+\midrule
+$C_4^3$ & 129 & 861 & 189\\
+$C_8\times C_2^3$ & 169 & 2,177 & 497\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These strict increases settle the last question of Problem 5.2 in each paper. The requests for minima and maxima over \emph{all} finite groups of a prescribed order remain separate.
+
+Pages 2 and 3 give the counting argument for every prime. Page 4 gives arbitrary-rank formulas for the two Problems 5.1 and describes the independent Lean verification of the counterexample at $p=2$.
+\foot{\textbf{Original questions.} M. \Tarn{} and D. G. Fodor, \firstref{\emph{Counting certain sublattices in the subgroup lattice of a finite abelian group}} (2013), p.~111. D. G. Fodor and M. \Tarn{}, \secondref{\emph{On the number of diamonds in the subgroup lattice of a finite abelian group}} (2016), p.~214, \href{https://doi.org/10.1515/auom-2016-0037}{doi:10.1515/auom-2016-0037}.}
+\newpage
+\head{COUNTING SECTIONS}{02}{From diamonds to square sections}
+For finite abelian groups $G,S$, let $n_S(G)$ count the pairs of subgroups $H\le K\le G$ with $K/H\cong S$. We use the section method of \href{https://arxiv.org/pdf/1312.1429\#page=4}{Fodor and \Tarn{}, \S2}. We recall the argument here to make the counting conventions explicit.
+
+\sub{Count the same pairs in reverse order}
+For fixed $K$, the annihilator correspondence takes subgroups $H\le K$ to subgroups of the character group of $K$ isomorphic to the dual of $K/H$. A finite abelian group is isomorphic to its dual, by decomposition into cyclic factors. Hence the number of $H$ with $K/H\cong S$ equals the number of subgroups of $K$ isomorphic to $S$. Counting first by these subgroups gives
+\[
+ n_S(G)=\sum_{\substack{T\le G\\ T\cong S}} |L(G/T)|.
+ \tag{1}
+\]
+In particular every section type embeds in $G$.
+
+\sub{Count diamonds with prescribed endpoints}
+Let $H,K$ be the bottom and top of a diamond. In $K/H$ any two of its middle subgroups modulo $H$ are complementary, so the three have a common isomorphism type $S$ because any two are isomorphic to the quotient by the third. Thus $K/H\cong S\times S$ with $S\ne 0$.
+
+After identifying an ordered pair with the two coordinate factors, a common complement is the graph of an isomorphism between them. Hence all ordered triples lie in the orbit of the two factors and the diagonal. The stabilizer consists of the same automorphism on both factors. Each unordered triple has six orderings, so the number of diamonds on this section is
+\[
+ w(S)=\frac{|\Aut(S\times S)|}{6|\Aut(S)|}.
+ \tag{2}
+\]
+Put $D=\binom{p+1}{3}$ and $U=p^2+p+1$. The only weights needed below are
+\[
+ w(C_p)=D,\qquad w(C_{p^2})=p^3D,\qquad
+ w(C_p^2)=p^4(p^3-1)(p^2+1)D.
+\]
+Indeed $|\GL_r(\F_p)|=\prod_{j=0}^{r-1}(p^r-p^j)$, and every invertible matrix over $\F_p$ has exactly $p^{r^2}$ invertible lifts modulo $p^2$.
+
+\sub{Which sections can occur?}
+In $A$, a square subgroup has rank at most three and exponent at most $p^2$, so only $C_p^2$ and $C_{p^2}^2$ occur as nontrivial squares. In $B$, multiplication by $p$ has cyclic image. This excludes square subgroups of exponent greater than $p$, leaving $C_p^2$ and $C_p^4$.
+\foot{The count $\cs(G)$ is exactly $n_{C_p^2}(G)$. For $\dm(G)$ each admissible square section contributes its weight from (2), regardless of how many additional subgroups the interval contains.}
+\newpage
+\head{THE REVERSAL}{03}{Why both counts increase}
+\sub{The elementary sections}
+Write $G[p]$ for the subgroup killed by $p$. Set $V=|L(C_{p^2}\times C_p^2)|$. The $C_p^2$ subgroups of $A$ are the $U$ planes of the three-dimensional space $A[p]=pA$. The quotient by each has order $p^4$, rank three and exponent $p^2$, hence type $(2,1,1)$.
+
+In $B[p]$, a four-dimensional space, there are $U$ planes containing the line $\ell=p^2B$. Their quotients in $B$ again have type $(2,1,1)$. Indeed multiplication by $p$ on each quotient has image of order $p$. A plane avoiding $\ell$ projects isomorphically onto a plane in $B[p]/\ell$. Each of the $U$ projected planes has $p^2$ lifts, one for each linear map to $\ell$ after choosing a splitting. Quotienting by any lift preserves exponent $p^3$, giving type $(3,1)$.
+
+The group $C_{p^3}\times C_p$ has $p+1$ subgroups of order $p$ and, by duality, as many of order $p^3$. At order $p^2$ there is one elementary subgroup and $(p^3-p^2)/(p^2-p)=p$ cyclic ones. Including the two endpoints gives $3p+5$ subgroups in total. By (1),
+\[
+ \cs(A)=UV,\qquad \cs(B)=UV+p^2U(3p+5).
+\]
+This already proves strict increase for $\cs$.
+
+\sub{The other square sections}
+A subgroup of $A$ of type $(2,2)$ is a direct summand. Multiplication by $p$ on its two generators gives independent vectors in $pA$, so their reductions modulo $p$ extend to a basis. Lift the remaining basis vector to $A$. The resulting matrix has determinant prime to $p$ and is invertible modulo $p^2$.
+
+The summands are therefore the kernels of surjections $A\to C_{p^2}$. There are $p^6-p^3$ such maps, with $p^2-p$ choices per kernel. This gives $p^2U$ summands. Each quotient is cyclic of order $p^2$ and has three subgroups. In $B$, the only subgroup of type $(1,1,1,1)$ is $B[p]$, also with cyclic quotient of order $p^2$.
+
+Applying (1) and (2) gives
+\[
+\begin{aligned}
+ \dm(A)/D &= UV+3p^5U,\\
+ \dm(B)/D &= UV+p^2U(3p+5)+3p^4(p^3-1)(p^2+1).
+\end{aligned}
+\]
+\boxline{Since $p^3-1=(p-1)U$, subtraction yields
+\[
+ \dm(B)-\dm(A)=DUp^2\bigl(3p+5+3p^2(p^3-p^2-1)\bigr)>0.
+\]
+The strict inequality uses $p^3-p^2-1\ge3$. This proves Theorem 1.}
+\foot{To recover the table, $V=2+3U+p^2$. The counts by successive subgroup orders are $1,U,U+p^2,U,1$. At order $p^2$ there are $U$ elementary planes and $p^2$ cyclic subgroups.}
+\newpage
+\head{GENERAL FORMULAS}{04}{Arbitrary rank and formal verification}
+\sub{A partition sum for the two Problems 5.1}
+Fix $p$ and put $G_\lambda=\bigoplus_j C_{p^{\lambda_j}}$, with $\lambda$ a decreasing partition. Write $\lambda'_i=\#\{j:\lambda_j\ge i\}$ and $\mu\subseteq\lambda$ for componentwise comparison after zero padding. For $\mu\subseteq\lambda$ define
+\[
+ I(\mu,\lambda)=\prod_{i\ge1}\left(
+ p^{\lambda'_i\mu'_{i+1}}
+ \prod_{j=\mu'_{i+1}}^{\mu'_i-1}(p^{\lambda'_i}-p^j)\right).
+\]
+Empty products are one. This is the injection form of the classical subgroup count. To see it, choose images of the cyclic generators in decreasing order of their orders. A map is injective precisely when it is injective on the $p$-torsion, since every nonzero kernel contains an element of order $p$.
+
+For a generator of order $p^i$, the image of its $p^{i-1}$ multiple belongs to the space $(p^{i-1}G_\lambda)[p]$ of dimension $\lambda'_i$. The $\mu'_{i+1}$ already chosen vectors from longer factors lie in that space. Extending the independent family gives the product over $j$. Each new vector has $p^{\sum_{h<i}\lambda'_h}$ lifts, since this is the size of the kernel of multiplication by $p^{i-1}$. Collecting lift factors over all generators gives exponent $\sum_h\lambda'_h\mu'_{h+1}$ as displayed.
+
+Set
+\[
+ a_\mu=I(\mu,\mu),\quad N_\lambda(\mu)=I(\mu,\lambda)/a_\mu,\quad
+ F_\lambda(\rho)=\sum_{\rho\subseteq\mu\subseteq\lambda}N_\lambda(\mu)N_\mu(\rho).
+\]
+Dividing by automorphisms counts subgroups of type $\mu$. For each top subgroup of type $\mu$, duality counts its quotients of type $\rho$ by $N_\mu(\rho)$. Thus $F_\lambda(\rho)=n_{G_\rho}(G_\lambda)$. Write $\nu^{(2)}$ for the partition repeating each part of $\nu$ twice. Equations (1) and (2) now give
+\boxline{\[
+ \cs(G_\lambda)=F_\lambda((1,1)),\qquad
+ \dm(G_\lambda)=\sum_{\substack{\nu\ne\varnothing\\ \nu^{(2)}\subseteq\lambda}}
+ \frac{a_{\nu^{(2)}}}{6a_\nu}\,F_\lambda(\nu^{(2)}).
+\]
+Both expressions involve only bounded sums and products of explicit numbers.}
+
+\sub{Independent verification at $p=2$}
+The Lean proof checks two lists of subgroups against the group laws and proves exhaustion by extensions of index two. It proves a bijection between unordered middle triples and the accepted entries of the count. Convexity requires every subgroup between the endpoints to be one of the five elements. Lean checks the group types and computes the four counts. The theorem \texttt{Diamonds.five\_totals} expresses them directly as numbers of five-element sets of subgroups.
+
+\foot{\textbf{Scope.} The Lean theorem \texttt{Diamonds.reversal} verifies the order-64 counterexamples. The all-prime argument and the partition formulas are written proofs. We make no priority claim.}
+\end{document}
