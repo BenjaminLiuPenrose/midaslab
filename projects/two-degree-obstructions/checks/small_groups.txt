@@ -1,0 +1,4 @@
+S3 x C1, 6 subgroups, 2 values 5/6 1
+S3 x C2, 16 subgroups, 4 values 31/40 101/128 13/16 1
+S3 x C3, 14 subgroups, 6 values 11/14 40/49 23/28 25/28 13/14 1
+S3 x C5, 12 subgroups, 2 values 5/6 1

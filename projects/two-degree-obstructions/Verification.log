@@ -1,0 +1,127 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+def Rel.sd : {G : Type} → [inst : Group G] → Subgroup G → ℚ :=
+fun {G} [Group G] H =>
+  ↑(Nat.card { r // r.1 ≤ H ∧ ↑r.1 * ↑r.2 = ↑r.2 * ↑r.1 }) / (↑(Nat.card (Subgroup ↥H)) * ↑(Nat.card (Subgroup G)))
+def Rel.bad : {G : Type} → [inst : Group G] → Subgroup G → ℕ :=
+fun {G} [Group G] X => Nat.card { Y // ↑X * ↑Y ≠ ↑Y * ↑X }
+Rel.two_values {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] (h : (Set.range Rel.sd).ncard = 2) :
+  ∃ t, t ≠ 1 ∧ (∃ H, Rel.sd H = t) ∧ ∀ (H : Subgroup G), Rel.sd H ≠ 1 → Rel.sd H = t
+'Rel.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.integral {G : Type} [Group G] [Fintype (Subgroup G)] (f : Subgroup G → ℚ)
+  (hyp : ∀ (H : Subgroup G), ∃ z, ↑z = ∑ X ∈ Rel.below H, f X) (H : Subgroup G) : ∃ z, ↑z = f H
+'Rel.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.weights {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] (t : ℚ) (ht : t ≠ 1)
+  (htwo : ∀ (H : Subgroup G), Rel.sd H ≠ 1 → Rel.sd H = t) :
+  ∃ w,
+    (∀ (g : G) (X : Subgroup G), w (Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) X) = w X) ∧
+      (∀ (X : Subgroup G), X.Normal → w X = 0) ∧
+        ∀ (H : Subgroup G), Rel.sd H ≠ 1 → ∑ X ∈ Rel.below H, w X = ↑(Nat.card (Subgroup ↥H))
+'Rel.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.answer (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] : (Set.range Rel.sd).ncard ≠ 2
+'Rel.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.weighted_orbit_sum {A Ω : Type} [Group A] [Fintype Ω] [MulAction A Ω] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp : IsPGroup p A) (f : Ω → ℤ) (hinv : ∀ (g : A) (x : Ω), f (g • x) = f x)
+  (hzero : ∀ (x : Ω), (∀ (g : A), g • x = x) → f x = 0) : ↑p ∣ ∑ x, f x
+'Rel.weighted_orbit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.join_fiber_zero {G : Type} [Group G] [Fintype (Subgroup G)] (A : Subgroup G) (F : Subgroup G → ℤ)
+  (zero : ∀ (H : Subgroup G), A ≤ H → ∑ X ∈ Rel.below H, F X = 0) (H : Subgroup G) :
+  (∑ X, if X ⊔ A = H then F X else 0) = 0
+'Rel.join_fiber_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.forced_quotient {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] {p : ℕ} [Fact (Nat.Prime p)] (A : Subgroup G)
+  (hp : IsPGroup p ↥A) (F : Subgroup G → ℤ) (one : F ⊤ = 1)
+  (inv : ∀ (g : G) (X : Subgroup G), F (Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) X) = F X)
+  (zero : ∀ (H : Subgroup G), A ≤ H → ∑ X ∈ Rel.below H, F X = 0) : ∃ N, N.Normal ∧ N ≠ ⊤ ∧ N ⊔ A = ⊤
+'Rel.forced_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.quotient_of_two {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)] (two : (Set.range Rel.sd).ncard = 2)
+  (A : Subgroup G) (hp : IsPGroup p ↥A) (X Y : Subgroup G) (hx : X ≤ A) (fail : ↑X * ↑Y ≠ ↑Y * ↑X) :
+  ∃ N, N.Normal ∧ N ≠ ⊤ ∧ N ⊔ A = ⊤
+'Rel.quotient_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.prime_quotient_of_two {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)]
+  (two : (Set.range Rel.sd).ncard = 2) (A : Subgroup G) (hp : IsPGroup p ↥A) (Y : Subgroup G)
+  (fail : ↑A * ↑Y ≠ ↑Y * ↑A) : ∃ M, M.Normal ∧ M.index = p ∧ ¬A ≤ M
+'Rel.prime_quotient_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.derived_pow_permutable {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)]
+  (two : (Set.range Rel.sd).ncard = 2) (A : Subgroup G) (hp : IsPGroup p ↥A)
+  (ha : A ≤ commutator G ⊔ Subgroup.closure (Set.range fun g => g ^ p)) (Y : Subgroup G) : ↑A * ↑Y = ↑Y * ↑A
+'Rel.derived_pow_permutable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.derived_permutable {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)] (two : (Set.range Rel.sd).ncard = 2)
+  (A : Subgroup G) (hp : IsPGroup p ↥A) (ha : A ≤ commutator G) (Y : Subgroup G) : ↑A * ↑Y = ↑Y * ↑A
+'Rel.derived_permutable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.pow_permutable {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)] (two : (Set.range Rel.sd).ncard = 2)
+  (A : Subgroup G) (hp : IsPGroup p ↥A) (ha : ∀ a ∈ A, ∃ g, a = g ^ p) (Y : Subgroup G) : ↑A * ↑Y = ↑Y * ↑A
+'Rel.pow_permutable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.preserves {G : Type} [Group G] [Finite G] {p q : ℕ} [Fact (Nat.Prime p)] [Fact (Nat.Prime q)] (ne : p ≠ q)
+  (A B : Subgroup G) (hp : IsPGroup p ↥A) (hq : IsPGroup q ↥B) (good : ∀ (Y : Subgroup G), ↑A * ↑Y = ↑Y * ↑A) :
+  B ≤ Subgroup.normalizer ↑A
+'Rel.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.moved {G : Type} [Group G] [Finite G] (hn : ¬Group.IsNilpotent G) :
+  ∃ p q,
+    ∃ (_ : Nat.Prime p) (_ : Nat.Prime q),
+      ∃ x y,
+        p ≠ q ∧ x ∈ commutator G ∧ IsPGroup p ↥(Subgroup.zpowers x) ∧ IsPGroup q ↥(Subgroup.zpowers y) ∧ ¬Commute y x
+'Rel.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.min_moved {G : Type} [Group G] [Finite G] {p : ℕ} [primeP : Fact (Nat.Prime p)] (P : Subgroup G)
+  (hp : IsPGroup p ↥P) {x y : G} (hx : x ∈ P) (fail : ¬Commute y x) : ∃ a ∈ P, ¬Commute y a ∧ Commute y (a ^ p)
+'Rel.min_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.minimal_action {G : Type} [Group G] [Finite G] {p q : ℕ} [primeP : Fact (Nat.Prime p)] [primeQ : Fact (Nat.Prime q)]
+  (hne : p ≠ q) (P Q : Subgroup G) (hp : IsPGroup p ↥P) (hq : IsPGroup q ↥Q)
+  (stable : ∀ X ≤ P, Q ≤ Subgroup.normalizer ↑X) {a b : G} (ap : a ∈ P) (bq : b ∈ Q) (fail : ¬Commute b a) :
+  ∃ x ∈ P, ∃ y ∈ Q, orderOf x = p ∧ ¬Commute y x ∧ Commute (y ^ q) x
+'Rel.minimal_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.action_of_two {G : Type} [Group G] [Finite G] (two : (Set.range Rel.sd).ncard = 2) :
+  ∃ p q,
+    ∃ (_ : Nat.Prime p) (_ : Nat.Prime q),
+      ∃ x y,
+        p ≠ q ∧
+          x ∈ commutator G ∧
+            orderOf x = p ∧
+              IsPGroup q ↥(Subgroup.zpowers y) ∧
+                y ∈ Subgroup.normalizer ↑(Subgroup.zpowers x) ∧ ¬Commute y x ∧ Commute (y ^ q) x
+'Rel.action_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.witness {G : Type} [Group G] [Finite G] (h : ¬Group.IsNilpotent G) :
+  ∃ p q,
+    ∃ (_ : Nat.Prime p) (_ : Nat.Prime q),
+      ∃ P Q,
+        p ≠ q ∧
+          IsPGroup p ↥P ∧
+            IsPGroup q ↥Q ∧
+              IsCyclic ↥Q ∧
+                Q ≤ Subgroup.normalizer ↑P ∧ ¬Q ≤ Subgroup.centralizer ↑P ∧ ∀ B < Q, B ≤ Subgroup.centralizer ↑P
+'Gap.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.Obstructions.prime_quotient {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)]
+  (two : (Set.range Rel.sd).ncard = 2) (A : Subgroup G) (hp : IsPGroup p ↥A) (Y : Subgroup G)
+  (fail : ↑A * ↑Y ≠ ↑Y * ↑A) : ∃ M, M.Normal ∧ M.index = p ∧ ¬A ≤ M
+'Rel.Obstructions.prime_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.Obstructions.derived_pow_permutable {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)]
+  (two : (Set.range Rel.sd).ncard = 2) (A : Subgroup G) (hp : IsPGroup p ↥A)
+  (ha : A ≤ commutator G ⊔ Subgroup.closure (Set.range fun g => g ^ p)) (Y : Subgroup G) : ↑A * ↑Y = ↑Y * ↑A
+'Rel.Obstructions.derived_pow_permutable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rel.Obstructions.action_of_two {G : Type} [Group G] [Finite G] (two : (Set.range Rel.sd).ncard = 2) :
+  ∃ p q,
+    ∃ (_ : Nat.Prime p) (_ : Nat.Prime q),
+      ∃ x y,
+        p ≠ q ∧
+          x ∈ commutator G ∧
+            orderOf x = p ∧
+              IsPGroup q ↥(Subgroup.zpowers y) ∧
+                y ∈ Subgroup.normalizer ↑(Subgroup.zpowers x) ∧ ¬Commute y x ∧ Commute (y ^ q) x
+'Rel.Obstructions.action_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClassProof.Action
+replaying ClassProof.Base
+replaying ClassProof.Card
+replaying ClassProof.Count
+replaying ClassProof.Minimal
+replaying ClassProof.Moved
+replaying ClassProof.Nilpotent
+replaying ClassProof.NormalMax
+replaying ClassProof.Orbit
+replaying ClassProof.Preserve
+replaying ClassProof.Primary
+replaying ClassProof.Prime
+replaying ClassProof.Quotient
+replaying ClassProof.Score
+replaying ClassProof.Weights
+replaying ClassProof.Witness
+replaying Solution
+Passed 21 axiom checks and 17 kernel replays.

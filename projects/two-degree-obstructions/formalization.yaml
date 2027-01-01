@@ -1,0 +1,137 @@
+version: "v0.4"
+project:
+  name: Necessary conditions for two relative subgroup commutativity degrees
+  description: >-
+    Let G be a finite group. For each subgroup H, choose a subgroup of H
+    and a subgroup of G independently and uniformly. Suppose the probability
+    that they permute takes exactly two values as H varies. A nonpermutable
+    p-subgroup then maps onto a quotient of G of order p. Every p-subgroup
+    inside the product of the derived subgroup and the subgroup generated
+    by pth powers is permutable. For some distinct primes p and q, a cyclic
+    q-group induces an action of order q on a subgroup of order p in the
+    derived group. The full classification remains a written proof draft.
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D60", "20D15", "20D30"]
+sources:
+  - title: Classifying finite groups with two relative subgroup degrees
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/two-degree-obstructions/paper/Classification.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying M0012 draft, paper/Classification.pdf, gives the
+      mathematical arguments. The formalization covers the orbit lemma and
+      its consequences on page 2 and the prime-order action on page 3.
+      The draft proposes necessity in the classification from Problem 2.6.
+      The full classification lies outside the three compared statements.
+    license: Apache-2.0
+  - title: Finite groups with two relative subgroup commutativity degrees
+    type: paper
+    authors: ["Mihai-Silviu Lazorec", "Marius Tărnăuceanu"]
+    id: "https://doi.org/10.5486/PMD.2019.8290"
+    relationship: background
+    note: >-
+      Problem 2.6 on page 163 asks for the classification. Corollary 2.5
+      already proves sufficiency. The preprint arXiv:1801.09133v1 numbers
+      this question 5.1.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: Relative subgroup commutativity degrees in finite nilpotent groups
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/fb91f8473c91cdbf5aa2798d43a3a4c920b2fd82/projects/nilpotent-relative-degrees/paper/TwoDegrees.pdf"
+    relationship: adapts
+    note: >-
+      M0010 supplies the integral weights and the exclusion of nilpotent
+      groups. Here the orbit argument gives a normal subgroup of prime
+      index in the general finite case.
+    license: Apache-2.0
+  - title: A gap for relative cyclic subgroup commutativity degrees
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/d26038ef9cb15bf9a5d0a1664a585410d6a45b29/projects/cyclic-relative-gap/paper/CyclicGap.pdf"
+    relationship: adapts
+    note: >-
+      M0011 supplies the group-theoretic construction of a nontrivial
+      action at distinct primes. Its probability samples cyclic subgroups.
+      The present proof samples all subgroups.
+    license: Apache-2.0
+  - title: Pseudo Frobenius numbers
+    type: paper
+    authors: ["Benjamin Sambale"]
+    id: "https://sambale.be/pdfs/frobenius.pdf"
+    relationship: background
+    note: >-
+      Theorem 1 records the congruence of Frobenius used on page 2.
+      The Lean code includes M0010's direct proof of the total count.
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/BenjaminLiuPenrose/midaslab/tree/fb91f8473c91cdbf5aa2798d43a3a4c920b2fd82/projects/nilpotent-relative-degrees"
+    relationship: builds-on
+    note: >-
+      M0010 provides Rel.sd, the weight construction, weighted orbit counting
+      and the nilpotent exclusion. The new cancellation argument groups
+      subgroups by their join with a fixed p-subgroup.
+  - id: "https://github.com/BenjaminLiuPenrose/midaslab/tree/d26038ef9cb15bf9a5d0a1664a585410d6a45b29/projects/cyclic-relative-gap"
+    relationship: adapts
+    note: >-
+      The Count, NormalMax and Witness modules reuse M0011's existence
+      proof for a coprime action. Preserve and Minimal adapt its subgroup
+      product and prime-order arguments.
+status:
+  scope: >-
+    Three necessary conditions for two relative degrees. The counts
+    forcing a permutable copy of S3, the Sylow restrictions and the final
+    classification are in the manuscript and still need Lean proofs.
+    Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        Agents searched the public literature, developed and checked the
+        arguments, wrote the paper and Lean code, replayed the Lean
+        modules and enumerated subgroups in four examples.
+  notes: "Benjamin Liu directed the research. OpenAI Codex agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Two separate Codex reviews examined the written proof and found no gap.
+    The finite checks compare both product sets directly. No external
+    peer review is claimed.
+fidelity:
+  divergences: >-
+    The probabilities are exact rationals. Subgroups of H are represented
+    by their images in G. Lean partitions by the join before reducing the
+    top sum modulo p. The paper partitions fixed subgroups after reduction.
+    Lean obtains a coprime action by a minimal non-nilpotent subgroup
+    argument and then passes to a commutator. The draft first uses
+    nilpotence of the derived subgroup. The three formal statements cover
+    necessary conditions only.
+alignment:
+  namespace: Rel.Obstructions
+  statements:
+    - source: "Accompanying draft, page 2, orbit lemma and its consequence"
+      lean: Rel.Obstructions.prime_quotient
+      module: Solution
+      status: proved
+      note: "Some normal subgroup of index p does not contain the nonpermutable p-subgroup."
+    - source: "Accompanying draft, page 2, consequence of the orbit lemma"
+      lean: Rel.Obstructions.derived_pow_permutable
+      module: Solution
+      status: proved
+      note: "Every p-subgroup inside the product of the derived group and the subgroup generated by pth powers is permutable."
+    - source: "Accompanying draft, page 3, a coprime action"
+      lean: Rel.Obstructions.action_of_two
+      module: Solution
+      status: proved
+      note: "There is a q-element normalizing a subgroup of order p in the derived group. It moves a generator while its qth power fixes that generator."

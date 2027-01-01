@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdfauthor={MidasLab},
+pdftitle={A gap for relative cyclic subgroup commutativity degrees}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.08}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill PREPRINT \quad 1 JAN 2027 \quad \textbar \quad #1 / 07}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\all}{\mathcal L}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbf F_p}
+\newcommand{\done}{\hfill{\color{teal}$\square$}}
+\newcommand{\cy}{\mathcal C}
+\newcommand{\degree}{\operatorname{csd}}
+\begin{document}
+
+\head{01}{A gap for relative cyclic subgroup\\commutativity degrees}
+{\sffamily\large MidasLab research note\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proof and manuscript \enspace OpenAI Codex agents\par}
+
+Fix a finite group $G$. Let $\cy(H)$ be the cyclic subgroups of $H\le G$, including the trivial subgroup, and write $l(H)=|\cy(H)|$. Two subgroups \emph{permute} if their products in the two orders agree as sets. Consider
+\[
+ s(H)=\degree(H,G)=
+ \frac{|\{(C,B)\in\cy(H)\times\cy(G):CB=BC\}|}{l(H)l(G)}.
+\]
+The first choice is uniform in $\cy(H)$, the second independently uniform in $\cy(G)$.
+
+\claim{\textbf{Theorem.} For every finite group $G$,
+\[
+ \bigl|\{s(H):H\le G\}\bigr|\ne 2.
+\]
+Thus either the only value is one, or at least three values occur.}
+
+This proves \href{https://www.pmf.ni.ac.rs/filomat-content/2019/33-13/33-13-4-10215.pdf\#page=9}{Conjecture 3.10 of Lazorec [1]}. The proof uses the fact that $H$ ranges over \emph{all} subgroups, even though both random choices are cyclic.
+
+\sect{The weight of a cyclic subgroup}
+Assume there are exactly two values. They are $s(1)=1$ and some $t<1$. For each cyclic $C\le G$, put
+\[
+ d(C)=|\{B\in\cy(G): CB\ne BC\}|,\qquad
+ w(C)=\frac{d(C)}{(1-t)l(G)}.
+\]
+Call $C$ \emph{good} if $d(C)=0$ and \emph{bad} otherwise. Counting failures by their first coordinate yields, for each subgroup $J\le G$,
+\[
+ D(J):=\sum_{C\in\cy(J)}(1-w(C))=
+ \begin{cases}
+ l(J)&\text{if every cyclic subgroup of }J\text{ is good},\\
+ 0&\text{otherwise}.
+ \end{cases} \tag{1}
+\]
+Indeed, the sum of the weights is $(1-s(J))l(J)/(1-t)$. Goodness and weight are invariant under conjugation and always refer to the same ambient group $G$.
+
+\foot{[1] M.-S.~Lazorec, \href{https://doi.org/10.2298/FIL1913021L}{Relative cyclic subgroup commutativity degrees of finite groups}, \emph{Filomat} \textbf{33} (2019), 4021--4032, p.~4029. The \href{https://arxiv.org/pdf/1803.01149v2\#page=10}{preprint} numbers the conjecture 3.11.}
+
+\newpage
+\head{02}{Monotonicity along a cyclic chain}
+
+\textbf{Lemma.} Let $A$ be cyclic of prime-power order $p^k$ and $B$ any cyclic subgroup. If $AB=BA$, then every subgroup of $A$ permutes with $B$.
+
+\textit{Proof.} It suffices to show that $A^p$ permutes with $B$, where $A^p$ denotes the subgroup of $p$th powers. The remaining assertions follow by iteration. We may assume $A\not\le B$. Put $L=AB$ and take a maximal subgroup $M$ of $L$ containing $B$.
+
+\sect{Why the index of $M$ is prime}
+Consider the action on the left cosets of $M$, and denote images in the faithful permutation group by bars. The group $A$ is transitive since $L=AM$. As $A$ is abelian, the stabilizer $A\cap M$ fixes every coset. Thus $\bar A$ acts regularly and its order is the degree $r=[L:M]$, a power of $p$. Also $M=(A\cap M)B$, so $\bar M=\bar B$ is abelian.
+
+If $\bar M$ is trivial then $\bar L=\bar A$ is cyclic with trivial maximal subgroup, so $r=p$. Otherwise $\bar M$ is a nontrivial core-free maximal subgroup, hence self-normalizing. Any two distinct conjugates intersect trivially. Indeed, their intersection is normalized by both abelian groups, which generate $\bar L$, so it is normal and contained in the core.
+
+In this nontrivial case the $r$ conjugates of $\bar M$ are precisely the point stabilizers. Their union has $1+r(|\bar M|-1)$ elements. Thus exactly $r-1$ elements fix no point. The nonidentity elements of $\bar A$ already account for all of them. Consequently $\bar A$ is normal. If $r>p$, its nontrivial proper characteristic subgroup $\bar A^p$ would give an intermediate subgroup
+\[
+ \bar M < \bar A^p\bar M < \bar L,
+\]
+contrary to maximality. Hence $r=p$ in all cases.
+
+Now $A\cap M=A^p$, and $M=A^p B$ is a subgroup, proving the lemma.\done
+
+\sect{No two bad cyclic $p$-groups can be nested}
+The lemma makes $d$ and $w$ nondecreasing along a cyclic $p$-chain. If $C$ of order $p^j$ is the first bad subgroup in the chain, (1) gives $w(C)=j+1\ge2$. An immediate successor $C'$ would have $D(C')=D(C)=0$, so $w(C')=1$, a contradiction. Thus all proper subgroups of any cyclic $p$-group are good, and every bad cyclic $p$-group $C$ has $w(C)=l(C)$.
+
+\foot{The prime index also follows from supersolvability of a product of two cyclic groups, a consequence of \href{https://doi.org/10.1007/BF01174144}{Huppert's Satz 34}.}
+% SECOND PART
+\newpage\head{03}{A nontrivial action at distinct primes}
+
+Suppose that $G$ is not nilpotent. We will use a subgroup $H=PQ$
+with $P$ normal in $H$, $Q=\langle y\rangle$ and
+\[
+ |P|=p^a,\qquad |Q|=q^k,\qquad [P,Q]\ne 1,\qquad [P,Q^q]=1,
+\]
+where $p$ and $q$ are distinct primes and $a,k\ge 1$. All weights,
+including those used inside $H$, are still computed in $G$.
+
+\paragraph{Existence of the subgroup.}
+Take a non-nilpotent subgroup $L$
+of least order. We first show that $L$ has a normal maximal subgroup.
+More generally, every nontrivial finite group $J$ whose proper subgroups
+are nilpotent has a normal maximal subgroup. Prove this by induction on
+$|J|$. If $J$ has a proper nontrivial normal subgroup, apply induction
+to the quotient and take the inverse image. A group of prime order is
+immediate. In the remaining case $J$ is nonabelian simple, and every
+maximal subgroup is nontrivial and self-normalizing.
+
+If two distinct maximal subgroups $U,V$ have nontrivial intersection,
+choose such a pair maximizing $|I|$ for $I=U\cap V$. The normalizers
+$N_U(I)$ and $N_V(I)$ strictly contain $I$ by the normalizer condition
+in nilpotent groups. For completeness, in a nilpotent group the first
+term of the upper central series not contained in a given proper subgroup
+normalizes that subgroup, since the preceding term lies inside it.
+Simplicity makes $N_J(I)$ proper. Any maximal subgroup containing it
+then meets both $U$ and $V$ in more than $|I|$ elements, so would have
+to equal both. Hence distinct maximal subgroups intersect trivially.
+The conjugates of each maximal subgroup $U$ together contribute
+$|J|(1-1/|U|)\ge |J|/2$ distinct nonidentity elements. Every nonidentity
+element lies in a maximal subgroup since $J$ is not cyclic. Thus there
+can only be one conjugacy class of maximal subgroups, which would force
+$|J|-1=|J|(1-1/|U|)$ and $U=J$, a contradiction.
+
+Now a normal maximal subgroup $M$ of $L$ is nilpotent and has prime
+index $q$. Each Sylow $p$-subgroup of $M$ for $p\ne q$ is characteristic
+in $M$ and normal in $L$. Their product, together with a Sylow
+$q$-subgroup of $L$, gives all of $L$ by orders. If the latter centralized
+each of those factors, $L$ would be nilpotent. Thus some $q$-element
+acts nontrivially on a $p$-subgroup $P$ that it normalizes.
+
+Choose such an element $y$ of smallest order
+for this $P$ and $q$. Then $y^q$ centralizes $P$, as required.
+
+\foot{We will compare the contributions of three conjugates of $Q$ with the number of cyclic subgroups in a smaller direct product.}
+\newpage\head{04}{Three conjugates suffice}
+Put $B=Q^q$, the unique maximal subgroup of $Q$. Then $B$ is central in $H$ and $Q$ is a Sylow $q$-subgroup of $H$. It cannot be normal, since normal subgroups $P,Q$ of coprime orders would commute. By Sylow’s theorem the number of conjugates of $Q$ in $H$ is greater than one and congruent to one modulo $q$, hence at least three.
+
+\sect{The weight of a bad cyclic subgroup}
+Every bad cyclic $C\le H$ has $w(C)\ge1$. Indeed the order of $C$ has at most two distinct prime divisors, so its proper subgroups are covered by two maximal subgroups $A_1,A_2$, allowing repetition. With $I=A_1\cap A_2$, inclusion--exclusion and $D(C)=0$ give
+\[
+  1-w(C)=D(I)-D(A_1)-D(A_2).
+\]
+If some $D(A_i)>0$, then $D(I)=l(I)\le l(A_i)=D(A_i)$ by (1). If both vanish, $D(I)$ must be zero, since $D(I)\ge1$ would contradict $w(C)>0$.
+
+\sect{Cyclic subgroups outside $PB$}
+Each cyclic $C\le H$ with $C\not\le PB$ maps onto $H/P$, since $PB/P$ is the unique maximal subgroup of that cyclic quotient. Hence $|Q|$ divides $|C|$. If $C$ permutes with a conjugate $Q'$ of $Q$, then $CQ'$ is a subgroup of $H$ of order $|C|[Q':C\cap Q']$. The $q$-part of $|C|$ is already the full $q$-part of $|H|$, forcing $Q'\le C$. As $C$ has only one subgroup of order $|Q|$, it cannot permute with every conjugate. Thus all cyclic subgroups outside $PB$ are bad.
+
+In particular $Q$ and all its conjugates are bad, since $q^k$ does not divide $|PB|$. Each has weight $l(Q)=1+l(B)$ by page 2. Every other cyclic subgroup outside $PB$ contributes at most zero to $D(H)$. Since $D(H)=0$, it follows that
+\[
+                       D(PB)\ge3l(B)>0.
+\]
+Consequently every cyclic subgroup of $P$ is good by (1).
+
+\sect{A moved subgroup of order $p$}
+Choose $z\in Q$ and $x\in P$ with $zx\ne xz$, minimizing the order of $x$. Since $\langle x\rangle$ is good, $\langle x\rangle Q$ is a subgroup. Its intersection with $P$ is $\langle x\rangle$, hence $Q$ normalizes $\langle x\rangle$. Put $u=zxz^{-1}x^{-1}\in\langle x\rangle$. By minimality $z$ centralizes $x^p$. Since $zxz^{-1}$ and $x$ both lie in the same cyclic group, $u^p=zx^pz^{-1}x^{-p}=1$. If $z$ centralized $u$, iteration of $zxz^{-1}=ux$ would give $u^{|z|}=1$, impossible since $u$ has order $p$.
+
+Thus $R=\langle u\rangle$ has order $p$. It is characteristic in $\langle x\rangle$ and hence normalized by $Q$. The action of $Q$ on $R$ is nontrivial. Since $B$ centralizes $R$, the same argument in $RQ$ gives $D(RB)\ge3l(B)$. But $RB=R\times B$ is cyclic of order $pq^{k-1}$, so $D(RB)\le l(RB)=2l(B)$. This contradiction excludes the non-nilpotent case.
+
+\newpage
+\head{05}{The nilpotent case at an odd prime}
+
+We have proved that $G$ is nilpotent under the two-value assumption. Hence $G$ is a direct product of its Sylow subgroups. Since there is a value below one, two cyclic subgroups fail to permute. Each splits into its primary components, and products are computed coordinatewise. Thus for some Sylow subgroup $P$ two cyclic subgroups of $P$ fail to permute. In particular $P$ is noncyclic and $D(P)=0$.
+
+Suppose $|P|$ is a power of an odd prime $p$. Under conjugation by $P$, a fixed cyclic subgroup is normal in $P$ and therefore normal in $G$ since the other Sylow factors centralize $P$. It has weight zero. All other orbits have size divisible by $p$, and the weights are integers by page 2. Consequently
+\[
+               l(P)=\sum_{C\in\cy(P)}w(C)\equiv0\pmod p.
+\]
+
+\sect{The classical count gives a different residue}
+In fact $l(K)\equiv 2\pmod p$ for every noncyclic finite $p$-group $K$ when $p$ is odd. This follows from the order-$p$ count and \href{https://doi.org/10.1112/plms/s2-2.1.142}{Miller's theorem}. Here is a direct proof by induction on $|K|$.
+
+Every proper subgroup is contained in $1\bmod p$ maximal subgroups. Indeed, homomorphisms to the additive group of $\F$ vanishing on the given subgroup form a nonzero vector space of some dimension $d$, since every maximal subgroup is normal of index $p$. Its nonzero maps give exactly those maximal subgroups as kernels, each $p-1$ times. Thus the count is $(p^d-1)/(p-1)$. Counting cyclic subgroups inside the maximal subgroups now gives
+\[
+  l(K)\equiv \sum_{M\text{ maximal in }K}l(M)\pmod p.
+\]
+There are $1\bmod p$ summands. Noncyclic maximals contribute $2\bmod p$ by induction. A cyclic maximal of order $p$ also contributes two.
+
+It remains to see that if a cyclic maximal $A=\langle a\rangle$ of order $p^k$ with $k\ge2$ exists, the number of cyclic maximals is divisible by $p$. In this case $K/A^p$ has order $p^2$ and exponent $p$, since every element has order at most $p^k$ and any $x\notin A$ has $x^p\in A^p$ (otherwise $x^p$ generates $A$). Fix such an $x$ and write $x^p=a^{ps}$ and $xax^{-1}=a^r$. Since $x$ has $p$-power order and the automorphism group of $A/A^p$ has order $p-1$, conjugation by $x$ acts trivially on $A/A^p$. This gives $r\equiv1\pmod p$ and
+\[
+ (a^i x)^p=a^{i(1+r+\cdots+r^{p-1})+ps},
+ \qquad 1+r+\cdots+r^{p-1}\equiv p\pmod {p^2}
+\]
+by the binomial theorem and oddness of $p$. Every maximal contains $A^p$ and the $p$ other maximals are $\langle A^p,a^i x\rangle$, $0\le i<p$. Each is cyclic exactly when $(a^i x)^p$ generates $A^p$, equivalently $i+s\ne0\bmod p$. Together with $A$ this gives $p$ cyclic maximals. The induction is complete, ruling out odd $p$.
+
+\newpage\head{06}{Good elements in a 2-group}
+It remains to rule out $p=2$. We work inside the Sylow $2$-subgroup $P$ but still use the weights defined in $G$. By page 2 every square in $P$ generates a good subgroup, and $w(C)-1>0$ for each bad cyclic subgroup $C$ of $P$.
+
+\paragraph{Closure of the good elements.}
+First observe that if $A,B$ are incomparable cyclic $2$-subgroups in a
+common $2$-subgroup and $AB=BA$, then $K=AB$ has a normal subgroup
+$N=A^2B^2$ with $K/N$ a Klein four group. Here $A^2$ denotes the subgroup
+of squares. Indeed, $A^2$ and $B^2$ are good, so $N$, $M=A^2B$ and
+$L=AB^2$ are subgroups. Since $A\cap B\le A^2\cap B^2$, the product
+formula for orders gives
+\[
+   |M|=|L|=|K|/2,\qquad |N|=|K|/4.
+\]
+The index-two subgroups $M,L$ are normal and distinct, since together they
+contain $A$ and $B$. Thus $N=M\cap L$ and the map to $K/M\times K/L$
+induces the asserted isomorphism.
+
+We claim that whenever $A,B$ are good cyclic subgroups in a common
+$2$-subgroup, every cyclic subgroup of $AB$ is good. Otherwise choose such
+a counterexample with $|AB|$ minimal. The factors are incomparable by
+heredity of goodness, and they permute. Use the notation $K,N,M,L$ just
+introduced. By minimality every cyclic subgroup of $M$ and of $L$ is good,
+and so the same holds for $N$. Write $T$ for the inverse image of the third
+subgroup of order two in $K/N$. Each cyclic subgroup of $K$ has cyclic
+image in $K/N$, so it is counted in exactly one of $M,L,T$ unless it lies
+in $N$, in which case it is counted three times. Summing $1-w(C)$ gives
+\[
+   D(M)+D(L)+D(T)=D(K)+2D(N)=2l(N).
+\]
+This is impossible because $D(T)\ge 0$, while $D(M)=l(M)>l(N)$ and
+$D(L)=l(L)>l(N)$. The strict inequalities follow by taking a cyclic
+subgroup generated by an element outside $N$. This proves the claim.
+
+Consequently, in every $2$-subgroup $H$, the set
+\[
+   U=\{u\in H:\langle u\rangle\text{ is good}\}
+\]
+is a subgroup. Indeed, it contains the identity, is closed under inversion
+and is closed under multiplication by the claim. If $U<H$, then
+$[H:U]=2$. To see this, for any $U<J\le H$ the equality $D(J)=0$ reads
+\[
+    l(U)=\sum_{\substack{C\le J,\ C\not\le U\\ C\ \mathrm{cyclic}}}
+                     (w(C)-1).
+    \tag{*}
+\]
+All summands are strictly positive. If $J<H$, an element outside $J$
+would give an extra positive summand for $H$, contradicting the same
+identity there. Thus $U$ is maximal in the finite $2$-group $H$, as required.
+
+\newpage\head{07}{Two incompatible counts}
+Suppose now that $X=\langle x\rangle$ and $Y=\langle y\rangle$ belong to a
+common $2$-subgroup but do not permute. Set $H=\langle x,y\rangle$ and let
+$U$ be as above. Both $x$ and $y$ lie outside $U$, so $U$ is normal of
+index two in $H$. The subgroup $V=X^2Y^2$ lies in $U$ and is normal in
+$H$. Indeed, $X^2$ and $Y^2$ are good, and $X,Y$ are incomparable.
+The product formula gives
+\[
+  |XY|=4|V|,\qquad |XY^2|=|X^2Y|=2|V|.
+\]
+Thus $V$ is normal in the subgroups $XY^2$ and $X^2Y$, which generate $H$.
+Since $XY$ is not a subgroup, $|H|>|XY|$. Hence $m=[U:V]>2$, so $m\ge4$.
+
+The images of $x,y$ in $H/V$ are involutions. A word in these involutions
+has even length precisely when it represents an element of $U/V$.
+Cancelling consecutive equal letters shows that $U/V$ is cyclic, generated
+by $xyV$, and that every element outside $U/V$ is an involution. For each
+of the $m$ cosets $zV$ lying outside $U$, the subgroup $J_z=V\cup zV$
+therefore has $J_z\cap U=V$. Applying $(*)$ inside $J_z$, with $V$ as its
+subgroup of good elements, gives
+\[
+   \sum_{\substack{C\le J_z,\ C\not\le V\\ C\ \mathrm{cyclic}}}(w(C)-1)=l(V).
+\]
+Every cyclic subgroup of $H$ outside $U$ occurs in exactly one of these
+sums, since its image in $H/V$ has a unique nonidentity element. Summing
+and applying $(*)$ in $H$ gives $l(U)=m\,l(V)$.
+
+For the opposite inequality, write $o(a)$ for the order of an element.
+In $U$ we have
+\[
+      o(ab)\le\max\{o(a),o(b)\} \qquad (a,b\in U).
+\]
+We prove this by induction on the maximum order, with the case of order
+one immediate. If $A=\langle a\rangle$ and $B=\langle b\rangle$ are
+comparable the assertion follows inside the larger cyclic subgroup.
+Otherwise, they permute by goodness, and the Klein four quotient above
+shows that $(ab)^2\in A^2B^2$. Write this square as a product of an element
+of $A^2$ and one of $B^2$. Both orders are at most half the original
+maximum, so induction proves the bound.
+
+Choose a representative $u$ of minimum order in each coset $uV$ of $V$ in
+$U$. For $v\in V$ the bound applied to $u^{-1}$ and $uv$ gives
+$o(v)\le o(uv)$. Euler's totient $\varphi$ is nondecreasing on powers of
+two, including $1$. Thus
+\[
+  \sum_{v\in V}\frac{1}{\varphi(o(uv))}
+    \le \sum_{v\in V}\frac{1}{\varphi(o(v))}=l(V),
+\]
+where each cyclic subgroup contributes one through its generators.
+For a generating coset of $U/V$, the order of $u$ is at least $m\ge4$,
+so the inequality is strict at $v=1$. Summing over the $m$ cosets gives
+$l(U)<m\,l(V)$, a contradiction.
+
+This excludes the last possible prime and proves the theorem.\done
+
+\foot{Benjamin Liu directed the research. OpenAI Codex agents developed the proof and manuscript. The accompanying Lean project formalizes the theorem. There has been no external peer review. Priority remains unconfirmed.}
+\end{document}

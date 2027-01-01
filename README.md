@@ -7,6 +7,8 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 | ID | Project | Contribution | Materials |
 |:---|:---|:---|:---|
+| M0012 | [Two relative subgroup degrees](projects/two-degree-obstructions) | Three necessary conditions in Lean. The full classification is a written draft | [Paper](projects/two-degree-obstructions/paper/Classification.pdf) · [Proofs](projects/two-degree-obstructions/Solution.lean) · [Source audit](projects/two-degree-obstructions/SOURCES.md) |
+| M0011 | [Relative cyclic subgroup degrees](projects/cyclic-relative-gap) | No finite group has exactly two relative cyclic subgroup commutativity degrees | [Paper](projects/cyclic-relative-gap/paper/CyclicGap.pdf) · [Proofs](projects/cyclic-relative-gap/Solution.lean) · [Source audit](projects/cyclic-relative-gap/SOURCES.md) |
 | M0010 | [Relative subgroup degrees](projects/nilpotent-relative-degrees) | A finite nilpotent group cannot have exactly two relative subgroup commutativity degrees | [Paper](projects/nilpotent-relative-degrees/paper/TwoDegrees.pdf) · [Proofs](projects/nilpotent-relative-degrees/Solution.lean) · [Source audit](projects/nilpotent-relative-degrees/SOURCES.md) |
 | M0009 | [Equal subgroup commutativity degrees](projects/equal-subgroup-degrees) | Both probabilities equal $5/6$ at order 96 and their common values are dense in $[0,1]$ | [Paper](projects/equal-subgroup-degrees/paper/EqualDegrees.pdf) · [Proofs](projects/equal-subgroup-degrees/Solution.lean) · [Source audit](projects/equal-subgroup-degrees/SOURCES.md) |
 | M0008 | [Absolute centers](projects/absolute-centers) | Every finite abelian group is completely $L$-realisable | [Paper](projects/absolute-centers/paper/AbsoluteCenters.pdf) · [Proofs](projects/absolute-centers/Solution.lean) · [Source audit](projects/absolute-centers/SOURCES.md) |
@@ -17,6 +19,18 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 | M0003 | [Factorizations of finite p-groups](projects/prime-power-factorizations) | Conjecture 6 proved with a unique maximizer and bounds at fixed factor orders | [Paper](projects/prime-power-factorizations/paper/Factorizations.pdf) · [Proofs](projects/prime-power-factorizations/Solution.lean) · [Verification](verification/M0003.json) |
 | M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
 | M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
+
+## M0012 · Necessary conditions for two relative subgroup degrees
+
+[Lazorec and Tărnăuceanu, Problem 2.6](https://publi.math.unideb.hu/paper/2285/download/10_5486_PMD_2019_8290.pdf#page=7) asks which finite groups have exactly two relative subgroup commutativity degrees. The proposed list consists of direct products of $S_3$ with a group of order coprime to six in which every pair of subgroups permutes.
+
+The [Lean proofs](projects/two-degree-obstructions/Solution.lean) give three necessary conditions. In particular, if a $p$-subgroup fails to permute with another subgroup, it maps onto a quotient of order $p$. The [paper](projects/two-degree-obstructions/paper/Classification.pdf) gives a written argument for the full classification. The count forcing a copy of $S_3$ and the final splitting argument still need Lean verification.
+
+## M0011 · Relative cyclic subgroup degrees
+
+Fix a finite group $G$. For each subgroup $H$, choose a cyclic subgroup of $H$ and a cyclic subgroup of $G$ independently and uniformly. [Lazorec, Conjecture 3.10](https://www.pmf.ni.ac.rs/filomat-content/2019/33-13/33-13-4-10215.pdf#page=9) predicts that the probability of the two subgroups permuting never takes exactly two values.
+
+The [Lean proof](projects/cyclic-relative-gap/Solution.lean) establishes the conjecture for every finite group. If any pair of cyclic subgroups fails to permute, then some proper subgroup gives a third probability, distinct from both one and the probability at $G$. The [source audit](projects/cyclic-relative-gap/SOURCES.md) describes the prior results. M0010 treats the different experiment of choosing from all subgroups.
 
 ## M0010 · Relative subgroup commutativity degrees
 
@@ -95,7 +109,7 @@ The build checks each cataloged `Solution.lean` theorem against an allowlist of 
 
 The complete Git histories of the two original imports are part of this repository. The [catalog](catalog.json) records exact theorem names and the verified source commits. For projects with a recorded verification commit, CI compares the project directory with its verified Git tree before building the proofs.
 
-Palomar ran independent mechanical checks on the pinned commits for [M0008](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53132471537), [M0007](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53115385763), [M0006](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53121933577), [M0005](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53125545865), [M0004](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099487067), [M0003](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099039484), [M0002](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038) and [M0001](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544). The [summaries](verification) include the SHA-256 digests of the original reports. Mechanical verification alone establishes neither peer review nor permanent registry inclusion.
+Palomar ran independent mechanical checks on the pinned commits for [M0009](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53146537807), [M0008](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53132471537), [M0007](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53115385763), [M0006](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53121933577), [M0005](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53125545865), [M0004](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099487067), [M0003](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099039484), [M0002](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038) and [M0001](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544). The [summaries](verification) include the SHA-256 digests of the original reports. Mechanical verification alone establishes neither peer review nor permanent registry inclusion.
 
 Benjamin Liu directed the projects and maintains the collection. OpenAI Codex agents contributed to research, proof development, verification and writing. See each project for its credits. The organization of the collection draws on [Clare Lab’s mathematics repository](https://github.com/clareLab/math).
 

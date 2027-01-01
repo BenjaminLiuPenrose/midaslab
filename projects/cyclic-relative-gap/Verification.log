@@ -1,0 +1,353 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+'Independent.relative_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.no_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct statements compiled.
+def Gap.csd : {G : Type} → [inst : Group G] → Subgroup G → ℚ :=
+fun {G} [Group G] H =>
+  ↑(Nat.card { r // r.1 ≤ H ∧ IsCyclic ↥r.1 ∧ IsCyclic ↥r.2 ∧ ↑r.1 * ↑r.2 = ↑r.2 * ↑r.1 }) /
+    (↑(Nat.card { X // IsCyclic ↥X }) * ↑(Nat.card { Y // IsCyclic ↥Y }))
+def Gap.Perm : {G : Type} → [inst : Group G] → Subgroup G → Subgroup G → Prop :=
+fun {G} [Group G] X Y => ↑X * ↑Y = ↑Y * ↑X
+def Gap.Good : {G : Type} → [inst : Group G] → Subgroup G → Prop :=
+fun {G} [Group G] X => ∀ (Y : Subgroup G), IsCyclic ↥Y → Gap.Perm X Y
+def Gap.AllGood : {G : Type} → [inst : Group G] → Subgroup G → Prop :=
+fun {G} [Group G] H => ∀ X ≤ H, IsCyclic ↥X → Gap.Good X
+def Gap.D : {G : Type} → [inst : Group G] → [Fintype (Subgroup G)] → (Subgroup G → ℚ) → Subgroup G → ℚ :=
+fun {G} [Group G] [Fintype (Subgroup G)] w H => ∑ X ∈ Gap.cyc H, (1 - w X)
+Gap.perm_down {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)] {A B C : Subgroup G} (hp : IsPGroup p ↥A)
+  (ha : IsCyclic ↥A) (hb : IsCyclic ↥B) (h : Gap.Perm A B) (hc : C ≤ A) : Gap.Perm C B
+'Gap.perm_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.ChainAux.stabilizes_all {G : Type} [Group G] {A M : Subgroup G} (ha : IsCyclic ↥A)
+  (full : ∀ (g : G), ∃ x ∈ A, ∃ y ∈ M, x * y = g) : A ⊓ M ≤ M.normalCore
+'Gap.ChainAux.stabilizes_all' depends on axioms: [propext, Quot.sound]
+Gap.ChainAux.regular_simple {G : Type} [Group G] {A M : Subgroup G} [Finite G] (ha : IsCyclic ↥A)
+  (full : ∀ (g : G), ∃ x ∈ A, ∃ y ∈ M, x * y = g) (hm : IsCoatom M) (hc : M.normalCore = ⊥) (hcy : IsCyclic ↥M)
+  {C : Subgroup G} (hlt : C < A) : C ≤ M
+'Gap.ChainAux.regular_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.ChainAux.proper_le_maximal {G : Type} [Group G] {A B C M : Subgroup G} [Finite G] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp : IsPGroup p ↥A) (ha : IsCyclic ↥A) (hb : IsCyclic ↥B) (full : ∀ (g : G), ∃ x ∈ A, ∃ y ∈ B, x * y = g)
+  (hm : IsCoatom M) (hbm : B ≤ M) (hc : C < A) : C ≤ M
+'Gap.ChainAux.proper_le_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.localize {G : Type} [Group G] [Finite G] (H K : Subgroup G) (h : ¬Gap.Perm H K) :
+  ∃ p, ∃ (_ : Nat.Prime p), ∃ X, IsPGroup p ↥X ∧ X ≤ H ∧ ¬Gap.Perm X K
+'Gap.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.fixed_normal {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] {p : ℕ} [Fact (Nat.Prime p)] (P : Sylow p G)
+  (X : Subgroup G) (hX : X ≤ ↑P) (h : ∀ (g : ↥↑P), ∀ x ∈ X, ↑g * x * (↑g)⁻¹ ∈ X) : X.Normal
+'Gap.fixed_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.local_pair {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] (A B : Subgroup G) (ca : IsCyclic ↥A)
+  (cb : IsCyclic ↥B) (h : ¬Gap.Perm A B) :
+  ∃ p, ∃ (_ : Nat.Prime p), ∃ P X Y, X ≤ ↑P ∧ Y ≤ ↑P ∧ IsCyclic ↥X ∧ IsCyclic ↥Y ∧ ¬Gap.Perm X Y
+'Gap.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.spread_card {G : Type} [Group G] [Finite G] (M K : Subgroup G) (hK : K ≤ M)
+  (hi : ∀ a ∈ M, a ∉ K → ∀ (g : G), g * a * g⁻¹ ∈ M → g ∈ M) :
+  M.index * (Nat.card ↥M - Nat.card ↥K) ≤ (Gap.spread M K).ncard
+'Gap.spread_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.maximal_self {G : Type} [Group G] {M : Subgroup G} (h : IsCoatom M) (hn : ¬M.Normal) : Subgroup.normalizer ↑M = M
+'Gap.maximal_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.spread_large {G : Type} [Group G] [Finite G]
+  (sep : ∀ (U V : Subgroup G), IsCoatom U → IsCoatom V → U ≠ V → U ⊓ V = ⊥) {M : Subgroup G} (hM : IsCoatom M)
+  (hn : ¬M.Normal) : Nat.card G ≤ 2 * (Gap.spread M ⊥).ncard
+'Gap.spread_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.not_separated {G : Type} [Group G] [Finite G] (hne : Nontrivial G) (ha : ∀ (M : Subgroup G), IsCoatom M → ¬M.Normal)
+  (sep : ∀ (U V : Subgroup G), IsCoatom U → IsCoatom V → U ≠ V → U ⊓ V = ⊥) : False
+'Gap.not_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.upper {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] {B R : Subgroup G} (hr : Nat.Prime (Nat.card ↥R))
+  (c : B ≤ Subgroup.centralizer ↑R) (co : (Nat.card ↥R).Coprime (Nat.card ↥B)) :
+  (Gap.cyc (R ⊔ B)).card ≤ 2 * (Gap.cyc B).card
+'Gap.Cross.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.no_action {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] {p q : ℕ} [primeP : Fact (Nat.Prime p)]
+  [primeQ : Fact (Nat.Prime q)] {P Q : Subgroup G} {w : Subgroup G → ℚ} (hw : Gap.Rules w) (hne : p ≠ q)
+  (hp : IsPGroup p ↥P) (hq : IsPGroup q ↥Q) (cq : IsCyclic ↥Q) (hn : Q ≤ Subgroup.normalizer ↑P)
+  (act : ¬Q ≤ Subgroup.centralizer ↑P) (small : ∀ B < Q, B ≤ Subgroup.centralizer ↑P) : False
+'Gap.Cross.no_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.nilpotent {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] (w : Subgroup G → ℚ) (hw : Gap.Rules w) :
+  Group.IsNilpotent G
+'Gap.nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.sup_of_perm {G : Type} [Group G] {A B : Subgroup G} (h : Gap.Perm A B) : ↑(A ⊔ B) = ↑A * ↑B
+'Gap.Cross.sup_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.card_prod {G : Type} [Group G] {A B H : Subgroup G} (h : ↑H = ↑A * ↑B) :
+  Nat.card ↥H * Nat.card ↥(A ⊓ B) = Nat.card ↥A * Nat.card ↥B
+'Gap.Cross.card_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.card_join {G : Type} [Group G] {A B : Subgroup G} (hn : B ≤ Subgroup.normalizer ↑A)
+  (hc : (Nat.card ↥A).Coprime (Nat.card ↥B)) : Nat.card ↥(A ⊔ B) = Nat.card ↥A * Nat.card ↥B
+'Gap.Cross.card_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.cyclic_le {G : Type} [Group G] {A B H : Subgroup G} [Finite G] (h : IsCyclic ↥H) (ha : A ≤ H) (hb : B ≤ H)
+  (hd : Nat.card ↥A ∣ Nat.card ↥B) : A ≤ B
+'Gap.Cross.cyclic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.absorb {G : Type} [Group G] {A B H : Subgroup G} [Finite G] {n : ℕ} (ha : A ≤ H) (hb : B ≤ H)
+  (he : Nat.card ↥H = n * Nat.card ↥B) (hc : n.Coprime (Nat.card ↥B)) (hp : Gap.Perm A B)
+  (hd : Nat.card ↥B ∣ Nat.card ↥A) : B ≤ A
+'Gap.Cross.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.projects {G : Type} [Group G] {A B : Subgroup G} [Finite G] {X D : Subgroup G}
+  (hn : B ≤ Subgroup.normalizer ↑A) (hc : (Nat.card ↥A).Coprime (Nat.card ↥B)) (hm : ∀ S < B, S ≤ D) (hx : X ≤ A ⊔ B)
+  (ho : ¬X ≤ A ⊔ D) : Nat.card ↥B ∣ Nat.card ↥X
+'Gap.Cross.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.cyc_mono {G : Type} [Group G] [Fintype (Subgroup G)] {A C : Subgroup G} (h : A ≤ C) : Gap.cyc A ⊆ Gap.cyc C
+'Gap.Cross.cyc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.cyc_pos {G : Type} [Group G] [Fintype (Subgroup G)] (B : Subgroup G) : 0 < ↑(Gap.cyc B).card
+'Gap.Cross.cyc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.lower {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] {p q : ℕ} [primeP : Fact (Nat.Prime p)]
+  [primeQ : Fact (Nat.Prime q)] {P Q B : Subgroup G} {w : Subgroup G → ℚ} (hw : Gap.Rules w) (hne : p ≠ q)
+  (hp : IsPGroup p ↥P) (hq : IsPGroup q ↥Q) (cq : IsCyclic ↥Q) (hn : Q ≤ Subgroup.normalizer ↑P)
+  (act : ¬Q ≤ Subgroup.centralizer ↑P) (bl : B < Q) (bm : ∀ X < Q, X ≤ B) : 3 * ↑(Gap.cyc B).card ≤ Gap.D w (P ⊔ B)
+'Gap.Cross.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.Copy.act {G : Type} [Group G] [Fintype (Subgroup G)] {Q H Y : Subgroup G} {w : Subgroup G → ℚ}
+  (hw : Gap.Rules w) (hy : Gap.Cross.Copy w Q H Y) {x : G} (hx : x ∈ H) : Gap.Cross.Copy w Q H (ConjAct.toConjAct x • Y)
+'Gap.Cross.Copy.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.triple {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] {P Q : Subgroup G} {w : Subgroup G → ℚ}
+  (hw : Gap.Rules w) (hc : (Nat.card ↥P).Coprime (Nat.card ↥Q)) (cq : IsCyclic ↥Q) (hn : Q ≤ Subgroup.normalizer ↑P)
+  (act : ¬Q ≤ Subgroup.centralizer ↑P) :
+  ∃ Y Z, Gap.Cross.Copy w Q (P ⊔ Q) Y ∧ Gap.Cross.Copy w Q (P ⊔ Q) Z ∧ Q ≠ Y ∧ Q ≠ Z ∧ Y ≠ Z
+'Gap.Cross.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.bad_large {G : Type} [Group G] [Finite G] {Q H Y C : Subgroup G} {n : ℕ} (he : Nat.card ↥H = n * Nat.card ↥Q)
+  (hc : n.Coprime (Nat.card ↥Q)) (hq : Q ≤ H) (cq : IsCyclic ↥Q) (hy : Y ≤ H) (cy : IsCyclic ↥Y)
+  (eq : Nat.card ↥Y = Nat.card ↥Q) (ne : Q ≠ Y) (hC : C ≤ H) (cc : IsCyclic ↥C) (hd : Nat.card ↥Q ∣ Nat.card ↥C) :
+  ¬Gap.Good C
+'Gap.Cross.bad_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.normalizes {G : Type} [Group G] {P Q R : Subgroup G} (hn : Q ≤ Subgroup.normalizer ↑P)
+  (co : (Nat.card ↥P).Coprime (Nat.card ↥Q)) (cq : IsCyclic ↥Q) (good : Gap.AllGood P) (hr : R ≤ P) (cr : IsCyclic ↥R) :
+  Q ≤ Subgroup.normalizer ↑R
+'Gap.Cross.normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.prime_action {G : Type} [Group G] [Finite G] {p q : ℕ} [primeP : Fact (Nat.Prime p)]
+  [primeQ : Fact (Nat.Prime q)] {P Q : Subgroup G} (hne : p ≠ q) (hp : IsPGroup p ↥P) (hq : IsPGroup q ↥Q)
+  (cq : IsCyclic ↥Q) (hn : Q ≤ Subgroup.normalizer ↑P) (act : ¬Q ≤ Subgroup.centralizer ↑P) (good : Gap.AllGood P) :
+  ∃ R ≤ P, Nat.card ↥R = p ∧ Q ≤ Subgroup.normalizer ↑R ∧ ¬Q ≤ Subgroup.centralizer ↑R
+'Gap.Cross.prime_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.cover {G : Type} [Group G] [Finite G] {C : Subgroup G} (hc : IsCyclic ↥C) (ne : C ≠ ⊥) {r : ℕ}
+  (hr : Nat.Prime r) : ∃ A < C, ∀ X ≤ C, r ∣ X.relIndex C → X ≤ A
+'Gap.Cross.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.coatom_p {G : Type} [Group G] [Finite G] {C : Subgroup G} {q : ℕ} [hq : Fact (Nat.Prime q)] (hc : IsCyclic ↥C)
+  (hg : IsPGroup q ↥C) (ne : C ≠ ⊥) : ∃ A < C, ∀ X < C, X ≤ A
+'Gap.Cross.coatom_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.D_good {G : Type} [Group G] {H : Subgroup G} [Fintype (Subgroup G)] {w : Subgroup G → ℚ} (hw : Gap.Rules w)
+  (ha : Gap.AllGood H) : Gap.D w H = ↑(Gap.cyc H).card
+'Gap.Cross.D_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.D_nonneg {G : Type} [Group G] [Fintype (Subgroup G)] {w : Subgroup G → ℚ} (hw : Gap.Rules w)
+  (H : Subgroup G) : 0 ≤ Gap.D w H
+'Gap.Cross.D_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Cross.weight_ge {G : Type} [Group G] [Finite G] {C : Subgroup G} [Fintype (Subgroup G)] {w : Subgroup G → ℚ}
+  (hw : Gap.Rules w) (hc : IsCyclic ↥C) (bad : ¬Gap.Good C) {p q i j : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q)
+  (hd : Nat.card ↥C ∣ p ^ i * q ^ j) : 1 ≤ w C
+'Gap.Cross.weight_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.failures_zero {G : Type} [Group G] {X : Subgroup G} (h : Gap.Good X) : Gap.Degrees.failures X = 0
+'Gap.Degrees.failures_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.failures_conj {G : Type} [Group G] (g : G) (X : Subgroup G) :
+  Gap.Degrees.failures (Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) X) = Gap.Degrees.failures X
+'Gap.Degrees.failures_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.bot_good {G : Type} [Group G] : Gap.Good ⊥
+'Gap.Degrees.bot_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.card_cyc {G : Type} [Group G] [Fintype (Subgroup G)] (H : Subgroup G) :
+  (Gap.cyc H).card = Nat.card { X // IsCyclic ↥X }
+'Gap.Degrees.card_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.cyc_pos {G : Type} [Group G] [Fintype (Subgroup G)] (H : Subgroup G) : 0 < (Gap.cyc H).card
+'Gap.Degrees.cyc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.ambient_pos {G : Type} [Group G] [Fintype (Subgroup G)] : 0 < Nat.card { Y // IsCyclic ↥Y }
+'Gap.Degrees.ambient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.failures_pos {G : Type} [Group G] [Fintype (Subgroup G)] {X : Subgroup G} (h : ¬Gap.Good X) :
+  0 < Gap.Degrees.failures X
+'Gap.Degrees.failures_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.complement {G : Type} [Group G] [Fintype (Subgroup G)] (H : Subgroup G) :
+  ∑ X ∈ Gap.cyc H, ↑(Gap.Degrees.failures X) = (1 - Gap.csd H) * (↑(Gap.cyc H).card * ↑(Nat.card { Y // IsCyclic ↥Y }))
+'Gap.Degrees.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.perfect {G : Type} [Group G] [Fintype (Subgroup G)] {H : Subgroup G} (good : Gap.AllGood H) : Gap.csd H = 1
+'Gap.Degrees.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.imperfect {G : Type} [Group G] [Fintype (Subgroup G)] {H : Subgroup G} (bad : ¬Gap.AllGood H) :
+  Gap.csd H < 1
+'Gap.Degrees.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.two_values {G : Type} [Group G] [Fintype (Subgroup G)] (h : (Set.range Gap.csd).ncard = 2) :
+  ∃ t < 1, (∃ H, ¬Gap.AllGood H) ∧ ∀ (H : Subgroup G), ¬Gap.AllGood H → Gap.csd H = t
+'Gap.Degrees.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.scale_pos {G : Type} [Group G] [Fintype (Subgroup G)] {t : ℚ} (ht : t < 1) :
+  0 < (1 - t) * ↑(Nat.card { Y // IsCyclic ↥Y })
+'Gap.Degrees.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.normalized_total {G : Type} [Group G] [Fintype (Subgroup G)] {t : ℚ} (ht : t < 1) (H : Subgroup G)
+  (he : Gap.csd H = t) : Gap.D (Gap.Degrees.normalized t) H = 0
+'Gap.Degrees.normalized_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.chain {G : Type} [Group G] [Finite G] {p : ℕ} [Fact (Nat.Prime p)] {A X B : Subgroup G} (hp : IsPGroup p ↥B)
+  (hc : IsCyclic ↥B) (a : A ≤ B) (x : X ≤ B) : A ≤ X ∨ X ≤ A
+'Gap.Degrees.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Degrees.proper_good {G : Type} [Group G] [Fintype (Subgroup G)] [Finite G] {w : Subgroup G → ℚ} (hb : w ⊥ = 0)
+  (tot : ∀ (H : Subgroup G), ¬Gap.AllGood H → Gap.D w H = 0)
+  (mono : ∀ {p : ℕ} [Fact (Nat.Prime p)] {X Y : Subgroup G}, IsPGroup p ↥Y → IsCyclic ↥Y → X ≤ Y → w X ≤ w Y) {p : ℕ}
+  [Fact (Nat.Prime p)] {A B : Subgroup G} (hp : IsPGroup p ↥B) (cb : IsCyclic ↥B) (lt : A < B) : Gap.Good A
+'Gap.Degrees.proper_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.rules_of_two {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)]
+  (down :
+    ∀ {p : ℕ} [Fact (Nat.Prime p)] {A B C : Subgroup G},
+      IsPGroup p ↥A → IsCyclic ↥A → IsCyclic ↥B → Gap.Perm A B → C ≤ A → Gap.Perm C B)
+  (h : (Set.range Gap.csd).ncard = 2) : ∃ w, Gap.Rules w ∧ ∃ X Y, IsCyclic ↥X ∧ IsCyclic ↥Y ∧ ¬Gap.Perm X Y
+'Gap.rules_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.normal_max {G : Type} [Group G] [Finite G] [Nontrivial G] (nil : ∀ (U : Subgroup G), U ≠ ⊤ → Group.IsNilpotent ↥U) :
+  ∃ M, IsCoatom M ∧ M.Normal
+'Gap.normal_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.odd_card {p : ℕ} [Fact (Nat.Prime p)] (hp : p ≠ 2) (K : Type) [Group K] [Finite K] (hg : IsPGroup p K)
+  (hn : ¬IsCyclic K) : Nat.card { H // IsCyclic ↥H } ≡ 2 [MOD p]
+'Gap.odd_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.OddAux.early_pow {p m : ℕ} [hp : Fact (Nat.Prime p)] {K : Type} [Group K] [Finite K] (hk : Nat.card K = p ^ (m + 1))
+  (hn : ¬IsCyclic K) (x : K) : x ^ p ^ m = 1
+'Gap.OddAux.early_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.OddAux.exceptional {p m : ℕ} [hp : Fact (Nat.Prime p)] {K : Type} [Group K] [Finite K] (ho : p ≠ 2)
+  (hk : Nat.card K = p ^ (m + 3)) (hn : ¬IsCyclic K) (A : Subgroup K) (hc : IsCyclic ↥A) (hi : A.index = p)
+  (hs : Nat.card ↥A = p ^ (m + 2)) : ∃ S, S ≠ ⊤ ∧ ∀ (H : Subgroup K), Nat.card ↥H = p ^ (m + 2) → (¬IsCyclic ↥H ↔ S ≤ H)
+'Gap.OddAux.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.weighted_orbit_sum {A Ω : Type} [Group A] [Fintype Ω] [MulAction A Ω] {p : ℕ} [Fact (Nat.Prime p)]
+  (hp : IsPGroup p A) (f : Ω → ℤ) (hinv : ∀ (g : A) (x : Ω), f (g • x) = f x)
+  (hzero : ∀ (x : Ω), (∀ (g : A), g • x = x) → f x = 0) : ↑p ∣ ∑ x, f x
+'Gap.weighted_orbit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.orbit_zero {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] {p : ℕ} [Fact (Nat.Prime p)] (P N : Subgroup G)
+  (hp : IsPGroup p ↥P) (hn : N ≤ P) (hi : ∀ (g : ↥P), ∀ x ∈ N, ↑g * x * (↑g)⁻¹ ∈ N) (w : Subgroup G → ℤ)
+  (hw : ∀ (g : G) (X : Subgroup G), w (Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj g)) X) = w X)
+  (hz : ∀ X ≤ P, (∀ (g : ↥P), ∀ x ∈ X, ↑g * x * (↑g)⁻¹ ∈ X) → w X = 0) : ↑p ∣ ∑ X with X ≤ N, w X
+'Gap.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.sylow_dvd {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] [Group.IsNilpotent G] {p : ℕ} [Fact (Nat.Prime p)]
+  (w : Subgroup G → ℚ) (hw : Gap.Rules w) (P : Sylow p G) (hbad : ¬Gap.AllGood ↑P) : p ∣ (Gap.cyc ↑P).card
+'Gap.sylow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.odd_case {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] [Group.IsNilpotent G] {p : ℕ} [Fact (Nat.Prime p)]
+  (w : Subgroup G → ℚ) (hw : Gap.Rules w) (cc : ∀ (H : Subgroup G), (Gap.cyc H).card = Nat.card { X // IsCyclic ↥X })
+  (hp : p ≠ 2) (P : Sylow p G) (X Y : Subgroup G) (hx : X ≤ ↑P) (hy : Y ≤ ↑P) (cx : IsCyclic ↥X) (cy : IsCyclic ↥Y) :
+  Gap.Perm X Y
+'Gap.odd_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.third_half {G : Type} [Group G] {H M L : Subgroup G} (hm : Gap.Two.Half H M) (hl : Gap.Two.Half H L) :
+  Gap.Two.Half H (Gap.Two.third hm hl)
+'Gap.Two.third_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.half_ext {G : Type} [Group G] {x y : G} {H M L : Subgroup G} (e : H = Subgroup.zpowers x ⊔ Subgroup.zpowers y)
+  (hm : Gap.Two.Half H M) (hl : Gap.Two.Half H L) (ex : x ∈ M ↔ x ∈ L) (ey : y ∈ M ↔ y ∈ L) : M = L
+'Gap.Two.half_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.split_halves {G : Type} [Group G] {x y : G} {H M L U : Subgroup G}
+  (e : H = Subgroup.zpowers x ⊔ Subgroup.zpowers y) (hm : Gap.Two.Half H M) (hl : Gap.Two.Half H L)
+  (hu : Gap.Two.Half H U) (xm : x ∈ M) (yl : y ∈ L) (xl : x ∉ L) (ym : y ∉ M) (xu : x ∉ U) (yu : y ∉ U) :
+  U = Gap.Two.third hm hl ∧ U ⊓ M = M ⊓ L
+'Gap.Two.split_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.involution {G : Type} [Group G] {A : Subgroup G} [Finite G] {a : G} (ga : Gap.Good (Subgroup.zpowers a))
+  (ha : a ^ 2 = 1) (cx : IsCyclic ↥A) : a ∈ Subgroup.normalizer ↑A
+'Gap.Two.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.generates {G : Type} [Group G] {x y : G} {H M : Subgroup G} [Finite G]
+  (e : H = Subgroup.zpowers x ⊔ Subgroup.zpowers y) (h : IsPGroup 2 ↥H) (hm : Gap.Two.Half H M) (xm : x ∈ M)
+  (ym : y ∉ M) {a : G} (ah : a ∈ H) (am : a ∉ M) : H ≤ Subgroup.zpowers x ⊔ Subgroup.zpowers a
+'Gap.Two.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.forbid {G : Type} [Group G] {x y : G} [Finite G] [Fintype (Subgroup G)] (w : Subgroup G → ℚ) (hw : Gap.Rules w)
+  (h : IsPGroup 2 ↥(Subgroup.zpowers x ⊔ Subgroup.zpowers y))
+  (fail : ¬Gap.Perm (Subgroup.zpowers x) (Subgroup.zpowers y)) : False
+'Gap.Two.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.two_case {G : Type} [Group G] [Finite G] [Fintype (Subgroup G)] (w : Subgroup G → ℚ) (hw : Gap.Rules w)
+  (P : Subgroup G) (hP : IsPGroup 2 ↥P) (X Y : Subgroup G) (hx : X ≤ P) (hy : Y ≤ P) (cx : IsCyclic ↥X)
+  (cy : IsCyclic ↥Y) : Gap.Perm X Y
+'Gap.two_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.generator_count {G : Type} [Group G] [Fintype G] {A H : Subgroup G} (a : A ≤ H) (ca : IsCyclic ↥A) :
+  {g ∈ Gap.Two.elts H | Subgroup.zpowers g = A}.card = (Nat.card ↥A).totient
+'Gap.Two.generator_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.sum_contribution {G : Type} [Group G] [Fintype G] [Fintype (Subgroup G)] (H : Subgroup G) :
+  ∑ g ∈ Gap.Two.elts H, Gap.Two.contribution g = ↑(Gap.cyc H).card
+'Gap.Two.sum_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.cyclic_gap {G : Type} [Group G] [Fintype G] {U M H : Subgroup G} [Fintype (Subgroup G)] (h : IsPGroup 2 ↥U)
+  (hg : Gap.AllGood U) (hm : Gap.Two.Half H M) (le : U ≤ H) (lt : ¬U ≤ M) (no : ∀ a ∈ U, a ∉ M → a ^ 2 ≠ 1) :
+  ↑(Gap.cyc U).card < 2 * ↑(Gap.cyc (U ⊓ M)).card
+'Gap.Two.cyclic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.split_product {G : Type} [Group G] {A B M : Subgroup G} (h : Gap.Perm A B) (a : A ≤ M) (m : M ≤ A ⊔ B) :
+  M = A ⊔ B ⊓ M
+'Gap.Two.split_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.incomparable_halves {G : Type} [Group G] {A B : Subgroup G} [Finite G] (h : IsPGroup 2 ↥(A ⊔ B)) (ha : ¬A ≤ B)
+  (hb : ¬B ≤ A) :
+  ∃ M L, Gap.Two.Half (A ⊔ B) M ∧ Gap.Two.Half (A ⊔ B) L ∧ A ≤ M ∧ B ≤ L ∧ ¬B ≤ M ∧ ¬A ≤ L ∧ M < A ⊔ B ∧ L < A ⊔ B
+'Gap.Two.incomparable_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.hereditary {G : Type} [Group G] {A : Subgroup G} [Fintype (Subgroup G)] {w : Subgroup G → ℚ} (hw : Gap.Rules w)
+  (h : IsPGroup 2 ↥A) (ca : IsCyclic ↥A) (ga : Gap.Good A) : Gap.AllGood A
+'Gap.Two.hereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.good_sup {G : Type} [Group G] {A B H : Subgroup G} [Fintype (Subgroup G)] {w : Subgroup G → ℚ} [Finite G]
+  (hw : Gap.Rules w) (h : IsPGroup 2 ↥H) (ab : A ⊔ B = H) (ca : IsCyclic ↥A) (cb : IsCyclic ↥B) (ga : Gap.Good A)
+  (gb : Gap.Good B) : Gap.AllGood H
+'Gap.Two.good_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.kernel_le {G : Type} [Group G] {H : Subgroup G} [Fintype (Subgroup G)] {w : Subgroup G → ℚ} [Finite G]
+  (hw : Gap.Rules w) (h : IsPGroup 2 ↥H) : Gap.Two.kernel hw h ≤ H
+'Gap.Two.kernel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.kernel_good {G : Type} [Group G] {H : Subgroup G} [Fintype (Subgroup G)] {w : Subgroup G → ℚ} [Finite G]
+  (hw : Gap.Rules w) (h : IsPGroup 2 ↥H) : Gap.AllGood (Gap.Two.kernel hw h)
+'Gap.Two.kernel_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.kernel_half {G : Type} [Group G] {H : Subgroup G} [Fintype (Subgroup G)] {w : Subgroup G → ℚ} [Finite G]
+  (hw : Gap.Rules w) (h : IsPGroup 2 ↥H) (b : ¬Gap.AllGood H) : Gap.Two.Half H (Gap.Two.kernel hw h)
+'Gap.Two.kernel_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.half_exists {G : Type} [Group G] {A H : Subgroup G} [Finite G] (hH : IsPGroup 2 ↥H) (hA : A < H) :
+  ∃ M, Gap.Two.Half H M ∧ A ≤ M ∧ M < H
+'Gap.Two.half_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.mem_third {G : Type} [Group G] {H M L : Subgroup G} (hm : Gap.Two.Half H M) (hl : Gap.Two.Half H L) {a : G} :
+  a ∈ Gap.Two.third hm hl ↔ a ∈ H ∧ (a ∈ M ↔ a ∈ L)
+'Gap.Two.mem_third' depends on axioms: [propext, Quot.sound]
+Gap.Two.third_le {G : Type} [Group G] {H M L : Subgroup G} (hm : Gap.Two.Half H M) (hl : Gap.Two.Half H L) :
+  Gap.Two.third hm hl ≤ H
+'Gap.Two.third_le' depends on axioms: [propext, Quot.sound]
+Gap.Two.perm_decompose {G : Type} [Group G] {A B : Subgroup G} (h : Gap.Perm A B) {g : G} (hg : g ∈ A ⊔ B) :
+  ∃ x ∈ A, ∃ y ∈ B, x * y = g
+'Gap.Two.perm_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.dissection {G : Type} [Group G] {H M L : Subgroup G} [Fintype (Subgroup G)] (w : Subgroup G → ℚ)
+  (hm : Gap.Two.Half H M) (hl : Gap.Two.Half H L) :
+  Gap.D w M + Gap.D w L + Gap.D w (Gap.Two.third hm hl) = Gap.D w H + 2 * Gap.D w (M ⊓ L)
+'Gap.Two.dissection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.Dgood {G : Type} [Group G] {H : Subgroup G} [Fintype (Subgroup G)] (w : Subgroup G → ℚ) (hw : Gap.Rules w)
+  (h : Gap.AllGood H) : Gap.D w H = ↑(Gap.cyc H).card
+'Gap.Two.Dgood' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.Dnonneg {G : Type} [Group G] [Fintype (Subgroup G)] (w : Subgroup G → ℚ) (hw : Gap.Rules w) (K : Subgroup G) :
+  0 ≤ Gap.D w K
+'Gap.Two.Dnonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.cyc_lt {G : Type} [Group G] {A B : Subgroup G} [Fintype (Subgroup G)] (h : A < B) :
+  (Gap.cyc A).card < (Gap.cyc B).card
+'Gap.Two.cyc_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.order_pow {G : Type} [Group G] {U : Subgroup G} (h : IsPGroup 2 ↥U) {a : G} (ha : a ∈ U) :
+  ∃ n, orderOf a = 2 ^ n
+'Gap.Two.order_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.order_sub {G : Type} [Group G] [Finite G] {x y : G} (hy : y ∈ Subgroup.zpowers x) : orderOf y ≤ orderOf x
+'Gap.Two.order_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.order_drop {G : Type} [Group G] {U M : Subgroup G} [Finite G] (h : IsPGroup 2 ↥U) {a x : G} (hx : x ∈ U)
+  (ha : a ∈ Subgroup.zpowers x) (hm : a ∈ M) (hc : ¬Subgroup.zpowers x ≤ M) {n : ℕ} (hn : orderOf x ≤ 2 ^ (n + 1)) :
+  orderOf a ≤ 2 ^ n
+'Gap.Two.order_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.order_bound {G : Type} [Group G] {U : Subgroup G} [Finite G] (h : IsPGroup 2 ↥U) (hg : Gap.AllGood U) (n : ℕ)
+  {x y : G} (hx : x ∈ U) (hy : y ∈ U) (h1 : orderOf x ≤ 2 ^ n) (h2 : orderOf y ≤ 2 ^ n) : orderOf (x * y) ≤ 2 ^ n
+'Gap.Two.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.contribution_le {G : Type} [Group G] {U : Subgroup G} [Finite G] (h : IsPGroup 2 ↥U) (hg : Gap.AllGood U)
+  {u v : G} (hu : u ∈ U) (hv : v ∈ U) (hle : orderOf u ≤ orderOf (u * v)) :
+  Gap.Two.contribution (u * v) ≤ Gap.Two.contribution v
+'Gap.Two.contribution_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.Two.contribution_lt {G : Type} [Group G] [Finite G] {u : G} (h : u ^ 2 ≠ 1) :
+  Gap.Two.contribution u < Gap.Two.contribution 1
+'Gap.Two.contribution_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.witness {G : Type} [Group G] [Finite G] (h : ¬Group.IsNilpotent G) :
+  ∃ p q,
+    ∃ (_ : Nat.Prime p) (_ : Nat.Prime q),
+      ∃ P Q,
+        p ≠ q ∧
+          IsPGroup p ↥P ∧
+            IsPGroup q ↥Q ∧
+              IsCyclic ↥Q ∧
+                Q ≤ Subgroup.normalizer ↑P ∧ ¬Q ≤ Subgroup.centralizer ↑P ∧ ∀ B < Q, B ≤ Subgroup.centralizer ↑P
+'Gap.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.answer (G : Type) [Group G] [Finite G] : (Set.range Gap.csd).ncard ≠ 2
+'Gap.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.third_value (G : Type) [Group G] [Finite G] (A B : Subgroup G) (ca : IsCyclic ↥A) (cb : IsCyclic ↥B)
+  (hf : ↑A * ↑B ≠ ↑B * ↑A) : ∃ H, H ≠ ⊤ ∧ Gap.csd H ≠ 1 ∧ Gap.csd H ≠ Gap.csd ⊤
+'Gap.third_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GapProof.Base
+replaying GapProof.Chain
+replaying GapProof.ChainAction
+replaying GapProof.ChainQuot
+replaying GapProof.Components
+replaying GapProof.Count
+replaying GapProof.Cross
+replaying GapProof.CrossCard
+replaying GapProof.CrossLower
+replaying GapProof.CrossOrbit
+replaying GapProof.CrossPrime
+replaying GapProof.CrossWeight
+replaying GapProof.Degrees
+replaying GapProof.NormalMax
+replaying GapProof.Odd
+replaying GapProof.OddPower
+replaying GapProof.Residue
+replaying GapProof.Two
+replaying GapProof.TwoCount
+replaying GapProof.TwoGood
+replaying GapProof.TwoHalves
+replaying GapProof.TwoOrder
+replaying GapProof.Witness
+replaying Solution
+Passed 91 axiom checks and 24 kernel replays.
