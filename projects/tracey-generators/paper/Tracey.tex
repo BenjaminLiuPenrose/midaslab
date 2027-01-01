@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={MidasLab research draft},
+pdftitle={Generating minimally transitive groups in Lean}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.09}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill DRAFT \quad 1 JAN 2027 \quad \textbar \quad #1 / 04}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\iv}[2]{\mathcal I(#1,#2)}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ind}[2]{[#1\mathbin{:}#2]}
+\newcommand{\cod}[1]{{\small\mdseries\ttfamily #1}}
+\begin{document}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\head{01}{Tracey's generator bound in Lean}
+{\sffamily\large Verified cases and a reduction of the general theorem\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proofs and formalization \enspace OpenAI Codex agents\par}
+
+Let $G$ be a finite permutation group on a nonempty set of size $n$. Assume it is minimally transitive, meaning that it is transitive and no proper subgroup is transitive. Write $d(G)$ for the smallest cardinality of a generating set and put
+$\mu(n)=\max_{p\mid n}v_p(n)$, with $\mu(1)=0$. Tracey's Theorem 1.1 [1] states
+\[
+                         d(G)\ \le\ \mu(n)+1.                       \tag{T}
+\]
+
+\claim{\textbf{Formal status.} Lean proves (T) unconditionally for solvable $G$ and for arbitrary minimally transitive groups of prime-power degree. It also proves the implication from four finite-group results to (T) in full generality. Those four results remain external to the Lean proof.}
+
+\sect{Which group is being generated?}
+Write $H$ for a point stabilizer, so $[G:H]=n$. The proof generates $G$ itself. The point stabilizer supplies no free generators. This distinction matters for using the bound in questions about intervals in subgroup lattices.
+
+A subgroup $U\le G$ is transitive precisely when $UH=G$, since the cosets of $H$ represent points. Thus minimal transitivity gives
+\[
+                         UH=G\ \Longrightarrow\ U=G.               \tag{R}
+\]
+If $N\trianglelefteq G$, the image of $H$ in $G/N$ has the same property by taking inverse images, and its index $[G:HN]$ divides $n$. This observation makes induction possible even for coset actions with a kernel.
+
+\sect{Prime-power degree}
+Suppose $n=p^a$. Choose a Sylow $p$-subgroup $P$ of $G$ containing a Sylow $p$-subgroup of $H$. Then the orbit of the chosen point under $P$ has size
+\[
+       [P:P\cap H]=|G|_p/|H|_p=p^a.
+\]
+Minimal transitivity forces $P=G$. The solvable case on page 2 therefore applies, including $a=0$.
+
+\sect{Formal statements}
+The declarations \cod{TraceyGenerators.solvable\_rank} and \cod{prime\_power\_rank} use Mathlib's \cod{Group.rank}. The corresponding tuple theorems say that the subgroup closure of the range of a tuple of permutations is exactly $G$. Identity padding handles a bound exceeding $d(G)$.
+\foot{[1] G.~M.~Tracey, \href{https://doi.org/10.1016/j.jalgebra.2016.04.021}{\emph{Generating minimally transitive permutation groups}}, J.~Algebra 460 (2016). See \href{https://arxiv.org/pdf/1506.04256\#page=1}{Theorem 1.1}. This note concerns formalization of an existing theorem.}
+
+\newpage
+\head{02}{A direct proof for solvable groups}
+Suppose $G$ is solvable and $H$ satisfies (R). Fix $b\ge\mu([G:H])$. Induct on $|G|$, the trivial case being immediate. Choose a minimal nontrivial normal subgroup $N$, necessarily an elementary abelian $p$-group. By induction, $G/N$ has a generating tuple of length $b+1$. If $N\le H$, every lift generates by (R). Otherwise put $X=HN$. Then
+\[
+  v_p([G:X])\le b-1,\qquad
+  N\le U,\ UX=G \ \Longrightarrow\ U=G.                           \tag{2}
+\]
+The index drops since $[X:H]=[N:N\cap H]>1$ is a power of $p$.
+
+\sect{How many lifts can fail?}
+A lift generating a proper subgroup $M$ has $MN=G$. Its intersection with $N$ is normal in $M$ and centralized by $N$, hence normal in $G$. Minimality makes it trivial. Thus $M$ is a complement to $N$. Each complement contains just one lift of the fixed tuple. There are $|N|^{b+1}$ lifts, so the following bound completes the induction.
+
+\claim{\textbf{Complement bound.} If $N\le X$ and every $U\ge N$ with $UX=G$ equals $G$, there are at most $|N|^{v_p([G:X])+1}$ complements to $N$ in a solvable group $G$ as above.}
+
+\sect{Proof of the bound}
+Induct again on $|G|$. The case $N=G$ is immediate. Take a minimal nontrivial normal subgroup $A/N$ in $G/N$, of order a power of $q$. For each complement $M$ write $R=A\cap M$. Thus $A=NR$ and $R\cap N=1$.
+
+\textbf{If $A$ does not centralize $N$,} then $q\ne p$. Otherwise the $p$-group $A$ has nontrivial fixed points in $N$, and these form a normal subgroup of $G$, forcing all of $N$ to be fixed. Now $R$ is Sylow in $A$. Also $M=N_G(R)$, since $M$ normalizes $R$ and $N_N(R)=C_N(R)=C_N(A)=1$ by minimality. There are at most $|N|$ possible Sylow subgroups.
+
+\textbf{If $A$ centralizes $N$,} every $R$ is normal in $G$. For a fixed $R$ the complements inject into complements of $NR/R$ in $G/R$. The induction bound uses $[G:XR]$ in place of $[G:X]$. One possible $R$ therefore suffices immediately. If two different restrictions $R,R'$ occur, they are minimal normal, have trivial intersection and satisfy $RR'=A$ by minimality of $N$. Hence $|R|=|N|$, and there are at most $|N|$ choices since each meets any fixed nonidentity coset in $A/N$ at a distinct element.
+
+For the corresponding $M,M'$, the proper subgroup $U=N(M\cap M')$ satisfies $UA=G$ since $A=RR'$. Thus $A\nleq X$ by the hypothesis, forcing $R\nleq X$ for every restriction. Passing to $XR$ saves at least one factor of $p$ in the index, paying for the $|N|$ choices. \hfill$\square$
+\foot{The proofs in \cod{Overgroups/Permutation.lean} count all complements. In particular the argument never assumes that a complement contains $H$.}
+
+\newpage
+\head{03}{What remains for arbitrary groups}
+In a smallest counterexample to (R) implying $d(G)\le b+1$, every proper quotient has $b+1$ generators available by induction. If a nontrivial normal subgroup lies in $H$, lifting a tuple from that quotient already suffices. Thus we may take the action to be faithful. Now $[G:H]>1$, whence $b\ge1$.
+
+\sect{An abelian minimal normal subgroup}
+Suppose $N$ is abelian minimal normal of $p$-power order. In the complement count one can still descend through a minimal normal layer in $C_G(N)/N$ whenever $C_G(N)>N$. The central argument on page 2 uses no solvability. It preserves the slightly weaker strict bound
+\[
+         \#\{\text{complements to }N\}< |N|^{v_p([G:X])+2}.
+\]
+This is enough by (2). At $C_G(N)=N$, either there is no complement or a chosen complement $M$ acts faithfully and irreducibly on $N$. Complements give $1$-cocycles, with cohomologous cocycles giving $N$-conjugate complements. Hence the first external input $|H^1(M,N)|<|N|$ gives fewer than $|N|^2$ complements. Lean proves the cocycle and conjugacy argument and finiteness of the cohomology group.
+
+\sect{No nontrivial abelian normal subgroup}
+Put $d=b+1$. The second external input, the structure theorem for groups requiring more generators than any proper quotient, gives a crown-based power
+\[
+    G\cong \big\{(x_1,\ldots,x_k)\in L^k\mid x_iN=x_jN
+                  \text{ for all }i,j\big\},\qquad k\ge2 .
+\]
+Here $L$ is a proper quotient of $G$ with unique minimal normal subgroup $N\cong S^t$, where $S$ is nonabelian simple and $t\ge1$. Write $s=|S|$ and $\omega(s)$ for the number of distinct primes dividing $s$.
+
+Let $P_i$ be the product of the first $i$ coordinate copies of $N$, with $P_0=1$. For $i<k-1$, let $B$ be the next copy. Equating coordinates $i+1$ and $k$ defines a proper subgroup $U$ containing $P_i$, and $UB=G$ since the two entries agree modulo $N$. If $B\le HP_i$ then $UH=G$, contrary to (R). Thus
+\[
+       1<[HP_{i+1}:HP_i]=[B:B\cap HP_i]\ \mid\ s^t .
+\]
+The product of these $k-1$ integers divides $[G:H]$. Each uses at least one prime dividing $s$, and each such prime occurs at most $b$ times with multiplicity. Consequently
+\claim{\centering $k\le 1+b\,\omega(s).$}
+This estimate uses every prime divisor of $s$ and avoids the subgroup-index classification in Lemma 3.1 of [1].
+\foot{The theorem \cod{Overgroups.crown\_length} proves the estimate unconditionally for a given crown satisfying (R). The existence of that structure in a counterexample remains an external input.}
+
+\newpage
+\head{04}{The final estimate and dependency audit}
+Put $o=|\Out(S)|$. The third input gives $s\ge60$ and $o^3\le s$. For $w=\omega(s)$ one has
+$(2(w+1))^3\le s^2$. Indeed for $w\le5$ use $12^3\le60^2$, and for $w\ge6$ use $(2(w+1))^3\le4^w$ by induction and $2^w\le s$. Hence $2(w+1)o\le s$. Since $s^{tb}\ge tb\,s$ and $k\le b(w+1)$,
+\[
+    90k\,t s^t o
+       \le45\,tb\,s\,s^t
+       \le53\,(s^t)^{b+1}.                                      \tag{3}
+\]
+The fourth input is the generation criterion below. It applies because $L$ is a proper quotient, so $d(L)\le b+1$. By (3), $d(G)\le b+1$, a contradiction.
+
+\sect{Four external inputs to the general proof}
+\textbf{1.\ \cod{\mdseries FaithfulH1Bound}.} The strict bound for a faithful irreducible module is the result of \href{https://doi.org/10.1016/0021-8693(84)90183-2}{Aschbacher and Guralnick, Theorem A (1984)}. An irreducible nontrivial abelian $p$-group in the formulation has exponent $p$, since the $p$-torsion is characteristic and nontrivial.
+
+\textbf{2.\ \cod{\mdseries CriticalCrowns}.} The \href{https://doi.org/10.1017/S1446788700001312}{Dalla Volta--Lucchini structure theorem, Theorem 1.4}, supplies the crown. The abelian possibility is excluded by the hypothesis on normal subgroups. Projection onto one coordinate gives $L$ with nontrivial kernel. A finite nonabelian minimal normal subgroup is a product of isomorphic simple groups.
+
+\textbf{3.\ \cod{\mdseries SimpleSizes}.} See \href{https://www.math.uakron.edu/~hungnguyen/papers/paper-18.pdf\#page=6}{Cossey and Nguyen, J.~Algebra 403 (2014), p.~190}, for the classification-based estimate $o\le s^{0.259}$, sufficient for the cube bound. The smallest nonabelian simple group has order $60$.
+
+\textbf{4.\ \cod{\mdseries CrownGeneration}.} For $d\ge d(L)$, the criterion of Dalla Volta--Lucchini, Theorem 2.7, gives generation when $k|\Gamma|\le P_{L,N}(d)|N|^d$. Here $\Gamma$ consists of automorphisms of $L$ inducing the identity on $L/N$. Use $|\Gamma|\le t|N|o$ as in [1, Lemma 4.2] and the \href{https://doi.org/10.1112/jlms/jds076}{Detomi--Lucchini} conditional generation probability bound $P_{L,N}(d)\ge53/90$. These suffice for the implication bundled in this input.
+
+\claim{\textbf{Why use a cube?} The fourth-root estimate stated in \href{https://pure-oai.bham.ac.uk/ws/portalfiles/portal/147250649/mintransgens.pdf\#page=5}{[1, accepted manuscript, Lemma 4.3]} has an exception. For \href{https://brauer.maths.qmul.ac.uk/Atlas/lin/L34/L34d1.html}{$S=\mathrm{PSL}_3(4)$}, $s=20160$ and $o=12$. Thus $12^4=20736>20160$, whereas $12^3=1728<20160$. The weaker estimate suffices throughout (3). The group data are external.}
+\foot{\cod{TraceyGenerators.rank\_of\_crowns} exposes all four assumptions. The Lean kernel checks the implication. The project includes source, an independent endpoint test and a replay log.}
+\end{document}

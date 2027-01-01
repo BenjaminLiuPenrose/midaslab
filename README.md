@@ -7,10 +7,22 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 | ID | Project | Contribution | Materials |
 |:---|:---|:---|:---|
+| M0006 | [Tracey's generator bound](projects/tracey-generators) | Two cases of the published bound for minimally transitive groups, plus a conditional reduction of the full theorem | [Note](projects/tracey-generators/paper/Tracey.pdf) · [Proofs](projects/tracey-generators/Solution.lean) · [Local checks](projects/tracey-generators/checks/verification.txt) |
+| M0005 | [Minimum cyclicity degree](projects/cyclicity-degree) | The elementary abelian group uniquely minimizes the fraction of cyclic subgroups at each prime-power order | [Paper](projects/cyclicity-degree/paper/Cyclicity.pdf) · [Proofs](projects/cyclicity-degree/Solution.lean) · [Source audit](projects/cyclicity-degree/SOURCES.md) |
 | M0004 | [Lexicographic ordering](projects/lex-factorizations) | A counterexample to the proposed ordering of abelian groups by factorization number | [Proofs](projects/lex-factorizations/Solution.lean) · [Source audit](projects/lex-factorizations/SOURCES.md) · [Verification](verification/M0004.json) |
 | M0003 | [Factorizations of finite p-groups](projects/prime-power-factorizations) | Conjecture 6 proved with a unique maximizer and bounds at fixed factor orders | [Paper](projects/prime-power-factorizations/paper/Factorizations.pdf) · [Proofs](projects/prime-power-factorizations/Solution.lean) · [Verification](verification/M0003.json) |
 | M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
 | M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
+
+## M0006 · Generators of minimally transitive groups
+
+[Tracey's Theorem 1.1](https://arxiv.org/pdf/1506.04256#page=1) bounds the number of generators by one plus the largest prime exponent in the permutation degree. Lean proves the bound for **solvable minimally transitive groups** and for **minimally transitive groups of prime-power degree**. The [general reduction](projects/tracey-generators/Overgroups/ReductionToCrowns.lean) still requires four group-theoretic results. The comparator covers only the two unconditional cases.
+
+## M0005 · Minimum cyclicity degree
+
+For a group of order $p^n$, which isomorphism class has the smallest fraction of cyclic subgroups? The unique minimizer is $(C_p)^n$. The proof covers **all finite groups of that order**, including nonabelian groups.
+
+The abelian case is [Conjecture 4.0.5(b) in the original preprint](https://arxiv.org/pdf/1406.6899v1#page=18) and [Conjecture 37(b) in Tărnăuceanu's thesis](https://www.math.uaic.ro/~martar/pdf/teza%20abilitare/teza%20abilitare.pdf#page=125). The conjecture was omitted from the revised article. The [source audit](projects/cyclicity-degree/SOURCES.md) describes the limits of the priority search.
 
 ## M0003 and M0004 · Subgroup factorizations
 
@@ -47,11 +59,11 @@ python3 tools/verify.py --fetch
 
 To build just one project, add its ID, for example `python3 tools/verify.py M0002 --fetch`. Use `--replay` to replay each solution module with `leanchecker`. If memory is limited, set `LEAN_NUM_THREADS=1`. Source ZIPs work without the optional `--history` check.
 
-The build checks each `Solution.lean` theorem against an allowlist of `propext`, `Classical.choice` and `Quot.sound`. The separate `Challenge.lean` files intentionally contain `sorry` placeholders for statement comparison. The solutions do not import those templates.
+The build checks each cataloged `Solution.lean` theorem against an allowlist of `propext`, `Classical.choice` and `Quot.sound`. The separate `Challenge.lean` files intentionally contain `sorry` placeholders for statement comparison. The solutions do not import those templates.
 
 ## Publication and provenance
 
-The complete Git histories of the two original imports are part of this repository. The [catalog](catalog.json) records exact theorem names and the verified source commits. CI compares each project directory with its verified Git tree before building the proofs.
+The complete Git histories of the two original imports are part of this repository. The [catalog](catalog.json) records exact theorem names and the verified source commits. For projects with a recorded verification commit, CI compares the project directory with its verified Git tree before building the proofs.
 
 Palomar ran independent mechanical checks on the pinned commits for [M0004](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099487067), [M0003](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099039484), [M0002](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038) and [M0001](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544). The [summaries](verification) include the SHA-256 digests of the original reports. Mechanical verification alone establishes neither peer review nor permanent registry inclusion.
 

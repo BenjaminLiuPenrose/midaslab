@@ -1,0 +1,211 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Direct statements compiled.
+def Overgroups.Tracey : Prop :=
+∀ (X : Type) [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X)),
+  Minimal Overgroups.TransitiveOn M →
+    ∀ (b : ℕ), (∀ (p : ℕ), (Nat.card X).factorization p ≤ b) → ∃ g, Subgroup.closure (Set.range g) = M
+def Overgroups.TransitiveOn : {X : Type} → Subgroup (Equiv.Perm X) → Prop :=
+fun {X} M => ∀ (x y : X), ∃ σ ∈ M, σ x = y
+def Overgroups.RigidOver : {G : Type} → [inst : Group G] → Subgroup G → Subgroup G → Prop :=
+fun {G} [Group G] N X => ∀ (U : Subgroup G), N ≤ U → (∀ (g : G), ∃ x ∈ X, g * x⁻¹ ∈ U) → U = ⊤
+def Overgroups.Relative : {G : Type} → [inst : Group G] → {r : ℕ} → Subgroup G → Subgroup G → (Fin r → G) → Prop :=
+fun {G} [Group G] {r} L K g => (∀ (i : Fin r), g i ∈ K) ∧ ∀ (U : Subgroup G), L ≤ U → (∀ (i : Fin r), g i ∈ U) → K ≤ U
+def Overgroups.ComplementClassBound : Prop :=
+∀ (G : Type) [inst : Group G] [Finite G],
+  ¬Group.IsSolvable G →
+    ∀ (N M : Subgroup G) [N.Normal] [IsMulCommutative ↥N] (p : ℕ),
+      Nat.Prime p →
+        IsPGroup p ↥N →
+          N ≠ ⊥ →
+            N.IsComplement' M →
+              Subgroup.centralizer ↑N = N →
+                (∀ U ≤ N, M ≤ Subgroup.normalizer ↑U → U = ⊥ ∨ U = N) →
+                  ∃ S,
+                    Nat.card ↑S < Nat.card ↥N ∧
+                      ∀ (K : Subgroup G),
+                        N.IsComplement' K → ∃ R ∈ S, ∃ n, Subgroup.map (MulEquiv.toMonoidHom (MulAut.conj ↑n)) R = K
+def Overgroups.FaithfulH1Bound : Prop :=
+∀ (M V : Type) [inst : Group M] [Finite M] [inst_2 : CommGroup V] [Finite V] [Nontrivial V]
+  [inst_5 : MulDistribMulAction M V] (p : ℕ),
+  Nat.Prime p →
+    IsPGroup p V →
+      (∀ (m : M), (∀ (v : V), m • v = v) → m = 1) →
+        (∀ (W : Subgroup V), (∀ (m : M), ∀ v ∈ W, m • v ∈ W) → W = ⊥ ∨ W = ⊤) →
+          Nat.card ↑(groupCohomology.H1 (Rep.ofMulDistribMulAction M V)) < Nat.card V
+def Overgroups.NonabelianGeneration : Prop :=
+∀ (G : Type) [inst : Group G] [Finite G] [Nontrivial G],
+  ¬Group.IsSolvable G →
+    (∀ (U : Subgroup G), U.Normal → IsMulCommutative ↥U → U = ⊥) →
+      ∀ (H : Subgroup G),
+        Overgroups.RigidOver ⊥ H →
+          (∀ (U : Subgroup G), U.Normal → U ≤ H → U = ⊥) →
+            ∀ (b : ℕ),
+              (∀ (p : ℕ), H.index.factorization p ≤ b) →
+                (∀ (U : Subgroup G), U.Normal → U ≠ ⊥ → ∃ g, Overgroups.Relative U ⊤ g) → ∃ g, Overgroups.Relative ⊥ ⊤ g
+def Overgroups.CriticalCrowns : Prop :=
+∀ (G : Type) [inst : Group G] [Finite G] [Nontrivial G],
+  ¬Group.IsSolvable G →
+    (∀ (U : Subgroup G), U.Normal → IsMulCommutative ↥U → U = ⊥) →
+      ∀ (d : ℕ),
+        2 ≤ d →
+          ¬Overgroups.GeneratedBy G d →
+            (∀ (U : Subgroup G), U.Normal → U ≠ ⊥ → ∃ g, Overgroups.Relative U ⊤ g) →
+              ∃ R,
+                ∃ (x : R.Normal) (_ : R ≠ ⊥),
+                  ∃ N S x_2,
+                    ∃ (_ : Finite S),
+                      ∃ t r,
+                        Overgroups.Monolith N ∧
+                          IsSimpleGroup S ∧
+                            ¬IsMulCommutative S ∧
+                              1 ≤ t ∧ 1 ≤ r ∧ Nonempty (↥N ≃* (Fin t → S)) ∧ Nonempty (Overgroups.Crown G N r)
+def Overgroups.SimpleSizes : Prop :=
+∀ (S : Type) [inst : Group S] [Finite S],
+  IsSimpleGroup S →
+    ¬IsMulCommutative S → 60 ≤ Nat.card S ∧ ∃ o, Nat.card (MulAut S) = Nat.card S * o ∧ o ^ 3 ≤ Nat.card S
+def Overgroups.CrownGeneration : Prop :=
+∀ (G L S : Type) [inst : Group G] [inst_1 : Group L] [inst_2 : Group S] [Finite G] [Finite L] [Finite S]
+  (N : Subgroup L) (t r d o : ℕ),
+  Overgroups.Monolith N →
+    IsSimpleGroup S →
+      ¬IsMulCommutative S →
+        1 ≤ t →
+          1 ≤ r →
+            2 ≤ d →
+              Nonempty (↥N ≃* (Fin t → S)) →
+                ∀ (a : Overgroups.Crown G N r),
+                  Overgroups.GeneratedBy L d →
+                    Nat.card (MulAut S) = Nat.card S * o →
+                      90 * (r + 1) * (t * Nat.card ↥N * o) ≤ 53 * Nat.card ↥N ^ d → Overgroups.GeneratedBy G d
+structure Overgroups.Crown (G : Type) [Group G] {L : Type} [Group L] (N : Subgroup L) (r : ℕ) : Type
+number of parameters: 6
+fields:
+  Overgroups.Crown.proj : ℕ → G →* L
+  Overgroups.Crown.sep : ∀ (x y : G), (∀ i ≤ r, (self.proj i) x = (self.proj i) y) → x = y
+  Overgroups.Crown.compatible : ∀ (g : G), ∀ i ≤ r, ∀ j ≤ r, (self.proj i) g * ((self.proj j) g)⁻¹ ∈ N
+  Overgroups.Crown.full : ∀ (f : ℕ → L), (∀ i ≤ r, ∀ j ≤ r, f i * (f j)⁻¹ ∈ N) → ∃ x, ∀ i ≤ r, (self.proj i) x = f i
+constructor:
+  Overgroups.Crown.mk {G : Type} [Group G] {L : Type} [Group L] {N : Subgroup L} {r : ℕ} (proj : ℕ → G →* L)
+    (sep : ∀ (x y : G), (∀ i ≤ r, (proj i) x = (proj i) y) → x = y)
+    (compatible : ∀ (g : G), ∀ i ≤ r, ∀ j ≤ r, (proj i) g * ((proj j) g)⁻¹ ∈ N)
+    (full : ∀ (f : ℕ → L), (∀ i ≤ r, ∀ j ≤ r, f i * (f j)⁻¹ ∈ N) → ∃ x, ∀ i ≤ r, (proj i) x = f i) :
+    Overgroups.Crown G N r
+def Overgroups.Monolith : {L : Type} → [inst : Group L] → Subgroup L → Prop :=
+fun {L} [Group L] N => N.Normal ∧ N ≠ ⊥ ∧ ∀ (U : Subgroup L), U.Normal → U ≠ ⊥ → N ≤ U
+def Overgroups.GeneratedBy : (G : Type) → [Group G] → ℕ → Prop :=
+fun G [Group G] d => ∃ g, Overgroups.Relative ⊥ ⊤ g
+Overgroups.at_stabilizer {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+  (hm : Minimal Overgroups.TransitiveOn M) (b : ℕ) (hb : ∀ (p : ℕ), (Nat.card X).factorization p ≤ b)
+  (gen :
+    ∀ (H : Subgroup ↥M),
+      (∀ (U : Subgroup ↥M), ⊥ ≤ U → (∀ (g : ↥M), ∃ x ∈ H, g * x⁻¹ ∈ U) → U = ⊤) →
+        (∀ (p : ℕ), H.index.factorization p ≤ b) → ∃ g, Overgroups.Relative ⊥ ⊤ g) :
+  ∃ g, Subgroup.closure (Set.range g) = M
+'Overgroups.at_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.rigid_complement_count {G : Type} [Group G] [Finite G] [Group.IsSolvable G] (N X : Subgroup G) [N.Normal]
+  [IsMulCommutative ↥N] {p : ℕ} (hp : Nat.Prime p) (hn : IsPGroup p ↥N)
+  (hmin : ∀ (U : Subgroup G), U.Normal → U ≤ N → U = ⊥ ∨ U = N) (hx : N ≤ X) (hs : Overgroups.RigidOver N X) :
+  Nat.card { M // N.IsComplement' M } ≤ Nat.card ↥N ^ (X.index.factorization p + 1)
+'Overgroups.rigid_complement_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.rigid_generators {G : Type} [Group G] [Finite G] [Group.IsSolvable G] (H : Subgroup G)
+  (hs : Overgroups.RigidOver ⊥ H) (b : ℕ) (hb : ∀ (p : ℕ), H.index.factorization p ≤ b) : ∃ g, Overgroups.Relative ⊥ ⊤ g
+'Overgroups.rigid_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.tracey_solvable (X : Type) [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X)) [Group.IsSolvable ↥M]
+  (hm : Minimal Overgroups.TransitiveOn M) (b : ℕ) (hb : ∀ (p : ℕ), (Nat.card X).factorization p ≤ b) :
+  ∃ g, Subgroup.closure (Set.range g) = M
+'Overgroups.tracey_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.minimal_prime_power {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+  (hm : Minimal Overgroups.TransitiveOn M) {p a : ℕ} (hp : Nat.Prime p) (ha : Nat.card X = p ^ a) : IsPGroup p ↥M
+'Overgroups.minimal_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.tracey_prime_power (X : Type) [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+  (hm : Minimal Overgroups.TransitiveOn M) {p a : ℕ} (hp : Nat.Prime p) (ha : Nat.card X = p ^ a) (b : ℕ)
+  (hb : ∀ (q : ℕ), (Nat.card X).factorization q ≤ b) : ∃ g, Subgroup.closure (Set.range g) = M
+'Overgroups.tracey_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.tracey_prime_power_degree {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+  (hm : Minimal Overgroups.TransitiveOn M) {p a : ℕ} (hp : Nat.Prime p) (ha : Nat.card X = p ^ a) :
+  ∃ g, Subgroup.closure (Set.range g) = M
+'Overgroups.tracey_prime_power_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.tracey_of_obstructions (coh : Overgroups.ComplementClassBound) (na : Overgroups.NonabelianGeneration) :
+  Overgroups.Tracey
+'Overgroups.tracey_of_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.complement_classes_of_h1 (bound : Overgroups.FaithfulH1Bound) : Overgroups.ComplementClassBound
+'Overgroups.complement_classes_of_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.tracey_of_h1 (bound : Overgroups.FaithfulH1Bound) (na : Overgroups.NonabelianGeneration) : Overgroups.Tracey
+'Overgroups.tracey_of_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.crown_step {G : Type} [Group G] [Finite G] (H P N : Subgroup G) [P.Normal] [N.Normal]
+  (hr : Overgroups.RigidOver ⊥ H) (h : ∃ U, P ≤ U ∧ U < ⊤ ∧ U ⊔ N = ⊤) :
+  ∃ d, 1 < d ∧ d ∣ Nat.card ↥N ∧ (H ⊔ P).index = d * (H ⊔ (P ⊔ N)).index
+'Overgroups.crown_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.prime_budget {s t b r : ℕ} (hs : 0 < s) (f : ℕ → ℕ) (hf : 0 < f 0)
+  (hb : ∀ (p : ℕ), (f 0).factorization p ≤ b) (step : ∀ i < r, ∃ d, 1 < d ∧ d ∣ s ^ t ∧ f i = d * f (i + 1)) :
+  r ≤ s.primeFactors.card * b
+'Overgroups.prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.crown_length {G L : Type} [Group G] [Group L] [Finite G] [Finite L] {N : Subgroup L} {s t b r : ℕ}
+  (c : Overgroups.Crown G N r) (hN : 1 < Nat.card ↥N) (hs : 0 < s) (hc : Nat.card ↥N = s ^ t) (H : Subgroup G)
+  (hr : Overgroups.RigidOver ⊥ H) (hb : ∀ (p : ℕ), H.index.factorization p ≤ b) : r ≤ s.primeFactors.card * b
+'Overgroups.crown_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.numerical_of_cube {s b t k o : ℕ} (hs : 60 ≤ s) (hb : 1 ≤ b) (ht : 1 ≤ t) (ho : o ^ 3 ≤ s)
+  (hk : k ≤ s.primeFactors.card * b + 1) : 90 * k * (t * s ^ t * o) ≤ 53 * (s ^ t) ^ (b + 1)
+'Overgroups.numerical_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.nonabelian_of_crowns (structureThm : Overgroups.CriticalCrowns) (sizes : Overgroups.SimpleSizes)
+  (generation : Overgroups.CrownGeneration) : Overgroups.NonabelianGeneration
+'Overgroups.nonabelian_of_crowns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overgroups.tracey_of_crowns (h1 : Overgroups.FaithfulH1Bound) (structureThm : Overgroups.CriticalCrowns)
+  (sizes : Overgroups.SimpleSizes) (generation : Overgroups.CrownGeneration) : Overgroups.Tracey
+'Overgroups.tracey_of_crowns' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceyGenerators.solvable {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X)) [Group.IsSolvable ↥M]
+  (hm : Minimal Overgroups.TransitiveOn M) (b : ℕ) (hb : ∀ (p : ℕ), (Nat.card X).factorization p ≤ b) :
+  ∃ g, Subgroup.closure (Set.range g) = M
+'TraceyGenerators.solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceyGenerators.prime_power {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+  (hm : Minimal Overgroups.TransitiveOn M) {p a : ℕ} (hp : Nat.Prime p) (h : Nat.card X = p ^ a) :
+  ∃ g, Subgroup.closure (Set.range g) = M
+'TraceyGenerators.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceyGenerators.conditional (coh : Overgroups.ComplementClassBound) (na : Overgroups.NonabelianGeneration) :
+  Overgroups.Tracey
+'TraceyGenerators.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceyGenerators.conditional_h1 (bound : Overgroups.FaithfulH1Bound) (na : Overgroups.NonabelianGeneration) :
+  Overgroups.Tracey
+'TraceyGenerators.conditional_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceyGenerators.solvable_rank {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X)) [Group.IsSolvable ↥M]
+  (hm : Minimal Overgroups.TransitiveOn M) : Group.rank ↥M ≤ TraceyGenerators.mu (Nat.card X) + 1
+'TraceyGenerators.solvable_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceyGenerators.prime_power_rank {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+  (hm : Minimal Overgroups.TransitiveOn M) {p a : ℕ} (hp : Nat.Prime p) (h : Nat.card X = p ^ a) : Group.rank ↥M ≤ a + 1
+'TraceyGenerators.prime_power_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceyGenerators.rank_of_crowns {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+  (h1 : Overgroups.FaithfulH1Bound) (st : Overgroups.CriticalCrowns) (sizes : Overgroups.SimpleSizes)
+  (gen : Overgroups.CrownGeneration) (hm : Minimal Overgroups.TransitiveOn M) :
+  Group.rank ↥M ≤ TraceyGenerators.mu (Nat.card X) + 1
+'TraceyGenerators.rank_of_crowns' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Overgroups.Action
+replaying Overgroups.Arithmetic
+replaying Overgroups.Average
+replaying Overgroups.Cohomology
+replaying Overgroups.Crown
+replaying Overgroups.CrownStep
+replaying Overgroups.Distinct
+replaying Overgroups.Encoding
+replaying Overgroups.Fiber
+replaying Overgroups.Generators
+replaying Overgroups.Lift
+replaying Overgroups.Main
+replaying Overgroups.Noncentral
+replaying Overgroups.Numerical
+replaying Overgroups.Obstructions
+replaying Overgroups.Permutation
+replaying Overgroups.Prime
+replaying Overgroups.PrimeBudget
+replaying Overgroups.PrimePower
+replaying Overgroups.Printed
+replaying Overgroups.Reduction
+replaying Overgroups.ReductionToCrowns
+replaying Overgroups.Restriction
+replaying Overgroups.Sharp
+replaying Overgroups.Solvable
+replaying Overgroups.Sylow
+replaying Overgroups.Threshold
+replaying Solution
+Passed 23 axiom checks and 28 kernel replays.
+Tracey in full is conditional. rank_of_crowns requires four external inputs.

@@ -1,0 +1,83 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Direct statements compiled.
+@[reducible] def CyclicProof.Model : ℕ → ℕ → Type :=
+fun p n => Multiplicative (Fin n → ZMod p)
+def CyclicProof.cycles : (G : Type) → [inst : Group G] → Set (Subgroup G) :=
+fun G [Group G] => {H | IsCyclic ↥H}
+def CyclicProof.degree : (G : Type) → [Group G] → ℚ :=
+fun G [Group G] => ↑(Nat.card ↑(CyclicProof.cycles G)) / ↑(Nat.card (Subgroup G))
+def CyclicProof.layer : (G : Type) → [inst : Group G] → ℕ → Set (Subgroup G) :=
+fun G [Group G] s => {H | Nat.card ↥H = s}
+def CyclicProof.nontriv : (G : Type) → [inst : Group G] → Set (Subgroup G) :=
+fun G [Group G] => {H | IsCyclic ↥H ∧ H ≠ ⊥}
+CyclicProof.above_le {G : Type} [Group G] [Finite G] {E : Type} [CommGroup E] [Finite E] {p n k a : ℕ}
+  (hp : Nat.Prime p) (hG : Nat.card G = p ^ n) (hE : Nat.card E = p ^ n) (he : CyclicProof.elem p E) (A : Subgroup G)
+  (B : Subgroup E) (hA : Nat.card ↥A = p ^ a) (hB : Nat.card ↥B = p ^ a) (hk : k ≤ n) :
+  Nat.card ↑(CyclicProof.above A (p ^ k)) ≤ Nat.card ↑(CyclicProof.above B (p ^ k))
+'CyclicProof.above_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.above_weighted_le {G : Type} [Group G] [Finite G] {E : Type} [CommGroup E] [Finite E] {p n k a b : ℕ}
+  (hp : Nat.Prime p) (hG : Nat.card G = p ^ n) (hE : Nat.card E = p ^ n) (he : CyclicProof.elem p E) (A : Subgroup G)
+  (B : Subgroup E) (hA : Nat.card ↥A = p ^ a) (hB : Nat.card ↥B = p ^ b) (hba : b ≤ a) (hk : k < n) :
+  p ^ (a - b) * Nat.card ↑(CyclicProof.above A (p ^ k)) ≤ Nat.card ↑(CyclicProof.above B (p ^ k))
+'CyclicProof.above_weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.incidence {G : Type} [Group G] [Finite G] (s : ℕ) [Fintype ↑(CyclicProof.nontriv G)] :
+  Nat.card ↑(CyclicProof.layer G s) * (s - 1) = ∑ A, (Nat.card ↥↑A).totient * Nat.card ↑(CyclicProof.above (↑A) s)
+'CyclicProof.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.partition {G : Type} [Group G] [Finite G] [Fintype ↑(CyclicProof.nontriv G)] :
+  Nat.card G - 1 = ∑ A, (Nat.card ↥↑A).totient
+'CyclicProof.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.layer_sum {G : Type} [Group G] [Finite G] {p n : ℕ} (hp : Nat.Prime p) (hg : Nat.card G = p ^ n)
+  (hn : 2 ≤ n) :
+  Nat.card (Subgroup G) =
+    2 + Nat.card ↑(CyclicProof.layer G p) + ∑ k ∈ Finset.Ico 2 n, Nat.card ↑(CyclicProof.layer G (p ^ k))
+'CyclicProof.layer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.layer_lt_of_nonabelian {G : Type} [Group G] [Finite G] {E : Type} [CommGroup E] [Finite E] {p n : ℕ}
+  (hp : Nat.Prime p) (hg : Nat.card G = p ^ n) (hE : Nat.card E = p ^ n) (he : CyclicProof.elem p E)
+  (hna : ¬IsMulCommutative G) :
+  Nat.card ↑(CyclicProof.layer G (p ^ (n - 1))) < Nat.card ↑(CyclicProof.layer E (p ^ (n - 1)))
+'CyclicProof.layer_lt_of_nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.nontriv_le {G : Type} [Group G] [Finite G] {E : Type} [Group E] [Finite E] {p n : ℕ} [Fact (Nat.Prime p)]
+  (hg : Nat.card G = p ^ n) (hE : Nat.card E = p ^ n) (he : CyclicProof.elem p E) :
+  Nat.card ↑(CyclicProof.nontriv G) ≤ Nat.card ↑(CyclicProof.nontriv E)
+'CyclicProof.nontriv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.comparison {G : Type} [Group G] [Finite G] {p n k : ℕ} {V : Type} [CommGroup V] [Finite V]
+  [Fact (Nat.Prime p)] (hg : Nat.card G = p ^ n) (hV : Nat.card V = p ^ n) (he : CyclicProof.elem p V) (h0 : 0 < k)
+  (hk : k < n) :
+  Nat.card ↑(CyclicProof.layer G (p ^ k)) * Nat.card ↑(CyclicProof.nontriv V) ≤
+    Nat.card ↑(CyclicProof.layer V (p ^ k)) * Nat.card ↑(CyclicProof.nontriv G)
+'CyclicProof.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.iso_iff_elem {G : Type} [Group G] [Finite G] {p n : ℕ} [Fact (Nat.Prime p)] (hg : Nat.card G = p ^ n) :
+  Nonempty (G ≃* CyclicProof.Model p n) ↔ IsMulCommutative G ∧ CyclicProof.elem p G
+'CyclicProof.iso_iff_elem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.strict_of_no_iso {G : Type} [Group G] [Finite G] {p n : ℕ} [Fact (Nat.Prime p)] (hg : Nat.card G = p ^ n)
+  (h : ¬Nonempty (G ≃* CyclicProof.Model p n)) :
+  Nat.card ↑(CyclicProof.cycles (CyclicProof.Model p n)) * Nat.card (Subgroup G) <
+    Nat.card ↑(CyclicProof.cycles G) * Nat.card (Subgroup (CyclicProof.Model p n))
+'CyclicProof.strict_of_no_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.extremal {G : Type} [Group G] [Finite G] {p n : ℕ} [Fact (Nat.Prime p)] (hg : Nat.card G = p ^ n) :
+  Nat.card ↑(CyclicProof.cycles (CyclicProof.Model p n)) * Nat.card (Subgroup G) ≤
+      Nat.card ↑(CyclicProof.cycles G) * Nat.card (Subgroup (CyclicProof.Model p n)) ∧
+    (Nat.card ↑(CyclicProof.cycles (CyclicProof.Model p n)) * Nat.card (Subgroup G) =
+        Nat.card ↑(CyclicProof.cycles G) * Nat.card (Subgroup (CyclicProof.Model p n)) ↔
+      Nonempty (G ≃* CyclicProof.Model p n))
+'CyclicProof.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.minimum {p n : ℕ} [Fact (Nat.Prime p)] (G : Type) [Group G] [Finite G] (hg : Nat.card G = p ^ n) :
+  CyclicProof.degree (CyclicProof.Model p n) ≤ CyclicProof.degree G ∧
+    (CyclicProof.degree (CyclicProof.Model p n) = CyclicProof.degree G ↔ Nonempty (G ≃* CyclicProof.Model p n))
+'CyclicProof.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicProof.conjecture_4_0_5_b {p n : ℕ} [Fact (Nat.Prime p)] (G : Type) [CommGroup G] [Finite G]
+  (hg : Nat.card G = p ^ n) :
+  CyclicProof.degree (CyclicProof.Model p n) ≤ CyclicProof.degree G ∧
+    (CyclicProof.degree (CyclicProof.Model p n) = CyclicProof.degree G ↔ Nonempty (G ≃* CyclicProof.Model p n))
+'CyclicProof.conjecture_4_0_5_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CyclicProof.Base
+replaying CyclicProof.Comparison
+replaying CyclicProof.Counts
+replaying CyclicProof.Elementary
+replaying CyclicProof.Extremal
+replaying CyclicProof.Incidence
+replaying CyclicProof.Interval
+replaying CyclicProof.Layers
+replaying Solution
+Passed 13 axiom checks and 9 kernel replays.
