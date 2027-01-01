@@ -1,0 +1,79 @@
+version: "v0.4"
+project:
+  name: "Perfect totient groups of non-perfect totient order"
+  description: >-
+    A noncyclic finite group can satisfy the perfect totient identity while its order
+    fails the corresponding integer identity. This answers Tărnăuceanu's question on
+    page 68 of Perfect totient groups (2025). For finite group theorists studying
+    arithmetic invariants of element orders, the examples separate the two conditions
+    even for abelian groups and for nonabelian nilpotent groups.
+  authors: ["Benjamin Liu"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D60", "20K01"]
+sources:
+  - title: "Perfect totient groups of non-perfect totient order"
+    type: original-proof
+    relationship: other
+    note: >-
+      The proofs and examples were developed for this formalization and accompanying
+      research note. They are released together. No priority claim is made.
+  - title: "Perfect totient groups"
+    authors: ["Marius Tărnăuceanu"]
+    type: paper
+    id: "https://pubs.ub.ro/article/5962"
+    relationship: background
+    note: >-
+      Scientific Studies and Research. Series Mathematics and Informatics 35 (2025),
+      pp. 65–70. Page 66 defines the two totient iterations. The open problem after
+      Proposition 6 on page 68 asks whether a noncyclic PT-group can have order
+      that is not a PT-number. The source poses this question and supplies the definitions.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The unrestricted existence question, with abelian and nonabelian nilpotent
+    examples of specified orders. Minimum orders and uniqueness are separate written
+    arguments with finite computations, outside these formal claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Codex agents searched the literature and constructed witnesses, wrote the mathematical
+        arguments and Lean proofs, checked the statements and axiom dependencies, replayed
+        the modules and prepared the manuscript and supporting computations.
+  notes: "Benjamin Liu directed the research and authorized publication. Codex agents carried out the mathematics and formalization."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents checked the statements against the journal article and recomputed
+    the element counts and totals. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The original question is answered as stated. Term one in the paper has index
+    zero in Total. The comparison includes two additional existence statements.
+alignment:
+  namespace: PT
+  statements:
+    - source: "Tărnăuceanu (2025), open problem on page 68"
+      lean: PT.answer
+      module: Solution
+      status: proved
+      note: "A finite noncyclic perfect totient group whose order fails the integer condition exists."
+    - source: "Accompanying note, page 1"
+      lean: PT.abelian_answer
+      module: Solution
+      status: proved
+      note: "An abelian example of order 349695."
+    - source: "Accompanying note, page 2"
+      lean: PT.nilpotent_answer
+      module: Solution
+      status: proved
+      note: "A nonabelian nilpotent example of order 8019."

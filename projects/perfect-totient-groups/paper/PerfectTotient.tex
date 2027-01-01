@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={MidasLab research draft},
+pdftitle={Perfect totient groups of non-perfect totient order}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.09}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill DRAFT \quad 1 JAN 2027 \quad \textbar \quad #1 / 06}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\iv}[2]{\mathcal I(#1,#2)}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ind}[2]{[#1\mathbin{:}#2]}
+\newcommand{\cod}[1]{{\small\ttfamily #1}}
+\begin{document}
+\newcommand{\gphi}{\Phi}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\head{01}{Perfect totient groups of non-perfect\\totient order}
+{\sffamily\large MidasLab research note\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proofs and formalization \enspace OpenAI Codex agents\par}
+
+For $u\ge1$, write $T(u)$ for the sum beginning with $u$ and continuing by Euler's totient function $\varphi$ until the first $1$, including it once. In particular $T(1)=1$ and $T(u)=u+T(\varphi(u))$ for $u>1$. For a finite group $G$ set
+\[
+  n=|G|,\qquad e=\exp G,\qquad \gphi(G)=|\{x\in G:\ord(x)=e\}|.
+\]
+The exponent is the least common multiple of the element orders. Call an element of order $e$ a full-order element. A group is a perfect totient group if $\gphi(G)>0$ and $T(\gphi(G))=n$. A perfect totient number satisfies $T(\varphi(n))=n$. Tărnăuceanu [1, p.~68] asks whether a noncyclic group can satisfy the first equality while its order fails the second.
+
+\claim{\textbf{Theorem.} Yes. The least possible group order is $8019$. Among abelian groups the least order is $349695$, attained by a unique isomorphism class.}
+
+\sect{A short answer to the existence question}
+Write $C_j$ for a cyclic group of order $j$. Take
+\[
+   G=C_3^2\times C_{38855},\qquad 38855=5\cdot19\cdot409.
+\]
+Its exponent $3\cdot38855=116565$ is less than its order $349695$, so $G$ is noncyclic. Its two factors have coprime exponents. A pair has order equal to the product of those exponents precisely when both components have their respective full orders. The first component can be any of eight nonidentity elements. The second must generate its cyclic group. Hence
+\[
+ \gphi(G)=8\cdot4\cdot18\cdot408=235008,\qquad
+ \varphi(n)=6\cdot4\cdot18\cdot408=176256.
+\]
+The two chains have different beginnings. Once a power of two is reached we use $T(2^a)=2^{a+1}-1$, obtained by successively halving through $1$.
+\begin{align*}
+ T(\gphi(G)) &= 235008+73728+24576+T(8192)=349695,\\
+ T(\varphi(n)) &= 176256+55296+18432+6144+T(2048)=260223 .
+\end{align*}
+This settles the original question independently of the minimum-order arguments.
+
+\foot{[1] M.~Tărnăuceanu, \href{https://pubs.ub.ro/article/5962}{\emph{Perfect totient groups}}, Sci. Stud. Res. Ser. Math. Inform. \textbf{35} (2025), no.~2, 65--70. \href{https://pubs.ub.ro/uploads/articole/5962/1771576782_0582434323e658c1c734.pdf\#page=4}{Open problem after Proposition 6}. Lean verifies the examples. The lower bounds use separate written proofs and reproducible finite checks.}
+
+\newpage
+\head{02}{An example of order 8019}
+\sect{Counting cubes in a wreath product}
+Let $V=\mathbb F_3^3$ and let $\sigma$ cyclically permute the three coordinates. Set
+\[
+    W=V\rtimes \langle\sigma\rangle=C_3\wr C_3,\qquad
+    G=W\times C_9\times C_{11}.
+\]
+The action is nontrivial, so $W$ is nonabelian. The group $G$ is nilpotent, being the direct product of a $3$-group and an $11$-group. Its order is $81\cdot9\cdot11=8019$.
+
+For $v=(v_0,v_1,v_2)$ and $j=0,1,2$, the cube of $(v,\sigma^j)$ is the translation by $v+\sigma^jv+\sigma^{2j}v$. This is zero if $j=0$. Otherwise the three coordinates of the resulting vector all equal $v_0+v_1+v_2$. There are $18$ vectors with nonzero sum, since the sum map has a kernel of size $9$.
+
+Thus $W$ has $2\cdot18=36$ elements of order $9$. Its other $45$ elements have order dividing $3$. In $W\times C_9$ an element has order dividing $3$ precisely when both coordinates do. This accounts for $45\cdot3=135$ of its $729$ elements. The other $594$ have order $9$.
+
+\claim{The group $G$ has exponent $99$. Its group totient is $594\cdot10=5940$, whereas $\varphi(8019)=\varphi(3^6)\cdot10=4860$. Thus
+\begin{align*}
+ T(5940)&=5940+1440+384+T(128)=8019,\\
+ T(4860)&=4860+1296+432+144+48+T(16)=6811.
+\end{align*}
+This proves attainment at $8019$.}
+
+\sect{A second nonabelian example}
+For a different construction let $H$ consist of the maps $x\mapsto a+7^b x$ on $\mathbb F_{19}$, with $b$ taken modulo $3$. Since $7$ has order $3$ modulo $19$, there are $57$ such maps. The $18$ nonidentity translations have order $19$. The remaining $38$ nontranslations have order $3$, by the geometric sum $1+7+7^2\equiv0\pmod {19}$.
+
+The product $H\times C_{399}$ has order $22743$ and exponent $399=3\cdot7\cdot19$. To reach that exponent, a cyclic component of order $399$ works with every element of $H$. One of order $133$ needs order $3$ from $H$, and one of order $21$ needs order $19$. This exhausts the possibilities and gives
+\[
+  \gphi(H\times C_{399})=57\cdot216+38\cdot108+18\cdot12=16632.
+\]
+Here $T(16632)=22743$ while $T(\varphi(22743))=T(12312)=18151$.
+\foot{Lean proofs include \cod{PT.small\_example}, \cod{PT.small\_nilpotent} and \cod{PT.affine\_example}.}
+
+\newpage
+\head{03}{Reducing the lower bound to nine cases}
+Suppose $n<8019$ is the order of a perfect totient group with non-perfect totient order. Put $m=\gphi(G)>0$. By Cauchy's theorem every prime dividing $n$ divides $e$. An element of order $e$ exists, so $e\mid n$. If $e=n$ the group is cyclic and the two totients coincide. This also excludes the trivial group. In exponent two we have $m=n-1$. For $n=2$ this gives $T(m)=1$, and for even $n>2$ we have $\varphi(n-1)\ge2$, giving $T(m)>n$.
+
+For $e>2$ the generators of cyclic subgroups of order $e$ partition the elements counted by $m$. Therefore $\varphi(e)\mid m$, in particular $m$ is even. Let $\rad(n)$ denote the product of the distinct prime divisors of $n$.
+
+\claim{\textbf{Exhaustive integer test.} For each even $2\le m<8019$ set $n=T(m)$. Discard $n\ge8019$ and $T(\varphi(n))=n$. List all $e<n$ satisfying
+\[
+                   \rad(n)\mid e,\qquad e\mid n,\qquad\varphi(e)\mid m .
+\]
+The following table contains every surviving row.}
+\begin{center}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$n$ & Factorization & Possible $e$ & $m$\\
+\midrule
+735  & $3\cdot5\cdot7^2$ & 105 & 480\\
+1083 & $3\cdot19^2$ & 57 & 756\\
+1323 & $3^3\cdot7^2$ & 21 & 876\\
+1375 & $5^3\cdot11$ & 55, 275 & 800\\
+1539 & $3^4\cdot19$ & 57 & 1044\\
+2079 & $3^3\cdot7\cdot11$ & 231, 693 & 1440\\
+3375 & $3^3\cdot5^3$ & 15, 75, 375 & 2000\\
+7203 & $3\cdot7^4$ & 21, 147 & 5124\\
+7203 & $3\cdot7^4$ & 21 & 5220\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{Central factors and the first four exclusions}
+In each row $m>n/2$. If $p$ divides $n$ just once, a cyclic subgroup of order $e$ contains and normalizes a Sylow $p$-subgroup. The Sylow number divides $n/e$. If this forces uniqueness, all $m$ elements centralize the same Sylow subgroup. Its centralizer then has more than half the order of $G$, so that subgroup is central.
+
+For $1083$ and both rows of $7203$, the larger-prime Sylow subgroup is normal of index three. Every element of order $e$ is outside it, forcing $m\le2n/3$, a contradiction.
+
+For $735$ the Sylow $5$-subgroup $B$ is central, since its Sylow number divides $7$ and is $1$ modulo $5$. A Sylow $7$-subgroup $P$ is normalized by $PB$, so its Sylow number divides $3$ and $P$ is normal. With $Q$ a Sylow $3$-subgroup, $G=B\times(PQ)$. An element of order $105$ has nonidentity $B$-component and second component outside $P$. Hence $m\le4(147-49)=392$.
+\foot{The script \cod{checks/screen.py} computes the table twice, by trial division and independently via $\sum_{d\mid n}\varphi(d)=n$. Neither calculation uses a group catalogue.}
+
+\newpage
+\head{04}{Excluding the five remaining orders}
+\sect{A count for groups of order $p^3$}
+For $p$ odd a group $D$ of order $p^3$ has $p^3-1$ elements of full order if its exponent is $p$, and $p^3-p^2$ otherwise. Only exponent $p^2$ needs explanation. Choose a cyclic subgroup $C$ of order $p^2$, normal by its index. Its characteristic subgroup $C^p$ of order $p$ is central, since a $p$-group acts trivially on $C_p$ by automorphisms. As $D/C^p$ is abelian, commutators are central of exponent dividing $p$. The $p$th-power map is a homomorphism because $p\mid\binom p2$. Its image is $C^p$, since all $p$th powers lie in $C$ and have order dividing $p$. The kernel has size $p^2$, proving the count.
+
+For $n=1375,1539,2079$ the central-factor test on page 3 applies respectively to $11$, to $19$, and to both $7$ and $11$. Indeed $n/e$ divides $25,27,9$ respectively. These central factors form a cyclic direct factor with a Sylow subgroup as complement. Dividing $m$ by the totient of the cyclic factor gives the contradictions below.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & Remaining order & Required count & Possible count\\
+\midrule
+1375 & 125 & $800/10=80$ & 124 or 100\\
+1539 & 81 & $1044/18=58$ & 80 (exponent 3)\\
+2079 & 27 & $1440/60=24$ & 26 or 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{The orders $1323$ and $3375$}
+Let $p=7$ or $5$, respectively. A Sylow $p$-subgroup $P$ is normal since no divisor of $27$ greater than one is $1$ modulo $p$. Take a Sylow $3$-subgroup $Q$. We have $G=PQ$, $|Q|=27$, and $\exp Q=3$ by the table.
+
+For $x\in Q\setminus\{1\}$, the elements of order $3$ in $Px$ are all conjugate to $x$ by $P$. Indeed each generates a Sylow $3$-subgroup of $P\langle x\rangle$, and $x$ is the unique element of $\langle x\rangle$ mapping to $xP$. Thus there are $[P:C_P(x)]$ such elements. Put $K=C_Q(P)$ and $f=\exp P$. Then $e=3f$ since $G/P\cong Q$ has exponent $3$ and $P$ contains all $p$-elements. An element of order $3f$ in $Px$ is uniquely the product of its commuting $3$-part and $p$-part. The latter has order $f$ in the centralizer in $P$ of the former.
+
+For $1323$, $f=7$. Each $x\ne1$ contributes $|P|-[P:C_P(x)]$ full-order elements. Modulo $7$ this is $-1$ if $x\in K$ and zero otherwise. Thus $876\equiv1-|K|\pmod7$, impossible since $876\equiv1\pmod7$ and $|K|\mid27$.
+
+For $3375$, a nontrivial action by $x$ gives $|C_P(x)|=5$, since this proper divisor of $125$ is $125$ modulo $3$. If $f=5$, each of the 26 nonidentity cosets contributes at least $125-25=100$, too many. If $f>5$, only $x\in K$ contribute. If $K<Q$ this gives at most $8\cdot125$ elements. If $K=Q$, the count is a multiple of $26$. Neither permits $2000$. \hfill$\square$
+\foot{Together with the explicit group on page 2 this proves the least order is $8019$. The lower bound is a written proof using the finite integer test on page 3.}
+
+\newpage
+\head{05}{The least abelian order}
+A separate calculation suffices in the abelian case. It uses the classification of finite abelian groups to reduce the search to a few multiplicities at each prime.
+
+\sect{Which multiplicities matter?}
+Write the order as $n=\prod_{p\mid n}p^{a_p}$. The Sylow $p$-subgroup of an abelian group of this order has a decomposition
+\[
+        C_{p^{\lambda_1}}\times\cdots\times C_{p^{\lambda_\ell}},
+ \qquad \lambda_1\ge\cdots\ge\lambda_\ell>0,\qquad \sum_i\lambda_i=a_p .
+\]
+Let $r_p$ count the parts equal to $\lambda_1$. To fail to reach order $p^{\lambda_1}$, each of the $r_p$ coordinates of greatest possible order must be divisible by $p$. The fraction failing is $p^{-r_p}$. Components at distinct primes have coprime orders. Consequently
+\[
+                    \gphi(G)=n\prod_{p\mid n}(1-p^{-r_p}).            \tag{1}
+\]
+If $\lambda_1=1$, then $r_p=a_p$. Otherwise $2r_p\le a_p$. Conversely every positive $r$ with $2r\le a_p$ occurs, by using $r$ parts equal to two followed by $a_p-2r$ parts equal to one.
+
+\sect{An exhaustive check}
+The script \cod{checks/abelian.py} constructs Euler's totient table by sieving over primes. In increasing order it sets $T(1)=1$ and $T(u)=u+T(\varphi(u))$ for $u>1$. For every $1\le n\le349695$ it discards orders with $T(\varphi(n))=n$. A squarefree order gives only a cyclic abelian group. The all-ones tuple of multiplicities gives $\gphi(G)=\varphi(n)$ by (1) and may also be omitted.
+
+For the remaining orders, the script takes the Cartesian product over $p$ of
+\[
+                 \{1,\ldots,\lfloor a_p/2\rfloor\}\cup\{a_p\}
+\]
+and tests whether $T(\gphi(G))=n$ using (1). As a check it generates all partitions of each integer from $1$ to $18$, the largest possible prime valuation in the range. It verifies the multiplicity lists and expands every successful tuple back into all compatible isomorphism types.
+
+\claim{Only one type survives. Its prime-power cyclic factors have orders $3,3,5,19,409$. Thus the least abelian order is $349695$, and the example on page 1 is unique at that order up to isomorphism.}
+The witness has $r_3=2$ and all other $r_p=1$. The repeated factor replaces the ordinary local fraction $2/3$ by $8/9$, changing the first term in the trajectory by a factor of $4/3$.
+
+\sect{Independent enumeration}
+The script \cod{checks/all\_types.py} instead iterates over every partition at every prime, without discarding cyclic types. For a Sylow subgroup of exponent $h$, it subtracts the size of the kernel of multiplication by $h/p$. Each cyclic factor of order $c$ contributes $\gcd(c,h/p)$ to the kernel size. It checks all $796417$ abelian types at orders failing the integer condition in this range and recovers the same single example.
+\foot{Both computations use integer arithmetic. Their outputs are recorded in \cod{checks/arithmetic.txt}.}
+
+\newpage
+\head{06}{A sharp inequality for totient sums}
+For even $u>0$ put $F(u)=T(u)+1$. The two totients in our abelian example are multiples of a common even integer. The following observation explains why their sums differ.
+
+\claim{\textbf{Proposition.} For every positive integer $d$ and even $u>0$,
+\[
+     F(du)\le dF(u),\qquad F(du)=dF(u)\ \Longleftrightarrow\
+                       d\text{ is a power of two}.
+\]}
+Since $\varphi(u)\le u/2$ for even $u$ and $\varphi(u)$ is even for $u>2$, induction gives $F(u)\le2u$ from $F(2)=4$. Thus the bound holds for $u=2$. For $u>2$ the Euler product gives $\varphi(du)=a\varphi(u)$ with $a$ an integer between $1$ and $d$. Indeed each new prime contributes a factor $p-1$ on its first appearance, and a factor $p$ on subsequent appearances. Induction on $u$ now gives
+\[
+ F(du)=du+F(a\varphi(u))\le du+aF(\varphi(u))\le dF(u).
+\]
+As $\varphi(2u)=2\varphi(u)$ for even $u$, the same induction gives equality for $d=2$, starting from $F(4)=8$. Iterate for powers of two.
+
+For an odd prime $q$, $F(2q)=2q+F(q-1)\le4q-2<qF(2)$. For $u>2$, if $q\nmid u$ the last inequality above is strict because $a=q-1$. If $q\mid u$ strictness follows by induction for $q$ at $\varphi(u)$. Any multiplier with an odd prime divisor inherits strictness by applying the odd-prime case last. \hfill$\square$
+
+\sect{A family criterion}
+Take an odd prime $p$ with $p+1=2^k$ and $b\ge1$ coprime to $p$. Set $u=(p-1)\varphi(b)$. For $G=C_p^2\times C_b$ the two starting terms are $(p+1)u$ and $pu$. Hence
+\[
+  F(pu)\le pF(u)<(p+1)F(u)=F((p+1)u).
+\]
+The group is a witness precisely when $p^2b+1=(p+1)F(u)$. Thus whenever this group is a perfect totient group, its order fails the integer condition.
+
+\sect{Verification and provenance}
+Lean 4.36.0 verifies the affirmative answer, all three examples, the proposition and the family criterion. The minimum-order arguments on pages 3--5 use the accompanying Python scripts and written group theory. Run \cod{lake build Solution} and \cod{lake env python3 checks/verify.py} in the package directory. The arithmetic checks run separately with standard Python 3.
+\foot{The source audit records the 1 January 2027 search and its limitations. We found no earlier answer to [1] in the sources checked. This research draft makes no priority or peer-review claim.}
+\end{document}

@@ -2,6 +2,25 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0007",
+      "slug": "perfect-totient-groups",
+      "title": "Perfect totient groups of non-perfect totient order",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Affirmative solution of an existence question",
+      "scope": "The unrestricted existence question, with abelian and nonabelian nilpotent examples of specified orders. Minimum orders and uniqueness are separate written arguments with finite computations, outside these formal claims.",
+      "sources": [
+        "https://pubs.ub.ro/article/5962",
+        "https://pubs.ub.ro/uploads/articole/5962/1771576782_0582434323e658c1c734.pdf#page=4"
+      ],
+      "theorems": [
+        "PT.answer",
+        "PT.abelian_answer",
+        "PT.nilpotent_answer"
+      ],
+      "paper": "paper/PerfectTotient.pdf"
+    },
+    {
       "id": "M0006",
       "slug": "tracey-generators",
       "title": "Tracey's generator bound for minimally transitive groups",

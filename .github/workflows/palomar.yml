@@ -9,6 +9,7 @@ on:
         options:
           - M0003
           - M0004
+          - M0007
 permissions:
   contents: read
 
@@ -35,3 +36,14 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"projects/lex-factorizations","comparator_config_path":"projects/lex-factorizations/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0007:
+    if: inputs.project == 'M0007'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0007
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/perfect-totient-groups","comparator_config_path":"projects/perfect-totient-groups/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

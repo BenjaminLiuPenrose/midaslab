@@ -1,0 +1,24 @@
+import Solution
+
+-- Restate the source question independently of PTGroup, PTNumber and phiG.
+-- The source's terms numbered 1,...,c are indexed by 0,...,c-1 here.
+private def firstOneSum (a n : ℕ) : Prop :=
+  ∃ k : ℕ, Nat.totient^[k] a = 1 ∧
+    (∀ j < k, Nat.totient^[j] a ≠ 1) ∧
+    ∑ j ∈ Finset.range (k+1), Nat.totient^[j] a = n
+
+example : ∃ (G : Type) (_ : Group G), Finite G ∧ ¬ IsCyclic G ∧
+    firstOneSum (Nat.card {g : G // orderOf g = Monoid.exponent G}) (Nat.card G) ∧
+    ¬ firstOneSum (Nat.totient (Nat.card G)) (Nat.card G) :=
+  PT.answer
+
+example : ∃ (G : Type) (_ : CommGroup G), Finite G ∧ Nat.card G = 349695 ∧
+    ¬ IsCyclic G ∧ firstOneSum (Nat.card {g : G // orderOf g = Monoid.exponent G}) (Nat.card G) ∧
+    ¬ firstOneSum (Nat.totient (Nat.card G)) (Nat.card G) :=
+  PT.abelian_answer
+
+example : ∃ (G : Type) (_ : Group G), Finite G ∧ Group.IsNilpotent G ∧
+    Nat.card G = 8019 ∧ ¬ IsMulCommutative G ∧
+    firstOneSum (Nat.card {g : G // orderOf g = Monoid.exponent G}) (Nat.card G) ∧
+    ¬ firstOneSum (Nat.totient (Nat.card G)) (Nat.card G) :=
+  PT.nilpotent_answer

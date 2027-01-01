@@ -7,12 +7,19 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 | ID | Project | Contribution | Materials |
 |:---|:---|:---|:---|
+| M0007 | [Perfect totient groups](projects/perfect-totient-groups) | A noncyclic perfect totient group can have order that fails the integer condition | [Paper](projects/perfect-totient-groups/paper/PerfectTotient.pdf) · [Proofs](projects/perfect-totient-groups/Solution.lean) · [Source audit](projects/perfect-totient-groups/SOURCES.md) |
 | M0006 | [Tracey's generator bound](projects/tracey-generators) | Two cases of the published bound for minimally transitive groups, plus a conditional reduction of the full theorem | [Note](projects/tracey-generators/paper/Tracey.pdf) · [Proofs](projects/tracey-generators/Solution.lean) · [Local checks](projects/tracey-generators/checks/verification.txt) |
 | M0005 | [Minimum cyclicity degree](projects/cyclicity-degree) | The elementary abelian group uniquely minimizes the fraction of cyclic subgroups at each prime-power order | [Paper](projects/cyclicity-degree/paper/Cyclicity.pdf) · [Proofs](projects/cyclicity-degree/Solution.lean) · [Source audit](projects/cyclicity-degree/SOURCES.md) |
 | M0004 | [Lexicographic ordering](projects/lex-factorizations) | A counterexample to the proposed ordering of abelian groups by factorization number | [Proofs](projects/lex-factorizations/Solution.lean) · [Source audit](projects/lex-factorizations/SOURCES.md) · [Verification](verification/M0004.json) |
 | M0003 | [Factorizations of finite p-groups](projects/prime-power-factorizations) | Conjecture 6 proved with a unique maximizer and bounds at fixed factor orders | [Paper](projects/prime-power-factorizations/paper/Factorizations.pdf) · [Proofs](projects/prime-power-factorizations/Solution.lean) · [Verification](verification/M0003.json) |
 | M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
 | M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
+
+## M0007 · Perfect totient groups
+
+[Tărnăuceanu (2025), p. 68](https://pubs.ub.ro/uploads/articole/5962/1771576782_0582434323e658c1c734.pdf#page=4) asks whether a perfect totient group can have an order that is not a perfect totient number. **Yes.** In a nonabelian nilpotent group of order 8,019, exactly 5,940 elements have order equal to the exponent, 99. Summing the totient sequence from 5,940 through the first 1 gives 8,019. Starting instead at the ordinary totient of 8,019 gives a sum of 6,811.
+
+The [Lean proof](projects/perfect-totient-groups/Solution.lean) also gives an abelian example of order 349,695. The [minimum-order proofs](projects/perfect-totient-groups/Minimum.md) use separate group-theoretic arguments and finite computations.
 
 ## M0006 · Generators of minimally transitive groups
 

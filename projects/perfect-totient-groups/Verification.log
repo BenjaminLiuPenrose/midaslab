@@ -1,0 +1,101 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Direct statements compiled.
+def PT.phiG : (G : Type) → [Group G] → ℕ :=
+fun G [Group G] => Nat.card { x // orderOf x = Monoid.exponent G }
+def PT.Total : ℕ → ℕ → Prop :=
+fun x s =>
+  ∃ k, Nat.totient^[k] x = 1 ∧ (∀ j < k, Nat.totient^[j] x ≠ 1) ∧ ∑ j ∈ Finset.range (k + 1), Nat.totient^[j] x = s
+def PT.PTGroup : (G : Type) → [Group G] → Prop :=
+fun G [Group G] => PT.Total (PT.phiG G) (Nat.card G)
+def PT.PTNumber : ℕ → Prop :=
+fun n => PT.Total n.totient n
+@[reducible] def PT.Plane : ℕ → ℕ → Type :=
+fun p n => Multiplicative (Fin 2 → ZMod p) × Multiplicative (ZMod n)
+@[reducible] def PT.AbelianExample : Type :=
+PT.Plane 3 38855
+@[reducible] def PT.SmallCore : Type :=
+PT.Wreath × Multiplicative (ZMod 9)
+@[reducible] def PT.SmallExample : Type :=
+PT.SmallCore × Multiplicative (ZMod 11)
+@[reducible] def PT.AffineExample : Type :=
+PT.Frob × PT.C399
+PT.total_unique {x s t : ℕ} (hs : PT.Total x s) (ht : PT.Total x t) : s = t
+'PT.total_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.total_step {x y t : ℕ} (hx : 1 < x) (hy : x.totient = y) (ht : PT.Total y t) : PT.Total x (x + t)
+'PT.total_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.total_two_pow (k : ℕ) : PT.Total (2 ^ k) (2 ^ (k + 1) - 1)
+'PT.total_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.phiG_prod (G H : Type) [Group G] [Group H] (hc : (Monoid.exponent G).Coprime (Monoid.exponent H)) :
+  PT.phiG (G × H) = PT.phiG G * PT.phiG H
+'PT.phiG_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.phiG_elem (p d : ℕ) [Fact (Nat.Prime p)] [NeZero d] : PT.phiG (Multiplicative (Fin d → ZMod p)) = p ^ d - 1
+'PT.phiG_elem' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.abelian_data :
+  Nat.card PT.AbelianExample = 349695 ∧ Monoid.exponent PT.AbelianExample = 116565 ∧ PT.phiG PT.AbelianExample = 235008
+'PT.abelian_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.group_total : PT.Total 235008 349695
+'PT.group_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.number_total : PT.Total (Nat.totient 349695) 260223
+'PT.number_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.abelian_example :
+  ¬IsCyclic PT.AbelianExample ∧ PT.PTGroup PT.AbelianExample ∧ ¬PT.PTNumber (Nat.card PT.AbelianExample)
+'PT.abelian_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.small_data : Nat.card PT.SmallExample = 8019 ∧ Monoid.exponent PT.SmallExample = 99 ∧ PT.phiG PT.SmallExample = 5940
+'PT.small_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.small_group_total : PT.Total 5940 8019
+'PT.small_group_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.small_number_total : PT.Total (Nat.totient 8019) 6811
+'PT.small_number_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.small_example :
+  Nat.card PT.SmallExample = 8019 ∧
+    ¬IsMulCommutative PT.SmallExample ∧ PT.PTGroup PT.SmallExample ∧ ¬PT.PTNumber (Nat.card PT.SmallExample)
+'PT.small_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.frob_orders (x : PT.Frob) : orderOf x = 1 ∨ orderOf x = 3 ∨ orderOf x = 19
+'PT.frob_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.phi_399 {G : Type} [Group G] [Finite G] (ho : ∀ (x : G), orderOf x = 1 ∨ orderOf x = 3 ∨ orderOf x = 19) :
+  PT.phiG (G × PT.C399) =
+    Nat.card G * 216 + (Nat.card { x // orderOf x = 3 } * 108 + Nat.card { x // orderOf x = 19 } * 12)
+'PT.phi_399' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.affine_phi : PT.phiG PT.AffineExample = 16632
+'PT.affine_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.affine_example :
+  Nat.card PT.AffineExample = 22743 ∧
+    ¬IsMulCommutative PT.AffineExample ∧ PT.PTGroup PT.AffineExample ∧ ¬PT.PTNumber (Nat.card PT.AffineExample)
+'PT.affine_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.total_scale {m s : ℕ} (he : 2 ∣ m) (h : PT.Total m s) (d : ℕ) (hd : 0 < d) :
+  ∃ t, PT.Total (d * m) t ∧ t + 1 ≤ d * (s + 1)
+'PT.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.total_scale_iff {m s d t : ℕ} (he : 2 ∣ m) (h : PT.Total m s) (hd : 0 < d) (ht : PT.Total (d * m) t) :
+  t + 1 = d * (s + 1) ↔ ∃ k, d = 2 ^ k
+'PT.total_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.plane_criterion {p n : ℕ} [Fact (Nat.Prime p)] [NeZero n] (hc : p.Coprime n) {k : ℕ} (hk : p + 1 = 2 ^ k)
+  (hodd : p ≠ 2) :
+  PT.PTGroup (PT.Plane p n) ∧ ¬PT.PTNumber (Nat.card (PT.Plane p n)) ↔
+    ∃ s, PT.Total ((p - 1) * n.totient) s ∧ p ^ 2 * n + 1 = (p + 1) * (s + 1)
+'PT.plane_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.answer : ∃ G x, Finite G ∧ ¬IsCyclic G ∧ PT.PTGroup G ∧ ¬PT.PTNumber (Nat.card G)
+'PT.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.abelian_answer : ∃ G x, Finite G ∧ Nat.card G = 349695 ∧ ¬IsCyclic G ∧ PT.PTGroup G ∧ ¬PT.PTNumber (Nat.card G)
+'PT.abelian_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PT.nilpotent_answer :
+  ∃ G x,
+    Finite G ∧ Group.IsNilpotent G ∧ Nat.card G = 8019 ∧ ¬IsMulCommutative G ∧ PT.PTGroup G ∧ ¬PT.PTNumber (Nat.card G)
+'PT.nilpotent_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PTProof.Abelian
+replaying PTProof.Affine
+replaying PTProof.Base
+replaying PTProof.Chain
+replaying PTProof.Count
+replaying PTProof.Criterion
+replaying PTProof.ExtraValues
+replaying PTProof.Frobenius
+replaying PTProof.Product
+replaying PTProof.Scale
+replaying PTProof.Sharp
+replaying PTProof.Small
+replaying PTProof.SmallValues
+replaying PTProof.Values
+replaying PTProof.Wreath
+replaying Solution
+Passed 23 axiom checks and 16 kernel replays.
