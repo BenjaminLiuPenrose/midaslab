@@ -18,7 +18,9 @@ claims = [lib + "." + t for t in (
     "complement_classes_of_h1", "tracey_of_h1", "crown_step", "prime_budget", "crown_length",
     "numerical_of_cube", "nonabelian_of_crowns", "tracey_of_crowns"
 )] + ["TraceyGenerators." + t for t in ("solvable", "prime_power", "conditional", "conditional_h1",
-    "solvable_rank", "prime_power_rank", "rank_of_crowns")]
+    "solvable_rank", "prime_power_rank", "rank_of_crowns")] + ["IntervalBounds." + t for t in (
+    "printed", "solvable", "four_primes", "sharp_examples", "general_of_tracey"
+)]
 modules = [lib + "." + f.stem for f in sorted(Path(lib).glob("*.lean"))] + ["Solution"]
 for module in modules:
     source = Path(*module.split(".")).with_suffix(".lean").read_text()

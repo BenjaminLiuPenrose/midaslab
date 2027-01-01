@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={MidasLab research draft},
+pdftitle={Prime exponents in subgroup intervals}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.09}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill DRAFT \quad 1 JAN 2027 \quad \textbar \quad #1 / 05}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\iv}[2]{\mathcal I(#1,#2)}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ind}[2]{[#1\mathbin{:}#2]}
+\newcommand{\cod}[1]{{\small\ttfamily #1}}
+\begin{document}
+\head{01}{Prime exponents in subgroup intervals}
+{\sffamily\large MidasLab research note\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proofs and formalization \enspace OpenAI Codex agents\par}
+
+Write $\iv GH=\{K\leq G\mid H\leq K\}$, including both endpoints, and put
+$n=\ind GH$. For $n=\prod_p p^{e_p}$ let $\Omega(n)=\sum_p e_p$ and
+$a=\max_p e_p$, with $a=0$ when $n=1$.
+
+\claim{\textbf{Theorem.} For every finite group $G$ and every subgroup $H$,
+\[
+  \card{\iv GH}\ \leq\ n^{\,\Omega(n)/4+13/4}.
+\]
+The coefficient $1/4$ is optimal among bounds with a constant additive term in the exponent. No hypothesis on the normality of $H$ or the solvability of $G$ is needed.}
+
+\sect{Which question does this address?}
+Guerra, Mastrogiacomo and Spiga [1] study this interval as a function of the index. Their displayed Conjecture 1.3 uses $\Omega(n)+c$ in the preprint, with $\lambda$ in place of $\Omega$. That inequality follows by adjoining elements until the desired subgroup is generated. Each strict enlargement uses at least one prime factor of the index. Pad the resulting list with identities and record its $\Omega(n)$ left cosets of $H$. Every list determines at most one subgroup.
+
+The discussion just before Conjecture 1.3 in [1] suggests keeping the coefficient $1/4$. Palcoux and Spiga [2, p.~2] explicitly distinguish this stronger bound from their sharp logarithmic estimate. It is this stronger question that we address. The argument uses Tracey's theorem [3] on generators of minimally transitive permutation groups and a selection of Sylow subgroups adapted to the multiplicities $e_p$.
+
+\sect{Why the index matters}
+If $H$ is normal, one can count subgroups of $G/H$. The absolute estimates in [4] already give the quarter coefficient with an unspecified additive constant in that case. For nonnormal $H$, the quotient is only a coset space. The proof here keeps the number of choices for each step in terms of $n$, even when $\card G$ is much larger.
+
+In a transitive permutation group of degree $n$, the invariant partitions correspond to the overgroups of a point stabilizer. The same bound therefore holds for the number of such partitions, including the discrete and indiscrete ones.
+
+\sect{An example with nine distinct primes}
+Suppose $n=2^{80}q_1\cdots q_8$ for distinct odd primes $q_i$. Then $\Omega(n)=88$. The uniform theorem gives exponent $25\frac14$. In fact the proof gives $23$. Record a Sylow $2$-subgroup at cost at most $n^{21}$. The remaining relative index is squarefree, so two further cosets suffice. The sizes of the odd primes do not affect these exponents.
+
+\foot{Pages 2 and 3 prove the theorem. Page 4 gives a separate proof of the generator estimate for solvable groups. Page 5 records sharpness, sources and the precise scope of the Lean verification.}
+\newpage
+
+\head{02}{The cost of recording one prime}
+\sect{A prime-power interval}
+Suppose $S\leq P$ and $\ind PS=p^e$. We use the estimate
+\[
+ \card{\iv PS}\leq p^{\,e+\lfloor e^2/4\rfloor}. \tag{1}
+\]
+Here $\iv PS$ is taken inside $P$. The stronger Gaussian bound in [1, Prop.~2.1] suffices when $P$ is a $p$-group. We include the elementary calculation used in the formal proof, valid for any finite $P$.
+
+Count subgroups $U$ between $S$ and $P$ with $\ind PU=k=p^j$. If $\ind PS\leq k$, at most one occurs. Otherwise every such $U$ has at least $\card P/(2k)$ elements outside $S$. For a fixed $x\in P\setminus S$ the choices of $U$ containing $x$ lie above $\gen{S,x}$, whose index in $P$ is at most $\ind PS/p$. Counting incidences and iterating at most $e-j$ times gives at most $(2k)^{e-j}$ subgroups. When $j=0$ we use the exact count one.
+
+Put $f(0)=0$, $f(j)=(j+1)(e-j)$ for $1\leq j\leq e$ and $R=e+\lfloor e^2/4\rfloor$. It suffices to bound $\sum_{j=0}^e p^{f(j)-R}$ by one. Since $f(j)\leq\lfloor(e+1)^2/4\rfloor=R-\lfloor e/2\rfloor$, we may take $p=2$. For $e\geq6$ use $e+1\leq2^{\lfloor e/2\rfloor}$, by induction in steps of two. For $e=0,\dots,5$ the sums before division by $2^R$ are $1,2,6,26,146,1058$, respectively. This proves (1).
+
+\sect{Simultaneous choices for all overgroups}
+Fix $p\mid n$, put $e=e_p$ and fix $A\in\operatorname{Syl}_p(G)$. We build a family $\mathcal D_p$ containing some Sylow $p$-subgroup of each $K\in\iv GH$. The same family works for all $K$. In the action of $A$ on $G/H$, the orbit of $gH$ has size
+\[
+ \ind{P}{P\cap H},\qquad P=g^{-1}Ag.
+\]
+This is $p^e$ precisely when $P\cap H$ is Sylow in $H$. For each orbit of that size choose one representative $gH$ and include all subgroups between $P\cap H$ and $P$ in $\mathcal D_p$.
+
+To see coverage, extend a Sylow subgroup of $H$ to one of $K$ and then to one of $G$. The last is $x^{-1}Ax$. Write $x=u g h$ with $u\in A$ and $h\in H$ using the chosen representative. Conjugation by $h$ takes the last subgroup to $P$ and preserves both $K$ and $H$. Thus $P\cap K$ is a valid choice. This is the orbit argument of [1, Lemma 3.1].
+
+\claim{There are at most $n/p^e$ such orbits. By (1),
+$\displaystyle\quad \card{\mathcal D_p}\leq (n/p^e)\,p^{e+e^2/4}=n\,p^{e^2/4}.$}
+\foot{Only the selected primes in the next step will incur this cost. Conjugations by elements of $H$ can be chosen independently at different primes.}
+\newpage
+
+\head{03}{Choosing which primes to record}
+\sect{Relative generation}
+Let $L\leq K$. If every prime exponent of $m=\ind KL$ is at most $t$, we can generate $K$ over $L$ by $t+1$ elements. Indeed, take the image of $K$ acting on the left cosets $K/L$. Inside it, take a transitive subgroup minimal by inclusion. Tracey's Theorem 1.1 [3] gives at most $t+1$ generators for this permutation group. Lift them to $K$. The subgroup they generate is transitive, so together with the stabilizer $L$ they generate $K$. If $t=0$ then $m=1$, so no elements are needed. Write $r(0)=0$ and $r(t)=t+1$ for $t\geq1$.
+
+\sect{A bound for every threshold}
+Fix an integer $t\geq0$ and let $S_t=\{p\mid e_p>t\}$, $k_t=\card{S_t}$. For $K\in\iv GH$ choose $Q_p\in\mathcal D_p$ Sylow in $K$ for each $p\in S_t$, and let
+\[
+ L=\gen{H,Q_p\ (p\in S_t)}.
+\]
+For each $p\in S_t$, we have $p\nmid\ind KL$ since $Q_p\leq L$. At all other primes the exponent of $\ind KL$ is at most $t$ because $\ind KL\mid n$. After recording the $Q_p$, we need at most $r(t)$ elements. Record their left cosets modulo $H$, padding with $H$ itself as needed. Replacing any representative by its product on the right with an element of $H$ leaves the generated subgroup unchanged.
+
+Each record determines $K$, and $\sum_{p\in S_t}e_p^2\log p\leq a\log n$. Consequently
+\[
+ \card{\iv GH}\leq n^{r(t)}\prod_{p\in S_t}\left(n\,p^{e_p^2/4}\right)
+ \leq n^{\,a/4+k_t+r(t)}. \tag{2}
+\]
+
+\sect{Four thresholds suffice}
+For any $d\geq1$ put $\Delta=\Omega(n)-a$. Summing $k_t$ over $0\leq t<d$ counts each prime $\min(e_p,d)$ times. A largest exponent contributes at most $d$ and all others contribute at most $\Delta$. Also $\sum_{t<d} r(t)=d(d-1)/2+d-1$. Taking the cheapest threshold in (2) gives
+\[
+ \card{\iv GH}\leq n^{\,a/4+
+ \left\lfloor\big(\Delta+2d+d(d-1)/2-1\big)/d\right\rfloor}. \tag{3}
+\]
+\claim{For $d=4$, the four generator counts are $0,2,3,4$. The sum of the four costs $k_t+r(t)$ is at most $\Delta+4+9$. Hence (2) has exponent at most $(a+\Delta+13)/4$ for some $t$. This proves the theorem.}
+\foot{Only relative generation at $t=1,2,3$ is needed for the theorem. Formula (3) allows other choices of $d$ when one exponent dominates.}
+\newpage
+
+\head{04}{A direct proof for solvable groups}
+We prove the generator assertion for solvable $G$ without [3]. Suppose all exponents of $\ind GH$ are at most $b$. We prove by induction on $\card G$ that $b+1$ elements suffice over $H$. The trivial group is immediate.
+
+\sect{Lifting through a minimal normal subgroup}
+Take a minimal nontrivial normal subgroup $N$. It is abelian since its derived subgroup is characteristic and proper, and a $p$-group since each Sylow subgroup of an abelian group is characteristic. In $G/N$ apply induction over $HN/N$ and lift the resulting tuple, padding to length $b+1$. If $N\leq H$ we are done. Otherwise
+\[
+ r=v_p(\ind G{HN})\leq b-1,
+\]
+because $\ind{HN}H=\ind N{N\cap H}>1$ is a power of $p$.
+
+Multiply the lifts independently on the left by elements of $N$. Each tuple generates with $H$ a subgroup $M$ satisfying $NM=G$. If $M<G$, then $M\cap N$ is normalized by $M$ and by the abelian group $N$, hence by $G$. Minimality implies $M\cap N=1$. Thus each failed lift gives a complement of $N$ containing $H$. It determines the tuple uniquely, as each $N$-coset meets a complement in exactly one element.
+
+\sect{Bounding complements}
+Choose $P\in\operatorname{Syl}_p(G)$ with $P\cap HN$ Sylow in $HN$. Then $\ind P{P\cap HN}=p^r$. Choose $r$ elements of $P$ that, together with $P\cap HN$, generate $P$. For each complement $M$ containing $H$ record the $N$-coordinates of these elements in the unique expressions $nm$ with $n\in N,m\in M$. If two complements $M,M'$ have the same record, put $X=M\cap M'$. Then $P\leq NX$ because $H\leq X$ and all $r$ elements lie in $NX$. Thus
+\[
+ \ind MX=\ind G{NX}\quad\text{is prime to }p.
+\]
+
+Identify the cosets $G/M'$ with $N$ written additively. Left multiplication acts by affine maps, with linear part given by conjugation on $N$. The $M$-orbit of $M'$ has size $\ind MX$, an invertible multiplier on $N$. Its average is therefore defined and fixed by $M$. Indeed, an affine permutation carrying the orbit to itself fixes the sum of the orbit divided by its size. A fixed coset gives $M\leq nM'n^{-1}$, with equality by order. Each record accounts for at most $\card N$ complements.
+
+There are at most $\card N^{r+1}\leq\card N^b$ bad tuples and $\card N^{b+1}$ total choices. One succeeds, proving the induction. Apply this argument inside each $K$ over $L$ on page 3.
+\foot{This proof works with nonnormal $H$. The averaging step needs only the orbit size to be prime to $p$. The order of the acting group $M$ may be divisible by $p$.}
+\newpage
+
+\head{05}{Sharpness and verification}
+\sect{What can be improved?}
+Let $G=V\oplus V$ with $V=\mathbb F_2^m$ and $H=1$. Graphs of the $2^{m^2}$ endomorphisms of $V$ are distinct subgroups. Since $n=2^{2m}$ and $\Omega(n)=2m$, this gives at least $n^{\Omega(n)/4}$ subgroups. Replacing $1/4$ by any smaller coefficient fails as $m$ grows, even with any fixed additive constant. This lower bound is classical.
+
+The additive constant $13/4$ may be improvable. In both examples below take $H=1$. For a bound with no prefactor, $G=C_2$ gives $c\geq3/4$. Even allowing a fixed prefactor, dihedral groups of order $2p$ have $p$ reflection subgroups for odd primes $p$, forcing $c\geq1/2$ as $p$ grows.
+
+\sect{Formal verification}
+The accompanying Lean 4 project expresses the bound by fourth powers in the natural numbers. The general deduction is a theorem with [3, Theorem 1.1] as an explicit input. Its proof in [3] uses results on finite simple groups. The project contains no Lean proof of this input.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Declaration in IntervalBounds}&\textbf{What Lean checks}\\
+\midrule
+\cod{printed}&$|\iv GH|\leq n^{\Omega(n)}$ for all $G,H$\\
+\cod{general\_of\_tracey}&The theorem on page 1 given the permutation bound\\
+\cod{solvable}&The theorem for every finite solvable $G$\\
+\cod{four\_primes}&The theorem if at most four distinct primes divide $n$\\
+\cod{sharp\_examples}&The graph construction for every $m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four-prime case takes $t=0$ in (2). With $k$ distinct primes we have $a+k\leq\Omega(n)+1$, so $a+4k\leq\Omega(n)+13$ for $k\leq4$. This uses no relative generation theorem.
+
+\sect{References}
+{\small
+[1] L. Guerra, F. Mastrogiacomo and P. Spiga. \href{https://doi.org/10.1016/j.jpaa.2025.108038}{Counting subgroups of a finite group containing a prescribed subgroup}. \emph{J. Pure Appl. Algebra} 229 (2025), 108038. \href{https://arxiv.org/pdf/2505.00413\#page=2}{Preprint p.~2}.
+
+[2] S. Palcoux and P. Spiga. \href{https://arxiv.org/pdf/2609.10343\#page=2}{Sharp bounds for intervals in finite subgroup lattices}. arXiv:2609.10343v1 (2026), pp.~1--2.
+
+[3] G. M. Tracey. \href{https://doi.org/10.1016/j.jalgebra.2016.04.021}{Generating minimally transitive permutation groups}. \emph{J. Algebra} 460 (2016), 380--386. \href{https://arxiv.org/pdf/1506.04256\#page=1}{Theorem 1.1}.
+
+[4] A. V. Borovik, L. Pyber and A. Shalev. \href{https://doi.org/10.1090/S0002-9947-96-01665-0}{Maximal subgroups in finite and profinite groups}. \emph{Trans. Amer. Math. Soc.} 348 (1996), 3745--3761. See the proof on pp.~3759--3760.\par}
+\foot{This draft has undergone agent review. It has no human peer review or established priority. The accompanying search record describes coverage and limitations.}
+\end{document}

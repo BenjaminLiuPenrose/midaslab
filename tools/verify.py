@@ -40,6 +40,8 @@ def check_index(history):
         for file in ["README.md", "formalization.yaml", "lake-manifest.json", "lean-toolchain",
                      "Challenge.lean", "Solution.lean", "LICENSE", item.get("paper", "README.md")]:
             check((folder / file).is_file(), f"{key}: missing {file}")
+        if "companion_paper" in item:
+            check((folder / item["companion_paper"]).is_file(), f"{key}: missing companion paper")
         path = ROOT / "verification" / f"{key}.json"
         if path.exists() or "palomar_run" in item:
             report = read(path)

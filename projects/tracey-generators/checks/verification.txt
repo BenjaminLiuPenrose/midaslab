@@ -179,6 +179,22 @@ TraceyGenerators.rank_of_crowns {X : Type} [Finite X] [Nonempty X] (M : Subgroup
   (gen : Overgroups.CrownGeneration) (hm : Minimal Overgroups.TransitiveOn M) :
   Group.rank ↥M ≤ TraceyGenerators.mu (Nat.card X) + 1
 'TraceyGenerators.rank_of_crowns' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntervalBounds.printed {G : Type} [Group G] [Finite G] (H : Subgroup G) :
+  Nat.card ↑(Set.Ici H) ≤ H.index ^ ArithmeticFunction.cardFactors H.index
+'IntervalBounds.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntervalBounds.solvable {G : Type} [Group G] [Finite G] [Group.IsSolvable G] (H : Subgroup G) :
+  Nat.card ↑(Set.Ici H) ^ 4 ≤ H.index ^ (ArithmeticFunction.cardFactors H.index + 13)
+'IntervalBounds.solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntervalBounds.four_primes {G : Type} [Group G] [Finite G] (H : Subgroup G) (h : H.index.primeFactors.card ≤ 4) :
+  Nat.card ↑(Set.Ici H) ^ 4 ≤ H.index ^ (ArithmeticFunction.cardFactors H.index + 13)
+'IntervalBounds.four_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntervalBounds.sharp_examples (m : ℕ) :
+  have H := ⊥;
+  H.index = 2 ^ (2 * m) ∧ H.index ^ ArithmeticFunction.cardFactors H.index ≤ Nat.card ↑(Set.Ici H) ^ 4
+'IntervalBounds.sharp_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntervalBounds.general_of_tracey {G : Type} [Group G] [Finite G] (T : Overgroups.Tracey) (H : Subgroup G) :
+  Nat.card ↑(Set.Ici H) ^ 4 ≤ H.index ^ (ArithmeticFunction.cardFactors H.index + 13)
+'IntervalBounds.general_of_tracey' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Overgroups.Action
 replaying Overgroups.Arithmetic
 replaying Overgroups.Average
@@ -207,5 +223,5 @@ replaying Overgroups.Solvable
 replaying Overgroups.Sylow
 replaying Overgroups.Threshold
 replaying Solution
-Passed 23 axiom checks and 28 kernel replays.
+Passed 28 axiom checks and 28 kernel replays.
 Tracey in full is conditional. rank_of_crowns requires four external inputs.

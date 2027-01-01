@@ -1,0 +1,114 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Direct statements compiled.
+def AC.L : (G : Type) → [inst : Group G] → Subgroup G :=
+fun G [Group G] => { carrier := {x | ∀ (e : G ≃* G), e x = x}, mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }
+def AC.CompletelyRealisable : (A : Type) → [CommGroup A] → Prop :=
+fun A [CommGroup A] =>
+  ∃ H x,
+    Finite H ∧
+      Nonempty (A ≃* ↥(AC.L H)) ∧
+        (∀ (U : Subgroup A), ∃ K, Nonempty (↥U ≃* ↥(AC.L ↥K))) ∧ ∀ (K : Subgroup H), ∃ U, Nonempty (↥U ≃* ↥(AC.L ↥K))
+AC.mem_L {G : Type} [Group G] {x : G} : x ∈ AC.L G ↔ ∀ (e : G ≃* G), e x = x
+'AC.mem_L' depends on axioms: [propext, Quot.sound]
+AC.central {G : Type} [Group G] {x : G} (hx : x ∈ AC.L G) : x ∈ Subgroup.center G
+'AC.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.characters (A : Type) [CommGroup A] [Finite A] (avoid : ℕ) (ha : 0 < avoid) :
+  ∃ N x, Finite N ∧ IsCyclic N ∧ (Nat.card N).Coprime avoid ∧ Squarefree (Nat.card N) ∧ ∃ α, Function.Injective ⇑α
+'AC.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.roots (A : Type) [CommGroup A] [Finite A] (n : ℕ) (hn : 0 < n) (_he : ∀ (a : A), a ^ n = 1) :
+  ∃ B x, Finite B ∧ ∃ f, Function.Surjective ⇑f ∧ ∀ (b : B), f b = 1 ↔ b ^ n = 1
+'AC.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.thin {A B : Type} [CommGroup A] [Finite A] [CommGroup B] [Finite B] (f : B →* A) (hf : Function.Surjective ⇑f)
+  (U : Subgroup A) : ∃ C, Subgroup.map f C = U ∧ (Odd (Nat.card ↥C) ∨ 2 ∣ Nat.card ↥U)
+'AC.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.map_even {A B : Type} [CommGroup A] [Finite A] [CommGroup B] [Finite B] (f : B →* A) (C : Subgroup B) :
+  2 ∣ Nat.card ↥(Subgroup.map f C) → 2 ∣ Monoid.exponent ↥(Subgroup.map f C)
+'AC.map_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.fixed_dvd_general {G B : Type} [Group G] [Finite G] [CommGroup B] [Finite B] (π : G →* B) {n : ℕ} (z : G)
+  (hz : z ∈ Subgroup.center G) (ho : orderOf z = n) (hp : Odd n ∨ ∃ b, π z = b ^ 2) (x : G)
+  (hx : ∀ (e : G ≃* G), e x = x) : ∃ b, b ^ n = π x
+'AC.fixed_dvd_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.fixed_dvd {G B : Type} [Group G] [Finite G] [CommGroup B] [Finite B] (π : G →* B) {p D : ℕ} [Fact (Nat.Prime p)]
+  (z : G) (hz : z ∈ Subgroup.center G) (ho : orderOf z = p ^ D) (hp : ∃ b, π z = b ^ p) (x : G)
+  (hx : ∀ (e : G ≃* G), e x = x) : ∃ b, b ^ p ^ D = π x
+'AC.fixed_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.fixed_exception {G B : Type} [Group G] [Finite G] [CommGroup B] [Finite B] (π : G →* B) {m d : ℕ}
+  (he : ∀ (b : B), b ^ (d * m) = 1) (z : G) (hz : z ∈ Subgroup.center G) (ho : orderOf z = m) (hm : 2 ∣ m) (x : G)
+  (hx : ∀ (e : G ≃* G), e x = x) : π x ^ d ∈ Subgroup.zpowers (π z) ∧ (∃ b, b ^ m = π x ^ 2) ∧ π x ^ (2 * d) = 1
+'AC.fixed_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.extra_two {C A T : Type} [CommGroup C] [Finite C] [CommGroup A] [Finite A] [Group T] [Finite T] (u : T →* C)
+  (hu : Function.Injective ⇑u) (d : ℕ) (hd : Odd d) (ha : 2 ∣ Nat.card A) (w : C)
+  (hx : ∀ (x : T), u x ^ d ∈ Subgroup.zpowers w) (ht : ∀ (x : T), u x ^ (2 * d) = 1) (g : T →* A)
+  (hg : ∀ (x : T), g x = 1 ↔ u x ^ 2 = 1) : ∃ j, Function.Injective ⇑j
+'AC.extra_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.fixed_trivial {G : Type} [Group G] [Finite G] {a b : ℕ} (hc : a.Coprime b) (ha : Odd a) (hs : Squarefree a)
+  (hg : Nat.card G ∣ a * b) (x : G) (hx : ∀ (e : G ≃* G), e x = x) (ho : orderOf x ∣ a) : x = 1
+'AC.fixed_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.power_parameters {A C : Type} [CommGroup A] [Finite A] [CommGroup C] [Finite C] (f : C →* A) (n : ℕ) (hn : 0 < n)
+  (hf : ∀ (c : C), f c = 1 ↔ c ^ n = 1) :
+  ∃ d t w,
+    (∀ (c : C), c ^ (d * t) = 1) ∧
+      t ∣ n ∧
+        orderOf (w ^ d) = t ∧
+          (∀ (c : C), ∃ b, b ^ n = c ^ t) ∧ (2 ∣ Nat.card ↥f.range → 2 ∣ d) ∧ (Odd (Nat.card C) → Odd t)
+'AC.power_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.recognize {N B A : Type} [CommGroup N] [Finite N] [IsCyclic N] [CommGroup B] [Finite B] [CommGroup A] (f : B →* A)
+  (α : A →* MulAut N) (hi : Function.Injective ⇑α) (hc : (Nat.card N).Coprime (Nat.card B))
+  (K : Subgroup (N ⋊[α.comp f] B)) (hn : ∀ (a : N), SemidirectProduct.inl a ∈ K) (e : ↥K ≃* ↥K) (x : ↥K) :
+  f (↑(e x)).right = f (↑x).right
+'AC.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.liftcentral {N B A : Type} [CommGroup N] [CommGroup B] [CommGroup A] (f : B →* A) (α : A →* MulAut N)
+  (K : Subgroup (N ⋊[α.comp f] B)) (hc : (Nat.card N).Coprime (Nat.card B)) (b : B) (hb : f b = 1)
+  (h : ∃ x, (↑x).right = b) : ∃ z, (↑z).right = b ∧ z ∈ Subgroup.center ↥K ∧ orderOf z = orderOf b
+'AC.liftcentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.fixedlift {N B A : Type} [CommGroup N] [Finite N] [IsCyclic N] [CommGroup B] [Finite B] [CommGroup A] (f : B →* A)
+  (α : A →* MulAut N) (K : Subgroup (N ⋊[α.comp f] B)) (hi : Function.Injective ⇑α)
+  (hc : (Nat.card N).Coprime (Nat.card B)) (hn : ∀ (a : N), SemidirectProduct.inl a ∈ K) (n : ℕ)
+  (hf : ∀ (b : B), f b = 1 ↔ b ^ n = 1) (ha : ∀ (a : A), a ^ n = 1) (x : ↥K) : ∃ z, (↑↑z).right = (↑x).right ^ n
+'AC.fixedlift' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.control {G C A : Type} [Group G] [Finite G] [CommGroup C] [Finite C] [CommGroup A] [Finite A] (π : G →* C)
+  (f : C →* A) (n : ℕ) (hna : n = Nat.card A) (hf : ∀ (c : C), f c = 1 ↔ c ^ n = 1)
+  (hin : Function.Injective ⇑(π.comp (AC.L G).subtype))
+  (hl : ∀ (c : C), f c = 1 → ∃ z, π z = c ∧ z ∈ Subgroup.center G ∧ orderOf z = orderOf c) :
+  (∃ j, Function.Injective ⇑j) ∧
+    (Odd (Nat.card C) ∨ 2 ∣ Nat.card ↥f.range → (∀ (c : C), ∃ z, π ↑z = c ^ n) → Nonempty (↥f.range ≃* ↥(AC.L G)))
+'AC.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.compareSubgroup {N B A : Type} [CommGroup N] [Finite N] [IsCyclic N] [CommGroup B] [Finite B] [CommGroup A]
+  [Finite A] (f : B →* A) (α : A →* MulAut N) (hi : Function.Injective ⇑α) (hc : (Nat.card N).Coprime (Nat.card B))
+  (ho : Odd (Nat.card N)) (hs : Squarefree (Nat.card N)) (hf : ∀ (b : B), f b = 1 ↔ b ^ Nat.card A = 1)
+  (K : Subgroup (N ⋊[α.comp f] B)) (C : Subgroup B) (π : ↥K →* ↥C) (hπ : ∀ (x : ↥K), ↑(π x) = (↑x).right)
+  (honto : Function.Surjective ⇑π) :
+  (∃ U, Nonempty (↥U ≃* ↥(AC.L ↥K))) ∧
+    (Odd (Nat.card ↥C) ∨ 2 ∣ Nat.card ↥(Subgroup.map f C) →
+      (∀ (a : N), SemidirectProduct.inl a ∈ K) → Nonempty (↥(Subgroup.map f C) ≃* ↥(AC.L ↥K)))
+'AC.compareSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.semidirect_answer (A : Type) [CommGroup A] [Finite A] :
+  ∃ N x B x_1 φ,
+    Finite N ∧
+      Finite B ∧
+        IsCyclic N ∧
+          Odd (Nat.card N) ∧
+            Squarefree (Nat.card N) ∧
+              (Nat.card N).Coprime (Nat.card B) ∧
+                Nonempty (A ≃* ↥(AC.L (N ⋊[φ] B))) ∧
+                  (∀ (U : Subgroup A), ∃ K, Nonempty (↥U ≃* ↥(AC.L ↥K))) ∧
+                    ∀ (K : Subgroup (N ⋊[φ] B)), ∃ U, Nonempty (↥U ≃* ↥(AC.L ↥K))
+'AC.semidirect_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+AC.answer (A : Type) [CommGroup A] [Finite A] : AC.CompletelyRealisable A
+'AC.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ACProof.Base
+replaying ACProof.Characters
+replaying ACProof.Consequences
+replaying ACProof.Control
+replaying ACProof.Exception
+replaying ACProof.Gcd
+replaying ACProof.Kernel
+replaying ACProof.Lift
+replaying ACProof.Marker
+replaying ACProof.Roots
+replaying ACProof.Shear
+replaying ACProof.Subgroups
+replaying ACProof.Thin
+replaying Solution
+Passed 19 axiom checks and 14 kernel replays.

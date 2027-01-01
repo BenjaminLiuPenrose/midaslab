@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdfauthor={MidasLab research draft},
+pdftitle={Complete realization of finite abelian groups as absolute centers}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.16}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill DRAFT \quad 1 JAN 2027 \quad \textbar \quad #1 / 06}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\cod}[1]{{\small\ttfamily #1}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cyc}[1]{\mathrm C_{#1}}
+\newcommand{\iso}{\cong}
+\newcommand{\sqend}{\hfill$\square$}
+\begin{document}
+
+\head{01}{Complete realization of finite abelian\\groups as absolute centers}
+{\sffamily\large MidasLab research note\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proofs and formalization \enspace OpenAI Codex agents\par}
+
+For a finite group $K$, its \emph{absolute center} is the subgroup
+\[
+ L(K)=\{x\in K\mid \sigma(x)=x\text{ for every }\sigma\in\Aut(K)\}.
+\]
+Inner automorphisms show that $L(K)\le Z(K)$. Thus $L(K)$ is abelian. Which abelian groups can occur, and what happens if we also consider all subgroups of $K$?
+
+\claim{\textbf{Theorem.} For every finite abelian group $A$ there is a finite group $H$ satisfying all three conditions below.
+\begin{align*}
+ \textup{(i)}   &\quad A\iso L(H).\\
+ \textup{(ii)}  &\quad \text{For every }U\le A\text{ there exists }K\le H\text{ with }U\iso L(K).\\
+ \textup{(iii)} &\quad \text{For every }K\le H\text{ there exists }U\le A\text{ with }U\iso L(K).
+\end{align*}
+One can take $H$ to be a semidirect product of a cyclic group of odd squarefree order by a finite abelian group of coprime order.}
+
+This proves the conjecture following Theorem~1.1 of Fasolă and Tărnăuceanu~[1, p.~1827]. In their terminology, $A$ is \emph{completely $L$-realisable}. The same $H$ must work throughout. The two families of subgroups are compared up to isomorphism, with no requirement that the isomorphisms preserve inclusions.
+
+\sect{Why all three conditions matter}
+Fasolă and Tărnăuceanu treat cyclic $A$ in [1, Theorem~1.1]. Brescia~[2, p.~2] reports that every finite abelian group occurs as the autocentre of a group, citing [3]. That report leaves the finiteness of the ambient group and the two subgroup conditions unspecified. We have not located [3] to check its precise scope.
+
+Let $n=|A|$. We construct an abelian group $B$ whose subgroup of $n$th powers is a copy of $A$. On adjoining a cyclic normal subgroup $N$, we obtain a group $H$ with a useful property. For every $C\le B$, all automorphisms of $N\rtimes C$ fix the $n$th powers in $C$. This supplies enough fixed elements for (i) and (ii).
+
+The difficulty in (iii) is that a subgroup $K$ of $H$ can miss $N$ entirely. We show that projection to $B$ is still injective on $L(K)$. Central automorphisms then force its image into the $n$th powers of the projection of $K$, up to one possible extra involution.
+
+\foot{The proof occupies pages 2--5. Page 6 gives an example where the extra involution occurs, a guide to the Lean declarations and the references.}
+
+\newpage
+\head{02}{Constructing the ambient group}
+
+Write $n=|A|$ and let $\cyc{r}$ denote the cyclic group of order $r$. For $n=1$ take $H=1$. Suppose $n>1$. All groups are written multiplicatively. For an abelian group $C$ write $C^j=\{c^j\mid c\in C\}$ and $C[j]=\{c\in C\mid c^j=1\}$.
+
+\sect{Enlarging each cyclic factor}
+By the structure theorem for finite abelian groups, choose
+\[
+ A\iso\prod_{i=1}^{s}\cyc{r_i},\qquad
+ r_i>1,\qquad \prod_i r_i=n.
+\]
+Put $B=\prod_i\cyc{nr_i}$ and let $f\colon B\to A$ be reduction of exponents modulo $r_i$ in each coordinate, using the chosen isomorphism. Then $f$ is onto and
+\[
+             \ker f=B[n].
+             \tag{1}
+\]
+Indeed, in the $i$th factor an exponent $a$ reduces to zero precisely when $nr_i$ divides $na$. Consequently \emph{every} subgroup $C\le B$ has an isomorphism
+\[
+  \theta_C\colon C^n\longrightarrow f(C),\qquad c^n\longmapsto f(c).
+  \tag{2}
+\]
+For $b,c\in C$, applying (1) to $bc^{-1}$ gives $b^n=c^n$ if and only if $f(b)=f(c)$. This proves both well-definedness and injectivity. Multiplicativity and surjectivity follow from the formula.
+
+\sect{A faithful action on a cyclic group}
+Choose distinct odd primes $q_i\equiv1\pmod n$ avoiding the prime factors of $|B|$. For completeness, given any finite list to avoid, take a large multiple $M$ of $2n$ and of all primes on the list. The cyclotomic polynomial $\Phi_n$ has constant term $1$ and $\Phi_n(M)>1$ for large $M$. Any prime $q$ dividing this value is prime to $M$. Since $q\nmid n$, the factors $\Phi_j$ for $j\mid n$ of $X^n-1$ have disjoint roots modulo $q$ by separability. Thus $M$ has order exactly $n$ modulo $q$, as required.
+
+The group $\Aut(\cyc{q_i})\iso\mathbb F_{q_i}^{\times}$ is cyclic of order $q_i-1$, divisible by $r_i$. Embed the $i$th factor of $A$ there and let it act trivially on the other coordinates. We obtain an injection $\alpha\colon A\hookrightarrow\Aut(N)$, where
+\[
+                 N=\prod_{i=1}^{s}\cyc{q_i},\qquad m=|N|=\prod_i q_i .
+\]
+The primes are distinct, so $N$ is cyclic. In particular $\Aut(N)$ is abelian.
+
+\claim{Set $H=N\rtimes_{\alpha\circ f}B$ and write $\pi\colon H\to B$ for projection. Thus conjugation by $(a,b)$ acts on $N$ as $\alpha(f(b))$. We identify $N$ and $B$ with the respective subgroups of $H$.}
+
+\foot{Lean declarations \enspace \cod{AC.roots} and \cod{AC.characters}. Repeated primes among the $r_i$ are allowed. The auxiliary primes $q_i$ are pairwise distinct.}
+
+\newpage
+\head{03}{A restriction on fixed elements}
+
+\claim{\textbf{Central shear lemma.} Let $G$ be finite, $\rho\colon G\to D$ a homomorphism to a finite abelian group, and $z\in Z(G)$ of order $t$. If $t$ is odd or $\rho(z)\in D^2$, then
+\[
+                      \rho(L(G))\le D^t.
+\]}
+
+\textit{Proof.} Suppose $x\in L(G)$ and $\rho(x)\notin D^t$. There is a homomorphism $\psi\colon D\to\gen z$ with $\psi(\rho(x))\ne1$. Indeed $D/D^t$ has exponent dividing $t$. Project onto a cyclic factor on which the class of $\rho(x)$ is nontrivial and embed that factor into $\gen z$.
+
+Write $\psi(\rho(z))=z^a$. If $t$ is even then $a$ may be chosen even, since $\rho(z)$ is a square. Fix a prime $q$ dividing the order of $\psi(\rho(x))$, so $q\mid t$. We need a positive integer $k$ satisfying
+\[
+                   q\nmid k,\qquad \gcd(1+ak,t)=1.
+\]
+Take $v$ to be the largest divisor of $t$ coprime to $q$. Try $k=v$. Every prime divisor of $t$ other than $q$ divides $v$, hence divides neither $1+av$ nor $1+2av$. If $q\mid 1+av$, then $q$ is odd by the parity condition, and $k=2v$ works since $1+2av\equiv-1\pmod q$.
+
+Consider the map $s(g)=g\,\psi(\rho(g))^k$. It is a homomorphism because the extra factor is central. Its kernel lies in $\gen z$, where it acts by raising to $1+ak$. Hence $s$ is injective and so an automorphism. But $s(x)\ne x$ by $q\nmid k$, contradicting the choice of $x$. \sqend
+
+\sect{An odd-order consequence}
+Let $x\in L(G)$ have odd order $r$. Then $r^2\mid |G|$. To see this, put $Z=Z(G)$ and $\ell=[G:Z]$. The transfer $V\colon G\to Z$ satisfies $V(z)=z^\ell$ on $Z$. Explicitly, choose coset representatives $a_i$ and write $a_i g=z_i(g)a_{\sigma_g(i)}$, with $z_i(g)\in Z$. Then $V(g)=\prod_i z_i(g)$ is multiplicative since $z_i(gh)=z_i(g)z_{\sigma_g(i)}(h)$ and $\sigma_g$ permutes the indices. Central elements give $z_i(z)=z$.
+
+Apply the lemma with $\rho=V$ and $z=x$ to obtain $x^\ell=y^r$ for some $y\in Z$. Write $|Z|=rh$. Raising to $h$ gives $x^{\ell h}=1$. Thus $r\mid\ell h$, whence $r^2\mid |G|$.
+
+\sect{Injectivity of projection}
+For any subgroup $K\le H$, if $x\in L(K)\cap N$ then $r=\ord(x)$ divides $m$, which is odd. The consequence above gives $r^2\mid |K|\mid m|B|$. As $m$ is squarefree and coprime to $|B|$, this forces $r=1$. Therefore
+\[
+               \pi|_{L(K)}\colon L(K)\hookrightarrow \pi(K)
+               \quad\text{is injective.}                         \tag{3}
+\]
+
+\foot{Lean declarations \enspace \cod{AC.fixed\_dvd\_general} and \cod{AC.fixed\_trivial}. The shear lemma does not require $\rho$ to be onto.}
+
+\newpage
+\head{04}{Bounding the projected absolute center}
+
+Fix $K\le H$, and write $C=\pi(K)$ and $X=\pi(L(K))\le C$. Our aim is to place $X$ inside $C^n$ whenever possible. A central element of carefully chosen order allows us to apply the shear lemma.
+
+\sect{Central lifts}
+For any $b\in C\cap\ker f$, the element $(1,b)$ is central in $H$ because $B$ is abelian and $b$ acts trivially on $N$. It also belongs to $K$. Indeed, choose $(a,b)\in K$. The two factors $(a,1)$ and $(1,b)$ commute, so $(a,b)^m=(1,b^m)$. Fix a positive integer $v$ with $mv\equiv1\pmod{|B|}$. Then $(a,b)^{mv}=(1,b)$, a lift of unchanged order.
+
+Let $e=\exp C$, $t=\gcd(e,n)$ and $d=e/t$. Choose $w\in C$ of order $e$, using the finite abelian structure theorem. Since $w^d$ has order $t$ dividing $n$, (1) and the preceding observation give
+\[
+                 z=(1,w^d)\in Z(K),\qquad \ord(z)=t.
+\]
+By Bézout's identity $C^t=C^n$. Indeed, $t=ae+bn$ gives $c^t=(c^b)^n$ and $t\mid n$ gives the reverse inclusion. Every element of $C^n$ has order dividing $d$ since $e\mid nd$. By (2), the same holds for $f(C)$.
+
+\sect{When the shear lemma applies directly}
+Suppose $t$ is odd or $d$ is even. In the latter case $\pi(z)=w^d$ is a square in $C$. The shear lemma applied to $\pi\colon K\to C$ gives $X\le C^t=C^n$. By (2) and (3) the following composition is an embedding.
+\[
+    L(K)\ \xrightarrow[\cong]{\,\pi\,}\ X\ \hookrightarrow\ C^n\
+                        \xrightarrow[\cong]{\,\theta_C\,}\ f(C).
+\]
+In particular this case always applies if
+\[
+                   |C|\text{ is odd}\quad\text{or}\quad |f(C)|\text{ is even}.     \tag{4}
+\]
+In fact $t$ divides $|C|$, and an even-order $f(C)$ contains an involution, forcing $2\mid d$.
+
+\sect{When $t$ is even and $d$ is odd}
+Apply the shear lemma twice. First compose $\pi$ with the quotient by $\gen{w^d}$. The image of $z$ is trivial and hence a square. It follows that for every $x\in X$ the class of $x$ is a $t$th power in this quotient. Its $d$th power is therefore trivial since $td=e$. Next use $z^2$, of order $t/2$, whose image in $C$ is a square. This gives $x\in C^{t/2}$.
+
+\claim{In the exceptional case every $x\in X$ satisfies
+\[
+                 x^d\in\gen{w^d},\qquad x^2\in C^t=C^n,\qquad x^{2d}=1.   \tag{5}
+\]
+The last assertion follows from the exponent bound on $C^n$.}
+
+\foot{Lean declarations \enspace \cod{AC.liftcentral}, \cod{AC.power\_parameters} and \cod{AC.fixed\_exception}.}
+
+\newpage
+\head{05}{Recovering precisely the required groups}
+
+\sect{Every subgroup gives a subgroup of $A$}
+Consider the remaining case (5), in which $d$ is odd. The subgroup $X^d$ of $\gen{w^d}$ is cyclic of order at most two. Since $2\mid t\mid n=|A|$, Cauchy's theorem gives an injection $i\colon X^d\hookrightarrow A$. Define
+\[
+              j\colon X\longrightarrow A,\qquad
+              j(x)=i(x^d)\,\theta_C(x^2).
+\]
+Both factors are homomorphisms into the abelian group $A$. Raising to the odd power $d$ kills the second factor and leaves the first unchanged. If $j(x)=1$ then $x^d=1$, and then $\theta_C(x^2)=1$, so $x^2=1$. Since $d$ is odd this forces $x=1$.
+
+Together with (3) and the direct case on page~4 this proves \textbf{(iii)}. The required subgroup of $A$ is the image of the embedding.
+
+\sect{Full preimages supply enough fixed elements}
+For $C\le B$ put $K_C=\pi^{-1}(C)=N\rtimes C$. Inside $K_C$, the solutions of $y^m=1$ are precisely the elements of $N$. Indeed, any solution projects to an element of $B$ of order dividing both $m$ and $|B|$, which are coprime. Thus $N$ is characteristic in $K_C$. For $y\in K_C$ the action of conjugation on $N$ is $\alpha(f(\pi(y)))$.
+
+Take $\sigma\in\Aut(K_C)$. The conjugation actions on $N$ of $y$ and $\sigma(y)$ are conjugate by $\sigma|_N$. They are equal since $\Aut(N)$ is abelian. Faithfulness of $\alpha$ now gives $f(\pi(\sigma(y)))=f(\pi(y))$. By (1), $\pi(\sigma(y))^n=\pi(y)^n$.
+
+For any $c\in C$ take $y=(1,c)$. Since $f(c^n)=1$, the central lift calculation on page~4 applied to $\sigma(y)^n$ gives
+\[
+           \sigma(1,c^n)=\sigma(y^{nmv})=\sigma(y)^{nmv}=(1,c^n).
+\]
+For the first equality we used $mv\equiv 1\pmod{|B|}$, and the last follows because $\pi(\sigma(y)^n)=c^n$. Thus $C^n\le \pi(L(K_C))$. Under (4), the direct case gives equality, and (2)--(3) give
+\[
+                    L(K_C)\iso C^n\iso f(C).                        \tag{6}
+\]
+
+\sect{Realizing $A$ and each of its subgroups}
+For $C=B$, we have $f(C)=A$. If $n$ is odd, so is $|B|=n^{s+1}$ by construction. Thus (4) holds for $B$ in either case, and (6) yields $L(H)\iso A$, proving \textbf{(i)}.
+
+For $U\le A$, choose $C\le B$ minimal by inclusion with $f(C)=U$. Such a choice exists since $f$ is onto. If $|U|$ is odd, squaring is onto on $U$, so $f(C^2)=U$. Minimality forces $C^2=C$. Squaring on the finite abelian group $C$ is then injective, so $|C|$ is odd by Cauchy's theorem. In either parity (4) holds, and (6) gives $L(K_C)\iso U$. This proves \textbf{(ii)}. \sqend
+
+\foot{Lean declarations \enspace \cod{AC.extra\_two}, \cod{AC.recognize}, \cod{AC.fixedlift}, \cod{AC.compareSubgroup} and \cod{AC.thin}.}
+
+\newpage
+\head{06}{An example and the formal statements}
+
+\sect{Why the exceptional involution is necessary}
+For $A=\cyc{2}\times\cyc{2}$, take $n=4$, $B=\cyc{8}\times\cyc{8}$ and let $f$ reduce the two exponents modulo two. Choose $N=\cyc{5}\times\cyc{13}$. The two generators of $A$ invert their respective coordinates of $N$, fixing the other coordinate. Thus $\alpha$ is faithful, and $H$ has order $65\cdot64=4160$.
+
+Write $b_1,b_2$ for the generators of the two factors of $B$. Equation (6) gives $L(H)\iso A$. For $C=\gen{b_1}$ the image $f(C)$ has order two, and $\pi(L(K_C))=\gen{b_1^4}$. For the smaller subgroup $D=\gen{b_1^4}$, however, $f(D)=1$ and
+\[
+             K_D=N\times D\iso\cyc{130}.
+\]
+Inversion fixes only the identity and the unique involution of this cyclic group. Both are fixed by all automorphisms, so $L(K_D)\iso\cyc{2}$. Here $D^4=1$ while $\pi(L(K_D))=D$. This is exactly case (5), with $t=2$ and $d=1$. To realize the trivial subgroup of $A$ one can instead take $K_1=N$, whose absolute center is trivial by inversion.
+
+\sect{Reading the Lean formalization}
+The definition \cod{AC.L} in \cod{ACProof/Base.lean} quantifies over all multiplicative automorphisms of the given group. The proposition \cod{AC.CompletelyRealisable} binds a single finite group $H$ before the conjunction of the three clauses. For a subgroup $K$, the expression \cod{AC.L K} uses the group structure on $K$ itself.
+
+The proof of the shear lemma in Lean separates elements of an abelian quotient by complex characters. The argument on page~3 uses cyclic factors for the same purpose. The lemma \cod{AC.compareSubgroup} combines the projection bound with the calculation for subgroups that contain $N$.
+
+The theorem \cod{AC.answer} in \cod{Solution.lean} establishes all three clauses for arbitrary finite abelian $A$. The stronger theorem \cod{AC.semidirect\_answer} also verifies the form of $H$ stated on page~1. The example above is a separate calculation.
+
+\sect{References}
+{\small
+[1] G.~Fasolă and M.~Tărnăuceanu, \href{https://doi.org/10.1080/00927872.2023.2274954}{\emph{On groups occurring as absolute centers of finite groups}}, Communications in Algebra \textbf{52} (2024), no.~5, 1826--1831. See the definition and conjecture on \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%20134.pdf\#page=3}{printed p.~1827}. \href{https://arxiv.org/abs/2310.12372}{Preprint}.
+
+[2] M.~Brescia, \href{https://doi.org/10.26493/1855-3974.3554.51c}{\emph{On the absolute centre and the autocommutator subgroup of a group}}, Ars Mathematica Contemporanea \textbf{27} (2027), article \#P1.01, published online 25 November 2026. See the \href{https://amc-journal.eu/index.php/amc/article/download/3554/2205\#page=2}{introduction, p.~2}.
+
+[3] M.~Brescia, \emph{On groups with finitely many automorphisms}, 2025 preprint, listed in the bibliography of [2] as item 2. We cite it through that account.\par}
+\foot{The accompanying \cod{SOURCES.md} records the literature search and its limitations as of 1 January 2027. This draft makes no claim of priority or external peer review.}
+
+\end{document}
