@@ -1,0 +1,66 @@
+version: v0.4
+project:
+  name: Tracey's generator bound for minimally transitive groups
+  description: The rank of a minimally transitive permutation group is at most one plus the largest
+    prime exponent in its degree in the two cases recorded below.
+  authors:
+  - Benjamin Liu
+  license: Apache-2.0
+  responsible_maintainers:
+  - Benjamin Liu
+classification:
+  arxiv:
+  - math.GR
+  msc2020:
+  - 20B05
+  - 20F05
+sources:
+- title: Generating minimally transitive permutation groups
+  authors:
+  - Gareth M. Tracey
+  type: paper
+  id: https://arxiv.org/abs/1506.04256
+  relationship: background
+  note: Theorem 1.1 is a published result. The accompanying note describes the two verified cases
+    and the remaining dependencies.
+  license: unknown
+  author_endorsement: not-contacted
+status:
+  scope: Two unconditional cases of Theorem 1.1 for minimally transitive groups, covering solvable
+    groups and prime-power degrees. The general Lean proof requires four external results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: A team of agents searched for prior work, developed the mathematical arguments, wrote
+      the Lean sources, ran axiom checks and kernel replays, and prepared the manuscript and documentation.
+  notes: Benjamin Liu directed the research and requested a public pull request. Codex agents developed
+    the proofs and formalization.
+review:
+  status: agent-reviewed
+  notes: Separate agents checked the mathematical argument and formal statements against the sources.
+    No external peer review is claimed.
+fidelity:
+  divergences: The general reduction takes FaithfulH1Bound, CriticalCrowns, SimpleSizes and CrownGeneration
+    as hypotheses. Only the two unconditional cases are comparator targets.
+alignment:
+  namespace: TraceyGenerators
+  statements:
+  - source: Tracey, Theorem 1.1, solvable case
+    lean: TraceyGenerators.solvable_rank
+    module: Solution
+    status: proved
+    note: Minimally transitive solvable groups of any positive degree.
+  - source: Tracey, Theorem 1.1, prime-power degree
+    lean: TraceyGenerators.prime_power_rank
+    module: Solution
+    status: proved
+    note: In degree p^a a minimally transitive group has rank at most a + 1.

@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={MidasLab research draft},
+pdftitle={Minimum cyclicity degree of finite p-groups}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.09}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill DRAFT \quad 1 JAN 2027 \quad \textbar \quad #1 / 04}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\iv}[2]{\mathcal I(#1,#2)}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ind}[2]{[#1\mathbin{:}#2]}
+\newcommand{\cod}[1]{{\small\ttfamily #1}}
+\begin{document}
+\newcommand{\cdeg}{\operatorname{cdeg}}
+\newcommand{\Latt}{\mathcal L}
+\newcommand{\Cyc}{\mathcal C}
+\head{01}{Minimum cyclicity degree of finite $p$-groups}
+{\sffamily\large MidasLab research note\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proof and formalization \enspace OpenAI Codex agents\par}
+
+For a finite group $G$, write $\Latt(G)$ for the set of all subgroups and $\Cyc(G)$ for the set of cyclic subgroups. The trivial subgroup belongs to both sets. The \emph{cyclicity degree} of $G$ is the probability that a uniformly chosen subgroup is cyclic,
+\[
+          \cdeg(G)=\frac{|\Cyc(G)|}{|\Latt(G)|}.
+\]
+Fix a prime $p$ and a nonnegative integer $n$. Write $E$ for the additive group of the $n$-dimensional vector space over $\mathbb F_p$.
+
+\claim{\textbf{Theorem.} For every group $G$ of order $p^n$,
+\[
+  \cdeg(G)\ \geq\ \cdeg(E),
+  \qquad
+  \cdeg(G)=\cdeg(E)\quad\Longleftrightarrow\quad G\cong E .
+\]
+In particular the elementary abelian group is the unique minimizer up to isomorphism.}
+
+\sect{The question}
+Tărnăuceanu and Tóth asked for this conclusion among abelian $p$-groups in Conjecture 4.0.5(b) of [1]. The same question appears as Conjecture 37(b) of [2]. We allow arbitrary groups of the given order. The argument also supplies a comparison for every subgroup order strictly between $1$ and $p^n$.
+
+\sect{Why the ratio needs a separate argument}
+Let $S_k(G)$ count the subgroups of order $p^k$, and put $c=|\Cyc(G)|-1$ and $e=|\Cyc(E)|-1$. Every nontrivial cyclic subgroup of $G$ has at least $p-1$ generators. Their generator sets partition the nonidentity elements. In $E$ each such subgroup is a line with exactly $p-1$ generators. Hence
+\[
+     c(p-1)\le p^n-1=e(p-1).
+\]
+Thus $E$ maximizes the numerator. It also maximizes the denominator, as we will see on the next page. To compare the ratios we prove the stronger estimate
+\[
+           e\,S_k(G)\ \le\ c\,S_k(E) \qquad (1\le k<n).             \tag{1}
+\]
+When the prescribed subgroup order grows by a factor of $p$, the elementary abelian upper bound for its number of overgroups of a fixed proper order falls by at least that factor. This compensates for the additional generators.
+\foot{Theorem and equality case checked in Lean 4.36.0. This draft makes no priority claim. The public statements, version history and verification details are on page 4.}
+
+\newpage
+\head{02}{Counting overgroups of a fixed order}
+For $A\le G$ with $|A|=p^a$, let $F_G(A,k)$ count the subgroups of order $p^k$ containing $A$. For $0\le a\le n$, let $D_a$ be the corresponding count in $E$ over a fixed $a$-dimensional subspace, with $k$ understood. All such subspaces are equivalent under linear automorphisms. Both counts vanish when $a>k$.
+
+\sect{A comparison without normality assumptions}
+For $a<k\le n$, count pairs $(H,x)$ with $H$ an overgroup counted by $F_G(A,k)$ and $x\in H\setminus A$. Summing first over the possible elements gives
+\[
+   (p^k-p^a) F_G(A,k)
+       = \sum_{x\in G\setminus A} F_G(\langle A,x\rangle,k).      \tag{2}
+\]
+Over $E$, adjoining an outside element increases dimension by exactly one. Consequently
+\[
+       (p^k-p^a)D_a=(p^n-p^a)D_{a+1}.                            \tag{3}
+\]
+
+We give an incidence proof of the bound $F_G(A,k)\le D_a$ of \href{https://arxiv.org/pdf/2505.00413\#page=3}{Guerra, Mastrogiacomo and Spiga, Proposition 2.1}. Use descending induction starting at $a=k$, where both counts are one. For $x\notin A$, the $p$-group $\langle A,x\rangle$ contains a subgroup $U$ of order $p^{a+1}$ containing $A$. Indeed, in a finite $p$-group a proper subgroup is strictly contained in its normalizer, and the quotient of that normalizer by the subgroup has a subgroup of order $p$. Take its preimage. Thus
+\[
+     F_G(\langle A,x\rangle,k)\le F_G(U,k)\le D_{a+1}.
+\]
+Substituting into (2) and applying (3) proves the claim. Taking $A=1$ gives $S_k(G)\le S_k(E)$.
+
+\sect{A factor of $p$ at every step}
+Suppose $k<n$. For $0\le j<k$, the inequality $p^n-p^j\ge p(p^k-p^j)$ in (3) gives $D_j\ge pD_{j+1}$. Iteration and the previous comparison yield
+\claim{For $1\le a\le n$, $1\le k<n$ and $|A|=p^a$,
+\[
+       p^{a-1}F_G(A,k)\ \le\ p^{a-1}D_a\ \le\ D_1 .             \tag{4}
+\]
+For $a>k$ both terms on the left are zero.}
+This is where the restriction to proper subgroups matters. At $k=n$ every subgroup has exactly one overgroup of the prescribed order, so the factor in (4) can fail.
+\foot{Formal counterparts in \cod{CyclicProof/Interval.lean} are \cod{above\_le} and \cod{above\_weighted\_le}. The latter allows the comparison subspace to have any dimension $b\le a$.}
+
+\newpage
+\head{03}{The weighted comparison and strictness}
+\sect{Counting elements by the group they generate}
+For $1\le k<n$, count pairs $(H,x)$ with $|H|=p^k$ and $1\ne x\in H$. Each nontrivial cyclic group $A$ of order $p^a$ occurs as $\gen{x}$ for exactly $\varphi(p^a)=p^{a-1}(p-1)$ choices of $x$. Applying (4) to each term gives
+\[
+ (p^k-1)S_k(G)
+   = \sum_{\substack{A\in\Cyc(G)\\ A\ne 1}}\varphi(|A|)\,F_G(A,k)
+   \le c(p-1)D_1 .
+\]
+For $E$ the corresponding count is exactly $e(p-1)D_1$. Multiplication by $e$ and cancellation of $p^k-1$ prove (1).
+
+\sect{When some element has order greater than $p$}
+For $n=0,1$ there is just one isomorphism class. Assume $n\ge2$ and write
+\[
+ s=S_1(G),\quad T=\sum_{k=2}^{n-1} S_k(G),\quad
+ U=\sum_{k=2}^{n-1} S_k(E).
+\]
+The endpoint layers each have size one. Thus $|\Latt(G)|=2+s+T$ and $|\Latt(E)|=2+e+U$. Summing (1) gives $eT\le cU$, and $T\le U$ by the unweighted comparison. Adding gives $(1+e)T\le (1+c)U$.
+
+If some element has order greater than $p$, it generates a cyclic subgroup outside the order-$p$ layer. Every order-$p$ subgroup is cyclic, so $s<c$. Consequently
+\begin{align*}
+ (1+e)(2+s+T)
+    &\le (1+e)(1+c)+(1+c)U\\
+    &< (1+c)(2+e+U).
+\end{align*}
+This gives strict inequality for the cyclicity degrees, also when $n=2$ and the two sums are empty.
+
+\sect{When every element satisfies $x^p=1$}
+Now $s=c=e$. If $G$ is abelian, scalar multiplication by integers modulo $p$ makes $G$ a vector space of dimension $n$, so $G\cong E$. Otherwise $n\ge3$. Every subgroup of index $p$ is normal with cyclic quotient and therefore contains $[G,G]$. Choose a subgroup $A\le [G,G]$ of order $p$. By page 2,
+\[
+    S_{n-1}(G)=F_G(A,n-1)\le D_1<S_{n-1}(E)
+       \qquad (k=n-1).
+\]
+The last inequality holds because some hyperplane of $E$ does not contain the comparison line. Thus $T<U$ and the cyclicity degree is again strictly larger. This completes the proof. \hfill$\square$
+\foot{The nonabelian equality obstruction is essential. A group of exponent $p$ can have as many cyclic subgroups as $E$ without being abelian.}
+
+\newpage
+\head{04}{Sources and formal verification}
+\sect{Location of the conjecture}
+[1] M.~Tărnăuceanu and L.~Tóth, \emph{Cyclicity degrees of finite groups},
+\href{https://arxiv.org/pdf/1406.6899v1\#page=18}{arXiv:1406.6899v1, p.~18, Conjecture 4.0.5(b)}, 26 June 2014. The paragraph immediately following the conjecture also raises extremal questions for groups of given order without the commutativity restriction.
+
+[2] M.~Tărnăuceanu, \emph{Contributions to the study of subgroup lattices},
+\href{https://www.math.uaic.ro/~martar/pdf/teza\%20abilitare/teza\%20abilitare.pdf\#page=125}{habilitation thesis, p.~116, Conjecture 37(b)}, 2014.
+
+[3] M.~Tărnăuceanu and L.~Tóth,
+\href{https://doi.org/10.1007/s10474-015-0480-2}{\emph{Cyclicity degrees of finite groups}},
+Acta Math. Hungar. \textbf{145} (2015), 489--504.
+
+The conjecture appears in [1] and [2]. It was omitted from the revised preprint and [3], which treat a related extremal question in rank two. We found no explanation of the omission and no earlier general solution in the sources checked on 1 January 2027. The accompanying \cod{SOURCES.md} records the search and limitations. We make no claim of priority.
+
+\sect{What Lean verifies}
+The project uses Lean 4.36.0 and the pinned Mathlib release. Its model is the multiplicative wrapper of the additive group of functions from a set of size $n$ into $\mathbb Z/p\mathbb Z$. The definition of degree uses exact rational division. The isomorphism in the equality condition is a multiplicative equivalence. Both statements in \cod{Solution.lean} include the trivial group.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Statement} & \textbf{Declaration in CyclicProof}\\
+\midrule
+Weighted comparison (1) & \cod{comparison}\\
+Strictness in the nonabelian case for $S_{n-1}$ & \cod{layer\_lt\_of\_nonabelian}\\
+Strictness outside the minimizing class & \cod{strict\_of\_no\_iso}\\
+Integer inequality and equality case & \cod{extremal}\\
+Minimum over all $p$-groups & \cod{minimum}\\
+Abelian conjecture & \cod{conjecture\_4\_0\_5\_b}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The endpoint test expands the counted sets independently. The verification script checks the axiom dependencies of thirteen declarations and replays all nine project modules in the Lean kernel. The recorded dependencies are propositional extensionality, classical choice and quotient soundness. Run the following commands in the project root.
+\begin{verbatim}
+lake build Solution
+lake env python3 checks/verify.py
+\end{verbatim}
+\foot{MidasLab \quad Research draft for review. OpenAI Codex agents developed the argument, wrote the Lean proof and cross-checked it. No external peer review is implied.}
+\end{document}

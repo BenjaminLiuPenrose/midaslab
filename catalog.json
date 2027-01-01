@@ -2,6 +2,41 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0006",
+      "slug": "tracey-generators",
+      "title": "Tracey's generator bound for minimally transitive groups",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Partial formalization of a published theorem",
+      "scope": "Two unconditional cases of Theorem 1.1 for minimally transitive groups, covering solvable groups and prime-power degrees. The general Lean proof requires four external results.",
+      "sources": [
+        "https://arxiv.org/abs/1506.04256"
+      ],
+      "theorems": [
+        "TraceyGenerators.solvable_rank",
+        "TraceyGenerators.prime_power_rank"
+      ],
+      "paper": "paper/Tracey.pdf"
+    },
+    {
+      "id": "M0005",
+      "slug": "cyclicity-degree",
+      "title": "Minimum cyclicity degree of finite p-groups",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Theorem and equality criterion",
+      "scope": "Conjecture 4.0.5(b) from the first preprint and its extension to all groups of order p^n, with a unique minimizer up to isomorphism.",
+      "sources": [
+        "https://arxiv.org/abs/1406.6899v1",
+        "https://arxiv.org/abs/2505.00413"
+      ],
+      "theorems": [
+        "CyclicProof.conjecture_4_0_5_b",
+        "CyclicProof.minimum"
+      ],
+      "paper": "paper/Cyclicity.pdf"
+    },
+    {
       "id": "M0004",
       "slug": "lex-factorizations",
       "title": "A lexicographic reversal for factorization numbers of abelian p-groups",

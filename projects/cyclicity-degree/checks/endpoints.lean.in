@@ -1,0 +1,17 @@
+import Solution
+open CyclicProof
+
+-- Spell out every counted set independently of the project definitions.
+variable {p n : ℕ} [Fact p.Prime]
+
+example (G : Type) [Group G] [Finite G] (hg : Nat.card G = p ^ n) :
+    let E := Multiplicative (Fin n → ZMod p)
+    let d := fun (K : Type) [Group K] =>
+      (Nat.card {U : Subgroup K // IsCyclic U} : ℚ) / (Nat.card (Subgroup K) : ℚ)
+    d E ≤ d G ∧ (d E = d G ↔ Nonempty (G ≃* E)) :=
+  minimum G hg
+
+example (G : Type) [CommGroup G] [Finite G] (hg : Nat.card G = p ^ n) :
+    degree (Model p n) ≤ degree G ∧
+      (degree (Model p n) = degree G ↔ Nonempty (G ≃* Model p n)) :=
+  conjecture_4_0_5_b G hg

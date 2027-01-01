@@ -1,0 +1,44 @@
+import Solution
+open scoped ArithmeticFunction.Omega
+variable {G : Type} [Group G] [Finite G] (H : Subgroup G)
+
+-- Use the literal set of subgroups and the cardinality of the coset space.
+example : Nat.card {K : Subgroup G // H ≤ K} ≤
+    Nat.card (G ⧸ H) ^ Ω (Nat.card (G ⧸ H)) :=
+  IntervalBounds.printed H
+
+example (T : Overgroups.Tracey) :
+    Nat.card {K : Subgroup G // H ≤ K} ^ 4 ≤
+      Nat.card (G ⧸ H) ^ (Ω (Nat.card (G ⧸ H)) + 13) :=
+  IntervalBounds.general_of_tracey T H
+
+example [Group.IsSolvable G] :
+    Nat.card {K : Subgroup G // H ≤ K} ^ 4 ≤
+      Nat.card (G ⧸ H) ^ (Ω (Nat.card (G ⧸ H)) + 13) :=
+  IntervalBounds.solvable H
+
+example (h : (Nat.card (G ⧸ H)).primeFactors.card ≤ 4) :
+    Nat.card {K : Subgroup G // H ≤ K} ^ 4 ≤
+      Nat.card (G ⧸ H) ^ (Ω (Nat.card (G ⧸ H)) + 13) :=
+  IntervalBounds.four_primes H h
+
+section
+variable {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+
+example [Group.IsSolvable M]
+    (ht : ∀ x y : X, ∃ σ ∈ M, σ x = y)
+    (hmin : ∀ U : Subgroup (Equiv.Perm X), U < M → ¬ ∀ x y : X, ∃ σ ∈ U, σ x = y)
+    (b : ℕ) (hb : ∀ p, (Nat.card X).factorization p ≤ b) :
+    ∃ g : Fin (b + 1) → Equiv.Perm X, Subgroup.closure (Set.range g) = M :=
+  TraceyGenerators.solvable M
+    ⟨ht, fun U hu hle => Classical.byContradiction fun hn => hmin U (lt_of_le_not_ge hle hn) hu⟩ b hb
+
+example (hm : Minimal Overgroups.TransitiveOn M) {p a : ℕ} (hp : p.Prime) (h : Nat.card X = p^a) :
+    ∃ g : Fin (a + 1) → Equiv.Perm X, Subgroup.closure (Set.range g) = M :=
+  TraceyGenerators.prime_power M hm hp h
+end
+
+example {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+    [Group.IsSolvable M] (hm : Minimal Overgroups.TransitiveOn M) :
+    Group.rank M ≤ (Nat.card X).primeFactors.sup (Nat.card X).factorization + 1 :=
+  TraceyGenerators.solvable_rank M hm

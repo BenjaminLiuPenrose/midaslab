@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Minimum cyclicity degree of finite p-groups
+  description: The elementary abelian group uniquely minimizes the proportion of cyclic subgroups
+    at each prime-power order. Both counts include the trivial subgroup.
+  authors:
+  - Benjamin Liu
+  license: Apache-2.0
+  responsible_maintainers:
+  - Benjamin Liu
+classification:
+  arxiv:
+  - math.GR
+  msc2020:
+  - 20D15
+  - 20E15
+sources:
+- title: Minimum cyclicity degree of finite p-groups
+  type: original-proof
+  relationship: other
+  note: The accompanying note gives the weighted incidence argument and equality case. Priority remains
+    unverified.
+- title: Cyclicity degrees of finite groups
+  authors:
+  - Marius Tărnăuceanu
+  - László Tóth
+  type: paper
+  id: https://arxiv.org/abs/1406.6899v1
+  relationship: background
+  note: Conjecture 4.0.5(b) on page 18 was omitted from the revised preprint and journal article.
+  license: unknown
+  author_endorsement: not-contacted
+- title: Counting subgroups of a finite group containing a prescribed subgroup
+  authors:
+  - Lorenzo Guerra
+  - Fabio Mastrogiacomo
+  - Pablo Spiga
+  type: paper
+  id: https://arxiv.org/abs/2505.00413
+  relationship: background
+  note: Proposition 2.1 gives the unweighted comparison. This project proves it independently.
+  license: unknown
+  author_endorsement: not-contacted
+status:
+  scope: Conjecture 4.0.5(b) from the first preprint and its extension to all groups of order p^n,
+    with a unique minimizer up to isomorphism.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: A team of agents searched for prior work, developed the mathematical arguments, wrote
+      the Lean sources, ran axiom checks and kernel replays, and prepared the manuscript and documentation.
+  notes: Benjamin Liu directed the research and requested a public pull request. Codex agents developed
+    the proofs and formalization.
+review:
+  status: agent-reviewed
+  notes: Separate agents checked the mathematical argument and formal statements against the sources.
+    No external peer review is claimed.
+fidelity:
+  divergences: The abelian result answers the original question. The second theorem removes commutativity.
+alignment:
+  namespace: CyclicProof
+  statements:
+  - source: Conjecture 4.0.5(b) in arXiv:1406.6899v1
+    lean: CyclicProof.conjecture_4_0_5_b
+    module: Solution
+    status: proved
+    note: Minimum and equality case for abelian p-groups.
+  - source: Accompanying note, page 1
+    lean: CyclicProof.minimum
+    module: Solution
+    status: proved
+    note: Minimum and equality case for arbitrary groups of order p^n.
