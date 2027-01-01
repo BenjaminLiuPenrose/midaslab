@@ -1,0 +1,20 @@
+# Questions, scope and prior work
+
+Last checked 1 January 2027 UTC, before publication.
+
+## Exact questions
+
+1. D. G. Fodor and M. Tărnăuceanu, [On the number of diamonds in the subgroup lattice of a finite abelian group](https://doi.org/10.1515/auom-2016-0037), Analele Ştiinţifice ale Universităţii Ovidius Constanţa, Seria Matematică 24(2), 205–215 (2016). The [journal paper, p. 214](https://www.anstuocmath.ro/mathematics/ANALE2016VOL2/Fodor_D.G.__Tuarnuauceanu_M..pdf#page=10) and [preprint, p. 11](https://arxiv.org/pdf/1312.1429#page=11) ask about strict decrease at the end of Problem 5.2. The definition on journal p. 206 identifies a diamond by its three middle subgroups. Pairs of these have the same meet and the same join. All five elements are counted as a single sublattice in this project.
+2. M. Tărnăuceanu and D. G. Fodor, [Counting certain sublattices in the subgroup lattice of a finite abelian group](https://inf.ucv.ro/~ami/index.php/ami/article/view/470), Annals of the University of Craiova, Mathematics and Computer Science Series 40(1), 106–111 (2013). See [Problem 5.2, p. 111](https://inf.ucv.ro/~ami/index.php/ami/article/download/470/440#page=6). The authors specify the lattice of subspaces of a two-dimensional space over the field of $p$ elements on p. 106. On p. 108 they identify the corresponding quotients as elementary abelian of rank two. For $p=2$ this is the five-element diamond. The formal convex count is used only for that prime.
+3. M. Tărnăuceanu and D. G. Fodor, [On the sum of element orders of finite abelian groups, p. 3](https://arxiv.org/pdf/1805.11693#page=3). The authors order partitions by comparing the largest exponent first, with zeros appended on the right. The group order is $p^n$ and the list length is $n$. This convention fixes the direction of the comparison. The statistic in this third paper differs from both counts here.
+
+These two counterexamples answer only the strict-decrease questions. The all-prime extension in the [note](paper/Diamonds.pdf) uses counting by sections as in the 2016 paper's `2. The arbitrary-rank formulas use the classical approach of counting injective maps and dividing by automorphisms. Their derivation is included so the reader can check it independently.
+
+## Prior-work search
+
+We looked for either an earlier explicit answer or an equivalent statement using the paper titles, authors with and without diacritics, arXiv identifier, problem numbers, group types, convex intervals, diamond counts and lexicographic decrease.
+
+- The [2016](https://api.openalex.org/works/W2301434911) and [2013](https://api.openalex.org/works/W1588855660) OpenAlex records each reported zero indexed citations when checked. We also searched author bibliographies, arXiv, zbMATH, MathOverflow, Mathematics Stack Exchange and [Zenodo](https://zenodo.org/api/records?q=%22subgroup+lattice%22+AND+diamonds).
+- Searches of [GitHub commits](https://github.com/search?q=Tarnauceanu&type=commits), issues and repository descriptions turned up work on other statistics, including the [reciprocal sum of subgroup orders](https://github.com/google-deepmind/formal-papers-2026/pull/73). The [symmetry of Hall numbers](https://github.com/TauCetiProject/TauCeti/commit/6a87785d5c5538a042861c93939adf94a337cf23) is related background for section counts.
+- Searches of [Palomar](https://data.palomar-registry.org/api/v1/results?q=diamond+subgroup), [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), [Clare Lab](https://github.com/clareLab/math), [TrureTuring](https://www.trureturing.org/), [Blake Stone's repository](https://github.com/blakestone-x/math) and other public problem indexes found no matching proof.
+- The group order, type convention and both journal questions were checked again on 1 January. No earlier answer to either strict-decrease question was identified. Absence from indexes is weak evidence. Some DataCite queries timed out, two large repository trees were truncated and unpublished or recently posted work may be missing. We do not claim priority for the examples, formulas or formal proofs.

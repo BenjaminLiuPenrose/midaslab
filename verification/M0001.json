@@ -1,0 +1,31 @@
+{
+  "source": {
+    "bytes": 34847,
+    "commit": "fa1ade4b1195085d6fec8de9abd2f4286dba8c87",
+    "repository": "BenjaminLiuPenrose/erdos-1151-chebyshev-nodes",
+    "repository_url": "https://github.com/BenjaminLiuPenrose/erdos-1151-chebyshev-nodes",
+    "tree_url": "https://github.com/BenjaminLiuPenrose/erdos-1151-chebyshev-nodes/tree/fa1ade4b1195085d6fec8de9abd2f4286dba8c87"
+  },
+  "status": "pass",
+  "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544",
+  "execution_profile": "palomar-namespace-16x32-v1",
+  "checked_at": "2026-12-26T12:38:46Z",
+  "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+  "errors": [],
+  "warnings": [],
+  "kernel_results": [
+    {
+      "name": "con-ron",
+      "status": "accepted",
+      "detail": "con-ron: accepted 20723 declarations (--verified)",
+      "exit_code": 0
+    },
+    {
+      "name": "nanoda",
+      "status": "accepted",
+      "detail": "",
+      "exit_code": 0
+    }
+  ],
+  "report_sha256": "4aa42965d334e87725eddfce10ec31b0b5dc31bae210c0e9e1b9fcb636bbd20c"
+}

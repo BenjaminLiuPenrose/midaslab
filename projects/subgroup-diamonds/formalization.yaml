@@ -1,0 +1,101 @@
+version: "v0.4"
+project:
+  name: "Two counterexamples to lexicographic decrease in subgroup lattices"
+  description: >-
+    For finite abelian groups of order 64, the type (2,2,2) precedes
+    (3,1,1,1) in lexicographic order on decreasing exponent partitions.
+    The subgroup lattices of C4 × C4 × C4 and C8 × C2 × C2 × C2 have
+    respectively 861 and 2177 five-element diamond sublattices.
+    Their convex diamond counts are 189 and 497. Both counts increase.
+    This answers the strict-decrease questions in Problem 5.2 of two
+    papers by Fodor and Tărnăuceanu, leaving the separate requests for
+    extrema over all groups of a prescribed order outside the result.
+  authors: ["Benjamin Liu"]
+  responsible_maintainers: ["Benjamin Liu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D30", "20K01", "20D60"]
+sources:
+  - title: "Two failures of lexicographic monotonicity in subgroup lattices"
+    type: original-proof
+    relationship: other
+    note: >-
+      The present project gives the paired counterexample by certified
+      enumeration. The note in paper/Diamonds.pdf gives a separate argument
+      by counting sections. We do not claim priority.
+  - title: "On the number of diamonds in the subgroup lattice of a finite abelian group"
+    authors: ["Dan Gregorian Fodor", "Marius Tărnăuceanu"]
+    id: "https://doi.org/10.1515/auom-2016-0037"
+    type: paper
+    relationship: background
+    note: "Definition on p. 206 and last question of Problem 5.2 on p. 214. See also arXiv:1312.1429."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Counting certain sublattices in the subgroup lattice of a finite abelian group"
+    authors: ["Marius Tărnăuceanu", "Dan Gregorian Fodor"]
+    id: "https://inf.ucv.ro/~ami/index.php/ami/article/download/470/440"
+    type: paper
+    relationship: background
+    note: "The definition on pp. 106–108 specifies intervals of type L(C_p²). Last question of Problem 5.2 on p. 111."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "On the sum of element orders of finite abelian groups"
+    authors: ["Marius Tărnăuceanu", "Dan Gregorian Fodor"]
+    id: "https://arxiv.org/abs/1805.11693"
+    type: paper
+    relationship: background
+    note: "The authors define the type and lexicographic order on p. 3. Only this convention is used here."
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The two strict-decrease questions are disproved by exact counts at p = 2,
+    n = 6. The all-prime extension and general counting formulas in the note
+    are informal. No result is submitted on extrema over all finite groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Coordinated agents searched for open questions and prior work,
+        found the counterexamples, developed the mathematical argument,
+        generated bit masks, wrote Lean proofs and the note, and ran
+        checks with Lean, Mathlib and independent Python enumeration.
+  notes: >-
+    Benjamin Liu directed the research and requested publication.
+    The agents performed the mathematical search, formalization and checks.
+    The Python output is not trusted by the proof.
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate Codex agents reviewed the paper definitions, ordering convention,
+    formal statements and counts. The independent enumeration uses cyclic
+    generation and sumsets. No human peer review is claimed.
+fidelity:
+  divergences: >-
+    The papers use a general prime and order. The counterexample specializes to
+    2^6. Exactly at the prime 2 the convex intervals in the 2013 question are
+    five-element diamonds. The separate extrema questions are excluded.
+alignment:
+  namespace: Diamonds
+  statements:
+    - source: "Paired counterexample, order-64 table on p. 1 of paper/Diamonds.pdf"
+      lean: Diamonds.reversal
+      module: Solution
+      status: proved
+      note: "Types, lexicographic comparison, and all four cardinalities."
+    - source: "2016 paper, Problem 5.2, second question"
+      lean: Diamonds.all_diamonds
+      module: Solution
+      status: proved
+      note: "Negative answer for the total number of diamond sublattices."
+    - source: "2013 paper, Problem 5.2, second question"
+      lean: Diamonds.convex_diamonds
+      module: Solution
+      status: proved
+      note: "Negative answer for the number of convex diamonds at p = 2."

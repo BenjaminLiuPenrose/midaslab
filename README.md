@@ -1,61 +1,51 @@
-# Three obstructions for Chebyshev interpolation
+# Mathematics · Benjamin Liu
 
-This project checks three interpretations of [Erdős problem 1151](https://www.erdosproblems.com/1151)
-in Lean 4.36.0. The original wording leaves the role of the evaluation point unclear.
-These results explain why the quantifier over the point and the possibility of an
-empty target matter in polynomial approximation.
+[![Verify Lean proofs](https://github.com/BenjaminLiuPenrose/math/actions/workflows/verify.yml/badge.svg)](https://github.com/BenjaminLiuPenrose/math/actions/workflows/verify.yml)
+[Releases](https://github.com/BenjaminLiuPenrose/math/releases) · [Catalog (JSON)](catalog.json) · [Verification records](verification) · [Citation](CITATION.cff)
 
-## Statements
+A collection of mathematical results with reproducible Lean 4 proofs. Each entry links the question, the precise statement proved and the proof files. The projects build independently with their own pinned dependencies.
 
-Let $f$ be a continuous real function on $[-1,1]$. For each $n\ge 1$, interpolate
-$f$ by the polynomial of degree at most $n-1$ at the nodes
-$\cos((2k+1)\pi/(2n))$ for $0\le k<n$. Write $C_x(f)$ for the set of finite real
-subsequential limits of the values at $x$ as $n$ tends to infinity.
+| ID | Project | Contribution | Materials |
+|:---|:---|:---|:---|
+| M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
+| M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
 
-1. **Prescribed point.** The assertion that every closed subset of the interval can
-   be realized as $C_x(f)$ for every prescribed $x$ is false, even when $f$ can depend
-   on both the point and the target. Take $x=0$ and the empty target. Every odd
-   row contains zero and therefore gives $f(0)$.
-2. **Domain of finite clustering.** For any $f$, if the set of $x$ in the interval
-   with nonempty $C_x(f)$ is closed, it equals the whole interval.
-3. **One function for every point.** No single $f$ has $C_x(f)=\{-1,1\}$ at all
-   points of the interval.
+## M0002 · Two counterexamples in subgroup lattices
 
-These are the counterexample implied by Lemma 6.3, the closed-domain conclusion
-of Theorem 7.1 and Proposition 7.2 of [Chojecki's note](https://www.ulam.ai/research/erdos1151.pdf).
-We do not prove the full fixed-point classification, the realization of every
-nonempty closed target, the historical assertion at odd-denominator points,
-or a general divergence theorem.
+Do diamond counts strictly decrease as the type of an abelian group of fixed order increases lexicographically? The last questions in Problem 5.2 of [Fodor and Tărnăuceanu (2016)](https://arxiv.org/pdf/1312.1429#page=11) and [Tărnăuceanu and Fodor (2013)](https://inf.ucv.ro/~ami/index.php/ami/article/download/470/440#page=6) concern all diamonds and convex diamonds respectively. **Both answers are no.** For these groups of order 64, both counts increase.
 
-## Proof idea
+| Group | Type, omitting trailing zeros | All diamonds | Convex diamonds |
+|:---|:---|---:|---:|
+| $C_4^3$ | $(2,2,2)$ | 861 | 189 |
+| $C_8 \times C_2^3$ | $(3,1,1,1)$ | 2,177 | 497 |
 
-A node in row $n$ occurs in every row $(2m+1)n$, so its function value belongs to
-its cluster set. These nodes are dense. For $x=\cos(\pi a)$ with $0\le a\le1$,
-take index $\lfloor an\rfloor$ in row $n+1$. The node angles tend to $\pi a$,
-including at the endpoints. The second claim follows by closedness. For the
-third, continuity forces the image of $f$ into the two-point set. A connected
-image in this set is a singleton. Constant functions have constant interpolants,
-which rules out two distinct cluster values.
+Lean verifies the order-64 counterexamples. The [paper](projects/subgroup-diamonds/paper/Diamonds.pdf) also gives a written argument for every prime. The separate questions about extrema are outside this result. See [sources and prior work](projects/subgroup-diamonds/SOURCES.md).
 
-## Provenance
+## M0001 · Three obstructions for Chebyshev interpolation
 
-This is a standalone adaptation of the three inline proofs from
-[Formal Conjectures PR 12001](https://github.com/google-deepmind/formal-conjectures/blob/92094f892f6820be1eb00b32c4be5e4715e03464/FormalConjectures/ErdosProblems/1151.lean).
-The definitions follow the conventions in [Allen Hart's PR 3978](https://github.com/google-deepmind/formal-conjectures/pull/3978).
-[Nicolas Fernando Martini's earlier Lean development](https://github.com/rolottr/erdos-1151-cluster-sets/tree/4d949636cb15c36f37688591bac86b4036d538cc)
-proves all three conclusions as part of a broader classification. The proofs here
-were developed independently of Martini's Lean proofs and subsequently compared
-with them. They use density of recurring nodes directly and need no classification
-of exceptional points. We claim no priority for the results.
+[Erdős #1151](https://www.erdosproblems.com/1151) asks about sets of subsequential limits of interpolating polynomials. Every odd row of Chebyshev nodes contains zero, so at zero the interpolants take the value $f(0)$ infinitely often. This rules out the empty target there.
 
-Benjamin Liu directed the project and is responsible for maintenance. OpenAI
-Codex wrote the Lean proofs and prepared the checks and documentation. There is
-no claim of independent human review. The code is licensed under Apache-2.0.
+The project also proves that a closed domain of finite clustering must be the whole interval, and that no single function realizes the target $\{-1,1\}$ at every point. These are three consequences of [Przemek Chojecki’s work](https://www.ulam.ai/research/erdos1151.pdf). [Nicolas Fernando Martini’s earlier Lean development](https://github.com/rolottr/erdos-1151-cluster-sets/tree/4d949636cb15c36f37688591bac86b4036d538cc) includes these conclusions. This entry covers only those three statements and makes no priority claim.
 
-## Verification
+## Reproduce the proofs
 
-Run `lake exe cache get` and `lake build`. The only placeholders are the three
-intended Challenge statements. Solution proves each using Mathlib. The two
-modules declare the same names and must be checked separately. The pinned
-Palomar workflow runs Comparator with `comparator.json`. The permitted axioms
-are `propext`, `Classical.choice` and `Quot.sound`.
+Install [Elan](https://github.com/leanprover/elan), Git and Python 3.10 or later. From the root of a full clone, run the following commands.
+
+```sh
+python3 tools/verify.py --index-only --history
+python3 tools/verify.py --fetch
+```
+
+To build just one project, add its ID, for example `python3 tools/verify.py M0002 --fetch`. Use `--replay` to replay each solution module with `leanchecker`. If memory is limited, set `LEAN_NUM_THREADS=1`. Source ZIPs work without the optional `--history` check.
+
+The build checks each `Solution.lean` theorem against an allowlist of `propext`, `Classical.choice` and `Quot.sound`. The separate `Challenge.lean` files intentionally contain `sorry` placeholders for statement comparison. The solutions do not import those templates.
+
+## Publication and provenance
+
+The complete Git histories of both source projects are part of this repository. The [catalog](catalog.json) records the source commits and exact theorem names. CI compares each imported directory with its original Git tree before building the proofs.
+
+Palomar ran independent mechanical checks on the original commits for [M0002](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038) and [M0001](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544). The [summaries](verification) include the SHA-256 digests of the original reports. Mechanical verification alone establishes neither peer review nor permanent registry inclusion.
+
+Benjamin Liu directed the projects and maintains the collection. OpenAI Codex agents contributed to research, proof development, verification and writing. See each project for its credits. The organization of the collection draws on [Clare Lab’s mathematics repository](https://github.com/clareLab/math).
+
+Cite the [versioned release](https://github.com/BenjaminLiuPenrose/math/releases), the project ID and the original mathematical sources. Licensed under [Apache 2.0](LICENSE).

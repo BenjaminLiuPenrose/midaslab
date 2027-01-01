@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "M0002",
+      "slug": "subgroup-diamonds",
+      "title": "Two counterexamples in subgroup lattices",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Counterexamples",
+      "scope": "For abelian groups of order 64, both the diamond and convex diamond counts increase from type (2,2,2) to (3,1,1,1). This settles the last question in each Problem 5.2. The separate requests for extrema are outside the proof.",
+      "sources": [
+        "https://arxiv.org/pdf/1312.1429#page=11",
+        "https://inf.ucv.ro/~ami/index.php/ami/article/download/470/440#page=6",
+        "https://arxiv.org/pdf/1805.11693#page=3"
+      ],
+      "paper": "paper/Diamonds.pdf",
+      "source_commit": "1798300433cf4df0c8fcd7a8acd8e6267908678a",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038",
+      "theorems": [
+        "Diamonds.reversal",
+        "Diamonds.all_diamonds",
+        "Diamonds.convex_diamonds"
+      ]
+    },
+    {
+      "id": "M0001",
+      "slug": "erdos-1151-chebyshev-nodes",
+      "title": "Three obstructions for Chebyshev interpolation",
+      "date": "2026-12-26",
+      "area": "Approximation theory",
+      "result": "Formalization of known results",
+      "scope": "Three consequences of Chojecki's work on Erdős #1151. The proof covers an empty target at zero, a closed-domain criterion and failure of simultaneous realization for a particular target. It does not prove the full classification.",
+      "sources": [
+        "https://www.erdosproblems.com/1151",
+        "https://www.ulam.ai/research/erdos1151.pdf",
+        "https://github.com/rolottr/erdos-1151-cluster-sets/tree/4d949636cb15c36f37688591bac86b4036d538cc"
+      ],
+      "source_commit": "fa1ade4b1195085d6fec8de9abd2f4286dba8c87",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544",
+      "theorems": [
+        "Erdos1151.erdos_1151",
+        "Erdos1151.erdos_1151.variants.domain",
+        "Erdos1151.erdos_1151.variants.simultaneous"
+      ]
+    }
+  ]
+}

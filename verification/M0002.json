@@ -1,0 +1,31 @@
+{
+  "source": {
+    "bytes": 175758,
+    "commit": "1798300433cf4df0c8fcd7a8acd8e6267908678a",
+    "repository": "BenjaminLiuPenrose/subgroup-diamonds",
+    "repository_url": "https://github.com/BenjaminLiuPenrose/subgroup-diamonds",
+    "tree_url": "https://github.com/BenjaminLiuPenrose/subgroup-diamonds/tree/1798300433cf4df0c8fcd7a8acd8e6267908678a"
+  },
+  "status": "pass",
+  "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038",
+  "execution_profile": "palomar-namespace-16x32-v1",
+  "checked_at": "2027-01-01T04:08:30Z",
+  "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+  "errors": [],
+  "warnings": [],
+  "kernel_results": [
+    {
+      "name": "con-ron",
+      "status": "accepted",
+      "detail": "con-ron: accepted 10095 declarations (--verified)",
+      "exit_code": 0
+    },
+    {
+      "name": "nanoda",
+      "status": "accepted",
+      "detail": "",
+      "exit_code": 0
+    }
+  ],
+  "report_sha256": "a98a04a59bfa88b13b6430c5279fb5574c3fd7e9ae981757a027434ba5e2a416"
+}

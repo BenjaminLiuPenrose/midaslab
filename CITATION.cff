@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the collection version and the project ID. Credit the original mathematical sources linked by the project."
+title: "Benjamin Liu's mathematics collection"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Benjamin
+repository-code: "https://github.com/BenjaminLiuPenrose/math"
+license: Apache-2.0
+version: 1.0.0
+date-released: 2027-01-01
+keywords:
+  - mathematics
+  - Lean 4
+  - formal verification
+  - group theory
+  - approximation theory
