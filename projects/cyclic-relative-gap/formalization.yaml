@@ -1,0 +1,100 @@
+version: "v0.4"
+project:
+  name: A gap for relative cyclic subgroup commutativity degrees
+  description: >-
+    For a finite group G and a subgroup H, choose a cyclic subgroup of H and a
+    cyclic subgroup of G independently and uniformly. The probability that the
+    two subgroups permute cannot take exactly two values as H varies. If some
+    cyclic pair fails to permute, a proper subgroup gives a value distinct from
+    both one and the probability at G.
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D60", "20D15", "20D40"]
+sources:
+  - title: A gap for relative cyclic subgroup commutativity degrees
+    type: original-proof
+    relationship: other
+    note: >-
+      The proof was developed for this project. It uses normalized counts of
+      failures, a nontrivial action at two primes, an odd-prime congruence and
+      a separate count in 2-groups. Priority remains unconfirmed.
+  - title: Relative cyclic subgroup commutativity degrees of finite groups
+    type: paper
+    authors: ["Mihai-Silviu Lazorec"]
+    id: "https://doi.org/10.2298/FIL1913021L"
+    relationship: background
+    note: >-
+      Conjecture 3.10 on page 4029 is the original question. The preprint
+      arXiv:1803.01149v2 numbers it 3.11.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: Über das Produkt von paarweise vertauschbaren zyklischen Gruppen
+    type: paper
+    authors: ["Bertram Huppert"]
+    id: "https://doi.org/10.1007/BF01174144"
+    relationship: background
+    note: >-
+      Satz 34 gives another route to the prime-index fact. The Lean proof
+      supplies an elementary argument using a coset action.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: An extension of Sylow’s theorem
+    type: paper
+    authors: ["G. A. Miller"]
+    id: "https://doi.org/10.1112/plms/s2-2.1.142"
+    relationship: background
+    note: >-
+      The congruence for cyclic subgroups at odd primes is classical.
+      We prove the total count modulo p directly.
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/BenjaminLiuPenrose/midaslab/tree/fb91f8473c91cdbf5aa2798d43a3a4c920b2fd82/projects/nilpotent-relative-degrees"
+    relationship: adapts
+    note: >-
+      The Sylow localization and weighted orbit arguments adapt M0010. That
+      theorem concerns all subgroups and assumes nilpotence.
+status:
+  scope: >-
+    The exclusion for every finite group and the existence of a third value
+    on a proper subgroup whenever two cyclic subgroups fail to permute.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        Agents searched the public literature, developed the proof, wrote the
+        manuscript and Lean code, compiled an independent restatement and
+        replayed the solution modules.
+  notes: "Benjamin Liu directed the research. OpenAI Codex agents developed the proof and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the mathematical arguments. An independent
+    endpoint uses a subgroup of H mapped into G. There has been no external
+    peer review.
+fidelity:
+  divergences: >-
+    The probabilities are exact rational numbers. The first cyclic subgroup
+    is represented as an ambient subgroup contained in H. The independent
+    endpoint proves equivalence under the inclusion map.
+alignment:
+  namespace: Gap
+  statements:
+    - source: "Lazorec, Filomat 33 (2019), Conjecture 3.10 on page 4029"
+      lean: Gap.answer
+      module: Solution
+      status: proved
+      note: "No finite group has exactly two relative cyclic subgroup commutativity degrees."
+    - source: "Consequence of the theorem on page 1 of the accompanying paper"
+      lean: Gap.third_value
+      module: Solution
+      status: proved
+      note: "A nonpermuting cyclic pair guarantees a third probability at a proper subgroup."

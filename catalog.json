@@ -2,6 +2,25 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0011",
+      "slug": "cyclic-relative-gap",
+      "title": "A gap for relative cyclic subgroup commutativity degrees",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "No finite group has exactly two relative cyclic subgroup commutativity degrees",
+      "scope": "Lazorec’s Conjecture 3.10 for every finite group. If two cyclic subgroups fail to permute, a proper subgroup gives a probability different from both one and the probability of the whole group.",
+      "sources": [
+        "https://doi.org/10.2298/FIL1913021L",
+        "https://www.pmf.ni.ac.rs/filomat-content/2019/33-13/33-13-4-10215.pdf#page=9",
+        "https://arxiv.org/pdf/1803.01149v2#page=10"
+      ],
+      "theorems": [
+        "Gap.answer",
+        "Gap.third_value"
+      ],
+      "paper": "paper/CyclicGap.pdf"
+    },
+    {
       "id": "M0010",
       "slug": "nilpotent-relative-degrees",
       "title": "Relative subgroup commutativity degrees in finite nilpotent groups",
@@ -40,7 +59,10 @@
         "Csd.family",
         "Csd.dense_common"
       ],
-      "paper": "paper/EqualDegrees.pdf"
+      "paper": "paper/EqualDegrees.pdf",
+      "source_commit": "060e8c35fda974f687cde1186cc94607f805572a",
+      "source_path": "projects/equal-subgroup-degrees",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53146537807"
     },
     {
       "id": "M0008",
