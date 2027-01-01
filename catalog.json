@@ -2,6 +2,27 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0009",
+      "slug": "equal-subgroup-degrees",
+      "title": "Equal subgroup commutativity degrees below one",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Equal subgroup and cyclic subgroup commutativity degrees below one, with dense common values",
+      "scope": "An explicit group of order 96 realizes 5/6 for both probabilities. A two-parameter family of non-nilpotent groups realizes equal values arbitrarily close to any point of the closed unit interval. Earlier formulas already imply separate density.",
+      "sources": [
+        "https://doi.org/10.4171/RSMUP/139-9",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%2084.pdf#page=15",
+        "https://arxiv.org/pdf/1712.06692#page=10"
+      ],
+      "theorems": [
+        "Csd.answer",
+        "Csd.at96",
+        "Csd.family",
+        "Csd.dense_common"
+      ],
+      "paper": "paper/EqualDegrees.pdf"
+    },
+    {
       "id": "M0008",
       "slug": "absolute-centers",
       "title": "Complete realization of finite abelian groups as absolute centers",
@@ -18,7 +39,10 @@
         "AC.answer",
         "AC.semidirect_answer"
       ],
-      "paper": "paper/AbsoluteCenters.pdf"
+      "paper": "paper/AbsoluteCenters.pdf",
+      "source_commit": "b1c1680c82bc44d9ec145dfaf5f13d3d1d573aec",
+      "source_path": "projects/absolute-centers",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53132471537"
     },
     {
       "id": "M0007",
@@ -64,7 +88,10 @@
         "IntervalBounds.sharp_examples"
       ],
       "paper": "paper/Tracey.pdf",
-      "companion_paper": "paper/Intervals.pdf"
+      "companion_paper": "paper/Intervals.pdf",
+      "source_commit": "b1c1680c82bc44d9ec145dfaf5f13d3d1d573aec",
+      "source_path": "projects/tracey-generators",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53121933577"
     },
     {
       "id": "M0005",
@@ -82,7 +109,10 @@
         "CyclicProof.conjecture_4_0_5_b",
         "CyclicProof.minimum"
       ],
-      "paper": "paper/Cyclicity.pdf"
+      "paper": "paper/Cyclicity.pdf",
+      "source_commit": "b1c1680c82bc44d9ec145dfaf5f13d3d1d573aec",
+      "source_path": "projects/cyclicity-degree",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53125545865"
     },
     {
       "id": "M0004",
