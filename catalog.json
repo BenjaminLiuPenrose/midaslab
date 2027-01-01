@@ -2,6 +2,26 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0010",
+      "slug": "nilpotent-relative-degrees",
+      "title": "Relative subgroup commutativity degrees in finite nilpotent groups",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "No finite nilpotent group has exactly two relative subgroup commutativity degrees",
+      "scope": "The full negative answer to Problem 2.7. When a nonpermuting pair exists, there is a proper subgroup whose relative degree differs from both one and the degree of the whole group. The classification in Problem 2.6 is outside this result.",
+      "sources": [
+        "https://doi.org/10.5486/PMD.2019.8290",
+        "https://publi.math.unideb.hu/paper/2285/download/10_5486_PMD_2019_8290.pdf#page=7",
+        "https://arxiv.org/pdf/1801.09133#page=9"
+      ],
+      "theorems": [
+        "Rel.answer",
+        "Rel.pgroup_answer",
+        "Rel.third_value"
+      ],
+      "paper": "paper/TwoDegrees.pdf"
+    },
+    {
       "id": "M0009",
       "slug": "equal-subgroup-degrees",
       "title": "Equal subgroup commutativity degrees below one",
