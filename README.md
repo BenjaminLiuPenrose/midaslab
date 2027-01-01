@@ -7,6 +7,7 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 | ID | Project | Contribution | Materials |
 |:---|:---|:---|:---|
+| M0009 | [Equal subgroup commutativity degrees](projects/equal-subgroup-degrees) | Both probabilities equal $5/6$ at order 96 and their common values are dense in $[0,1]$ | [Paper](projects/equal-subgroup-degrees/paper/EqualDegrees.pdf) · [Proofs](projects/equal-subgroup-degrees/Solution.lean) · [Source audit](projects/equal-subgroup-degrees/SOURCES.md) |
 | M0008 | [Absolute centers](projects/absolute-centers) | Every finite abelian group is completely $L$-realisable | [Paper](projects/absolute-centers/paper/AbsoluteCenters.pdf) · [Proofs](projects/absolute-centers/Solution.lean) · [Source audit](projects/absolute-centers/SOURCES.md) |
 | M0007 | [Perfect totient groups](projects/perfect-totient-groups) | A noncyclic perfect totient group can have order that fails the integer condition | [Paper](projects/perfect-totient-groups/paper/PerfectTotient.pdf) · [Proofs](projects/perfect-totient-groups/Solution.lean) · [Source audit](projects/perfect-totient-groups/SOURCES.md) |
 | M0006 | [Generators and subgroup intervals](projects/tracey-generators) | Two cases of Tracey’s theorem and four subgroup interval results | [Generators](projects/tracey-generators/paper/Tracey.pdf) · [Intervals](projects/tracey-generators/paper/Intervals.pdf) · [Proofs](projects/tracey-generators/Solution.lean) · [Local checks](projects/tracey-generators/checks/verification.txt) |
@@ -15,6 +16,12 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 | M0003 | [Factorizations of finite p-groups](projects/prime-power-factorizations) | Conjecture 6 proved with a unique maximizer and bounds at fixed factor orders | [Paper](projects/prime-power-factorizations/paper/Factorizations.pdf) · [Proofs](projects/prime-power-factorizations/Solution.lean) · [Verification](verification/M0003.json) |
 | M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
 | M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
+
+## M0009 · Equal subgroup commutativity degrees
+
+[Tărnăuceanu and Lazorec, Problem 5.4](https://www.math.uaic.ro/~martar/pdf/articole/articol%2084.pdf#page=15) asks whether two random subgroups can have the same probability of satisfying $HK=KH$ as two random cyclic subgroups, with that probability below one.
+
+For a group of order 96 the counts are **21,870 of 26,244** ordered pairs of subgroups and **1,920 of 2,304** ordered pairs of cyclic subgroups. Both ratios equal $5/6$. The [Lean proof](projects/equal-subgroup-degrees/Solution.lean) gives an infinite family of non-nilpotent groups with exact equality and common values dense in $[0,1]$. Earlier formulas already imply separate density. The [source audit](projects/equal-subgroup-degrees/SOURCES.md) discusses those formulas and the limits of the priority search.
 
 ## M0008 · Absolute centers
 
@@ -81,7 +88,7 @@ The build checks each cataloged `Solution.lean` theorem against an allowlist of 
 
 The complete Git histories of the two original imports are part of this repository. The [catalog](catalog.json) records exact theorem names and the verified source commits. For projects with a recorded verification commit, CI compares the project directory with its verified Git tree before building the proofs.
 
-Palomar ran independent mechanical checks on the pinned commits for [M0007](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53115385763), [M0004](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099487067), [M0003](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099039484), [M0002](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038) and [M0001](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544). The [summaries](verification) include the SHA-256 digests of the original reports. Mechanical verification alone establishes neither peer review nor permanent registry inclusion.
+Palomar ran independent mechanical checks on the pinned commits for [M0008](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53132471537), [M0007](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53115385763), [M0006](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53121933577), [M0005](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53125545865), [M0004](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099487067), [M0003](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099039484), [M0002](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53085616038) and [M0001](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51948603544). The [summaries](verification) include the SHA-256 digests of the original reports. Mechanical verification alone establishes neither peer review nor permanent registry inclusion.
 
 Benjamin Liu directed the projects and maintains the collection. OpenAI Codex agents contributed to research, proof development, verification and writing. See each project for its credits. The organization of the collection draws on [Clare Lab’s mathematics repository](https://github.com/clareLab/math).
 

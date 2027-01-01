@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdfauthor={MidasLab},
+pdftitle={Equal subgroup commutativity degrees below one}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\linespread{1.14}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill PREPRINT \quad 1 JAN 2027 \quad \textbar \quad #1 / 05}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge\raggedright #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\csd}{\operatorname{csd}}
+\newcommand{\cyc}[1]{C_{#1}}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\all}{\mathcal L}
+\newcommand{\pair}[1]{\operatorname{Pr}_{#1}}
+\begin{document}
+
+\head{01}{Equal subgroup commutativity degrees\\below one}
+{\sffamily\large MidasLab research note\par}
+{\small Research direction \enspace Benjamin Liu \qquad Proofs and formalization \enspace OpenAI Codex agents\par}
+
+Choose two subgroups of a finite group $G$ independently and uniformly. How often do they permute, and can the probability stay the same if we restrict both choices to cyclic subgroups?
+
+Write $\all(G)$ for all subgroups and $\all_1(G)$ for the cyclic ones. Both include the trivial subgroup. For either set $\mathcal S$, define
+\[
+  \pair{\mathcal S}(HK=KH)=
+    \frac{|\{(H,K)\in\mathcal S^2: HK=KH\}|}{|\mathcal S|^2}.
+\]
+Here $HK=\{hk:h\in H,\ k\in K\}$. The equality compares product sets. The two probabilities are $\sd(G)$ for $\mathcal S=\all(G)$ and $\csd(G)$ for $\mathcal S=\all_1(G)$.
+
+Tărnăuceanu and Lazorec [1, Problem 5.4] and Lazorec [2, Problem 5.3] ask whether the probabilities can agree at a value other than one. The answer is yes.
+
+\claim{\textbf{Theorem.} Let $p$ be an odd prime and $m\ge 2$ an integer. Write $C_n$ for the cyclic group of order $n$. Form the group
+\[
+ G_{p,m}=(\cyc{p}\rtimes\cyc{2^m})\times\cyc{4}\times\cyc{2}
+\]
+in which a generator of $\cyc{2^m}$ acts on $\cyc{p}$ by inversion. Then
+\[
+ \boxed{\displaystyle\sd(G_{p,m})=\csd(G_{p,m})=
+       1-\frac{p(p-1)}{(p+2m-1)^2}.}
+\]
+These common values are strictly below one and are dense in $[0,1]$.}
+
+\sect{An example of order 96}
+For $p=3$ and $m=2$ the two counts are as follows. Pages 2 and 3 derive them for the whole family.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Choices & Subgroups & Ordered pairs & Permuting pairs & Probability\\
+\midrule
+All & 162 & 26,244 & 21,870 & $5/6$\\
+Cyclic & 48 & 2,304 & 1,920 & $5/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\foot{Every nonpermuting pair comes from two distinct complements of $C_p$. In each complement, exactly $8$ of the $27$ subgroups that can occur in such a pair are cyclic. This is also the fraction of cyclic subgroups in the whole group.}
+
+\newpage
+\head{02}{Which pairs fail to permute?}
+Write $A=\cyc{2^m}\times D$ with $D=\cyc{4}\times\cyc{2}$, and identify $P=\cyc p$ with the additive group of $\F$. Let $\epsilon:A\to C_2$ give the parity of the first coordinate. Write $K=\ker\epsilon$ and use $0,1$ as representatives for parity. In $G=G_{p,m}$ the product is
+\[
+ (u,a)(v,b)=\bigl(u+(-1)^{\epsilon(a)}v,\ a+b\bigr).
+\]
+Let $\pi:G\to A$ be projection. Call $B\le A$ \emph{active} if it contains an element of odd first coordinate, equivalently if $B\nleq K$.
+
+\sect{Subgroups over a fixed projection}
+Let $H\le G$ and $B=\pi(H)$. Since $|P|=p$, either $H$ contains $P$ or $H\cap P=1$.
+
+\textbf{Full preimages.} If $P\le H$, then $H=\pi^{-1}(B)$. This subgroup is normal because $A$ is abelian. For active $B$ the preimage is nonabelian, as an odd element inverts $P$. For $B\le K$ it is $P\times B$, which is cyclic exactly when $B$ is cyclic, since $p$ is odd.
+
+\textbf{Graphs.} Otherwise $\pi$ maps $H$ isomorphically onto $B$. Thus $H$ is abelian, and each $b\in B$ has a unique lift $(u,b)\in H$. If $b\in K$ and $r$ is its order, then $(u,b)^r=(ru,0)$ belongs to $H\cap P$. As $r$ is a power of two, $u=0$. In particular, when $B\le K$ the only graph is $\{0\}\times B$, which is central.
+
+For active $B$, any two lifts $(u,b)$ and $(v,c)$ with $b,c$ odd commute in $H$, so $u-v=v-u$. Hence $u=v$ because $p$ is odd. There is a single label $i\in\F$ for all odd lifts. Conversely each of the $p$ sets
+\[
+ H_i(B)=\{(\epsilon(b)i,b): b\in B\}
+\]
+is a subgroup. The product formula gives the homomorphism property, with $i-i=0$ when both entries are odd. These graphs are distinct and each is cyclic exactly when $B$ is cyclic.
+
+\sect{The only failures}
+Normal subgroups permute with every subgroup. Active graphs of the same label lie in the common abelian complement $H_i(A)$, so they permute as well.
+
+Take active graphs $H_i(B)$ and $H_j(C)$ with $i\ne j$. For odd $b\in B$, $c\in C$, the products of $(i,b)$ and $(j,c)$ in the two orders have the same projection and distinct first coordinates $i-j$ and $j-i$. Their quotient is a nonidentity element of $P$. Thus the generated subgroup has order divisible by $p$. If $H=H_i(B)$ and $J=H_j(C)$ permuted, $HJ$ would be a subgroup and hence the whole group they generate. This contradicts the product formula
+\[
+ |HJ|=\frac{|B||C|}{|H\cap J|},
+\]
+since the right side is a power of two.
+
+\foot{Consequently, to count failures we need only the number of active projections for each label. In the cyclic sample we count just the cyclic active projections.}
+
+\newpage
+\head{03}{Counting the two samples}
+Put $A_r=\cyc{2^r}\times D$ for $r\ge0$. Let $X_r$ and $x_r$ count its subgroups and cyclic subgroups respectively. Here $A=A_m$ and $K\cong A_{m-1}$.
+
+\sect{One extra power of two}
+For $r\ge1$ the subgroups projecting into $2\cyc{2^r}$ are precisely those in the copy of $A_{r-1}$. Every remaining subgroup projects onto $\cyc{2^r}$. If its intersection with $D$ is $E$, it is generated by $E$ and one lift $(1,d)$. All such lifts differ by elements of $E$, so the coset $d+E$ is unique. Conversely, the intersection of $\gen{E,(1,d)}$ with $D$ is $E+\gen{2^rd}$, since an integer multiple of the lift lies in $D$ exactly when the multiplier is divisible by $2^r$. Thus
+\[
+ X_r-X_{r-1}=\sum_{E\le D}|(D/E)[2^r]|,
+ \qquad T[q]=\{t\in T:qt=0\}.
+\]
+For $r\ge2$ every element of $D/E$ is allowed. The table also gives the initial step $r=1$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quotient $D/E$ & Number of $E$ & Contribution for $r=1$ & For $r\ge2$\\
+\midrule
+$\cyc4\times\cyc2$ & 1 & 4 & 8\\
+$\cyc4$ & 2 & 4 & 8\\
+$\cyc2\times\cyc2$ & 1 & 4 & 4\\
+$\cyc2$ & 3 & 6 & 6\\
+$1$ & 1 & 1 & 1\\
+\midrule
+Total & 8 & 19 & 27\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $D$ has three subgroups of order two. Only $2D$ gives an elementary abelian quotient, since $D/E$ has exponent at most two exactly when $2D\le E$. Its three index-two subgroups are the kernels of the three nonzero maps to $\cyc2$. This accounts for all possibilities. Hence $X_0=8$, $X_1=27$ and $X_r=27r$ for $r\ge1$.
+
+In $A_1$ there are seven involutions and eight elements of order four, so $x_1=1+7+8/2=12$. For $r\ge2$ any cyclic subgroup projecting onto $\cyc{2^r}$ has order $2^r$, the exponent of $A_r$. Projection is therefore an isomorphism and there is a unique generator $(1,d)$. Each $d\in D$ works, giving $x_r-x_{r-1}=8$ and $x_r=8r+4$.
+
+\sect{The same proportion in each sample}
+There are $X_m-X_{m-1}=27$ active projections and $x_m-x_{m-1}=8$ cyclic ones, including when $m=2$. Counting preimages, central graphs and active graphs in turn gives
+\begin{align*}
+ |\all(G)|   &=X_m+X_{m-1}+27p=27(p+2m-1),\\
+ |\all_1(G)| &=x_{m-1}+x_{m-1}+8p=8(p+2m-1).
+\end{align*}
+For each of the $p(p-1)$ ordered pairs of different labels there are $27^2$ failures in the first sample and $8^2$ in the second. Dividing by the squares of the sample sizes gives the same failure probability $p(p-1)/(p+2m-1)^2$ in both cases.\hfill$\square$
+
+\newpage
+\head{04}{Dense common values}
+Lazorec [2, Problem 5.1] asks whether each of the two sets of ordinary probabilities is dense in $[0,1]$. We obtain density even with the additional constraint of exact equality at each step.
+
+\claim{\textbf{Corollary.} Given $t\in[0,1]$, there is a sequence of finite groups $G_i$ such that
+\[
+  \sd(G_i)=\csd(G_i)<1\quad\text{for every }i,
+  \qquad \lim_{i\to\infty}\sd(G_i)=t.
+\]}
+
+\textbf{Proof.} Let $p$ run through the odd primes in increasing order. If $t<1$, put
+\[
+ c=\tfrac12\bigl((1-t)^{-1/2}-1\bigr),\qquad
+ m=\max\{2,\lfloor cp\rfloor\}.
+\]
+Then $m/p\to c$. Dividing numerator and denominator by $p^2$ gives
+\[
+ \sd(G_{p,m})=\csd(G_{p,m})=1-\frac{1-1/p}{(1+2m/p-1/p)^2}
+ \ \longrightarrow\
+ 1-\frac{1}{(1+2c)^2}=t.
+\]
+For $t=1$, keep $p=3$ fixed and let $m\to\infty$. This proves the assertion.\hfill$\square$
+
+\sect{What the earlier formulas imply}
+For $U=\cyc p\rtimes\cyc{2^m}$ with the same inversion action, the calculations in the proofs of [3, Theorem 2.3, p.~160] and [4, Theorem 3.7, p.~4027] give
+\[
+ \sd(U)=1-\frac{p(p-1)}{(p+2m+1)^2},
+ \qquad
+ \csd(U)=1-\frac{p(p-1)}{(p+2m)^2}.
+\]
+The two fractions have different denominators. The same choice of $p,m$ as above makes both probabilities tend to $t$, so the earlier formulas already imply both separate density conclusions. Taking the direct product with $D=\cyc4\times\cyc2$ makes the probabilities agree \emph{before} taking the limit. In both families the Sylow $2$-subgroup acts nontrivially on $\cyc p$, so the groups are non-nilpotent.
+
+\sect{A note on the preprint versions}
+Theorem 4.1 in each of [3] and [4] proves density for a relative statistic in which one chooses subgroups from two potentially different groups, a subgroup and its ambient group. The earlier preprints [5, 6] each also contain a Theorem 4.2 claiming non-density of the corresponding ordinary values. Both journal versions omit that claim. In [3, p.~167] the ordinary question is left open.
+
+To see the gap, let $S\subseteq R$ denote the sets of ordinary and relative values, with closures taken in $[0,1]$. The preprint arguments infer from $\overline S\ne R$ that some nonempty relatively open subset of $R$ misses $S$. This inference requires $R\nsubseteq\overline S$. For example, $S=R=\mathbb Q\cap[0,1]$ satisfies $\overline S\ne R$ although every nonempty relatively open subset of $R$ meets $S$.
+
+\newpage
+\head{05}{The Lean statements and their parameters}
+The general formula and the density conclusion have separate targets in \texttt{Solution.lean}. The written proofs on pages 2--4 are independent of computation.
+
+\sect{The finite family}
+The statement \texttt{Csd.family} uses a natural number $n=m-2$ to include $m=2$ at $n=0$. For each odd prime $p$ and each $n\ge0$ it specifies a finite non-nilpotent group of order $8p\cdot 2^{n+2}$ with
+\[
+ \csd(G)=\sd(G)=1-\frac{p(p-1)}{(p+2n+3)^2}.
+\]
+The construction uses \texttt{Csd.Family.W} with these parameters. The case $p=3$, $n=0$ supplies the witness in \texttt{Csd.at96} and hence the existence assertion \texttt{Csd.answer}.
+
+The first cyclic factor of $A_m$ has order four at the base of the induction. The finite count in \texttt{CsdProof.Counts} concerns the $32$-element group $A_2=\cyc4\times\cyc4\times\cyc2$. Its $54$ subgroups include $27$ active ones. Among its $20$ cyclic subgroups, $8$ are active.
+
+The induction in \texttt{CsdProof.Growth} uses reduction $A_{m+1}\to A_m$ on the first coordinate. Every active subgroup contains the kernel, since multiplying an odd lift by $2^m$ gives its nonzero element. Thus active subgroups correspond bijectively. Cyclicity passes to images, and a lift of a generator of an active image generates the unique subgroup above that image. The inactive subgroups are those in the even copy of $A_m$. This gives the increments $27$ and $8$ of page 3.
+
+\sect{Approximation with equality}
+For $t\in[0,1]$ and $\varepsilon>0$, \texttt{Csd.dense\_common} asks for a finite non-nilpotent group with equal degrees below one and $|\sd(G)-t|<\varepsilon$. The argument in \texttt{CsdProof.Limit} fixes an odd prime $p$ with $7/p<\varepsilon$. As $n$ increases from zero, the displayed value starts at most $7/p$ above zero, increases by at most $4/p$ per step and tends to one. The first term greater than $t-\varepsilon$ therefore lies within $\varepsilon$ of $t$.
+
+\sect{References}
+{\small
+\setlength{\parskip}{3pt}
+[1] M.~Tărnăuceanu and M.-S.~Lazorec.
+\href{https://doi.org/10.4171/RSMUP/139-9}{Cyclic subgroup commutativity degrees of finite groups}.
+\emph{Rend. Sem. Mat. Univ. Padova} \textbf{139} (2018), 225--240.
+\href{https://arxiv.org/pdf/1609.00476\#page=16}{Problem 5.4}, journal p.~239.
+
+[2] M.-S.~Lazorec.
+\href{https://doi.org/10.1080/00927872.2018.1482310}{Probabilistic aspects of ZM-groups}.
+\emph{Comm. Algebra} \textbf{47} (2019), no.~2, 541--552.
+\href{https://arxiv.org/pdf/1712.06692\#page=10}{Preprint, p.~10, Problems 5.1 and 5.3}.
+
+[3] M.-S.~Lazorec and M.~Tărnăuceanu.
+\href{https://doi.org/10.5486/PMD.2019.8290}{Finite groups with two relative subgroup commutativity degrees}.
+\emph{Publ. Math. Debrecen} \textbf{94} (2019), nos.~1--2, 157--169.
+
+[4] M.-S.~Lazorec.
+\href{https://doi.org/10.2298/FIL1913021L}{Relative cyclic subgroup commutativity degrees of finite groups}.
+\emph{Filomat} \textbf{33} (2019), no.~13, 4021--4032.
+
+[5] Preprint of [3], \href{https://arxiv.org/pdf/1801.09133v1\#page=9}{arXiv:1801.09133v1}, Theorem 4.2, p.~9.
+
+[6] Preprint of [4], \href{https://arxiv.org/pdf/1803.01149v2\#page=12}{arXiv:1803.01149v2}, Theorem 4.2, p.~12.
+}
+\foot{Benjamin Liu directed the research. OpenAI Codex agents developed the proofs, manuscript and Lean formalization. We make no claim of priority or external peer review.}
+\end{document}

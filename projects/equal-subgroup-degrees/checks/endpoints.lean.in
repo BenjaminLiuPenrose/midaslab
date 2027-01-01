@@ -1,0 +1,41 @@
+import Solution
+open scoped Pointwise
+namespace Independent
+
+def rearrange {G : Type} [Group G] (H K : Subgroup G) : Prop :=
+  ∀ z, (∃ h ∈ H, ∃ k ∈ K, h * k = z) ↔ (∃ k ∈ K, ∃ h ∈ H, k * h = z)
+
+noncomputable def prob {G : Type} [Group G] (P : Subgroup G → Prop) : ℚ :=
+  (Nat.card {r : Subgroup G × Subgroup G // P r.1 ∧ P r.2 ∧ rearrange r.1 r.2} : ℚ) /
+  (Nat.card {H : Subgroup G // P H} : ℚ)^2
+
+theorem check : ∃ (G : Type) (_ : Group G), Finite G ∧ Nat.card G = 96 ∧
+    prob (G := G) (fun _ => True) = 5/6 ∧
+    prob (G := G) (fun H => IsCyclic H) = 5/6 := by
+  obtain ⟨G,inst,hf,hs,hc,h⟩ := Csd.at96
+  refine ⟨G,inst,hf,hs,?_,?_⟩
+  · unfold Csd.sd Csd.Pairs at h
+    unfold prob
+    simp only [true_and, Nat.card_subtype_true]
+    simpa only [Set.ext_iff, Set.mem_mul, SetLike.mem_coe, rearrange] using h
+  · unfold Csd.csd Csd.CyclicPairs Csd.CyclicSubs at hc
+    simpa only [prob, Set.ext_iff, Set.mem_mul, SetLike.mem_coe, rearrange] using hc
+
+theorem density (x ε : ℝ) (hx : x ∈ Set.Icc (0:ℝ) 1) (he : 0 < ε) :
+    ∃ (G : Type) (_ : Group G), Finite G ∧ ¬ Group.IsNilpotent G ∧
+      prob (G := G) (fun _ => True) = prob (G := G) (fun H => IsCyclic H) ∧
+      prob (G := G) (fun _ => True) < 1 ∧
+      |x - (prob (G := G) (fun _ => True) : ℝ)| < ε := by
+  obtain ⟨G,inst,hf,hn,eq,lt,near⟩ := Csd.dense_common x ε hx.1 hx.2 he
+  have a : prob (G := G) (fun _ => True) = Csd.sd G := by
+    simp only [prob,rearrange,true_and,Nat.card_subtype_true,Csd.sd,Csd.Pairs,Set.ext_iff,
+      Set.mem_mul,SetLike.mem_coe]
+  have b : prob (G := G) (fun H => IsCyclic H) = Csd.csd G := by
+    simp only [prob,rearrange,Csd.csd,Csd.CyclicPairs,Csd.CyclicSubs,Set.ext_iff,
+      Set.mem_mul,SetLike.mem_coe]
+  refine ⟨G,inst,hf,hn,?_,?_,?_⟩
+  · rwa [a,b,eq_comm]
+  · rwa [a]
+  · rwa [a,abs_sub_comm]
+end Independent
+#print axioms Independent.density

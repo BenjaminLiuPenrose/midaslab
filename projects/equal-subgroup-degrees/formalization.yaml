@@ -1,0 +1,122 @@
+version: "v0.4"
+project:
+  name: Equal subgroup commutativity degrees below one
+  description: >-
+    Two subgroups permute if their two product sets agree. We prove that a group
+    of order 96 has probability 5/6 of permuting for ordered pairs of subgroups
+    and also for ordered pairs of cyclic subgroups. We construct a family of non-nilpotent
+    groups with both probabilities equal and strictly below one. The common
+    values are dense in the unit interval.
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D60", "20D30", "20F16"]
+sources:
+  - title: Equal subgroup commutativity degrees below one
+    type: original-proof
+    relationship: other
+    note: >-
+      The proof and construction were developed for this project and its
+      accompanying paper. The central assertion is simultaneous equality before
+      taking limits. Priority remains unconfirmed.
+  - title: Cyclic subgroup commutativity degrees of finite groups
+    type: paper
+    authors: ["Marius Tărnăuceanu", "Mihai-Silviu Lazorec"]
+    id: "https://doi.org/10.4171/RSMUP/139-9"
+    relationship: background
+    note: "Problem 5.4 on page 239 asks for existence of equal degrees different from one."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: Probabilistic aspects of ZM-groups
+    type: paper
+    authors: ["Mihai-Silviu Lazorec"]
+    id: "https://arxiv.org/abs/1712.06692"
+    relationship: background
+    note: >-
+      The two ordinary density questions and the equality question occur as
+      Problems 5.1 and 5.3 on page 10 of the preprint.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: Finite groups with two relative subgroup commutativity degrees
+    type: paper
+    authors: ["Mihai-Silviu Lazorec", "Marius Tărnăuceanu"]
+    id: "https://doi.org/10.5486/PMD.2019.8290"
+    relationship: background
+    note: >-
+      Theorem 4.1 concerns relative probabilities. The calculation for the
+      inversion action in the proof of Theorem 2.3 implies separate density
+      of the ordinary subgroup degrees.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: Relative cyclic subgroup commutativity degrees of finite groups
+    type: paper
+    authors: ["Mihai-Silviu Lazorec"]
+    id: "https://doi.org/10.2298/FIL1913021L"
+    relationship: background
+    note: >-
+      The proof of Theorem 3.7 already implies separate density of the ordinary
+      cyclic degrees. The two earlier formulas give different values. The new
+      group construction uses an extra direct factor for exact equality.
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/BenjaminLiuPenrose/midaslab/tree/b1c1680c82bc44d9ec145dfaf5f13d3d1d573aec/projects/subgroup-diamonds"
+    relationship: adapts
+    note: >-
+      CsdProof.Counts adapts the finite subgroup certificate technique and
+      lemmas of DiamondProof.MaskCheck and DiamondProof.Subgroups from M0002
+      to the new base group and the predicates needed here.
+status:
+  scope: >-
+    Existence with equality, order and ratio of the explicit example,
+    the two-parameter formula and simultaneous approximation at each point of [0,1]
+    using non-nilpotent groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: >-
+        AI agents searched the literature, derived the construction, wrote
+        the paper and Lean modules, generated and checked a subgroup table,
+        enumerated examples independently and ran the kernel checker.
+  notes: "Benjamin Liu directed the research. OpenAI Codex agents developed the mathematics and proof."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents checked the subgroup argument and the final theorem statements.
+    A second Lean test spells out the product-set predicate and a Python program
+    enumerates the subgroups independently. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The cyclic exponent is m = n + 2. Degrees are rational numbers, cast to the
+    reals for approximation. The main density statement is stronger than the two
+    separate density questions. The approximating groups are non-nilpotent.
+alignment:
+  namespace: Csd
+  statements:
+    - source: "Tărnăuceanu and Lazorec, Problem 5.4, and Lazorec, Problem 5.3"
+      lean: Csd.answer
+      module: Solution
+      status: proved
+      note: "Existence of a finite group with equal degrees different from one."
+    - source: "Accompanying paper, page 1"
+      lean: Csd.at96
+      module: Solution
+      status: proved
+      note: "A group of order 96 realizes both degrees at 5/6."
+    - source: "Accompanying paper, theorem on page 1"
+      lean: Csd.family
+      module: Solution
+      status: proved
+      note: "Non-nilpotent groups with the exact common probability for every odd prime and m at least two."
+    - source: "Accompanying paper, page 4, strengthening Lazorec's Problem 5.1"
+      lean: Csd.dense_common
+      module: Solution
+      status: proved
+      note: "The common values below one are dense in the closed unit interval even on non-nilpotent groups."

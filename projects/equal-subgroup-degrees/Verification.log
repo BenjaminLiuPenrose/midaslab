@@ -1,0 +1,97 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+'Independent.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct statements compiled.
+def Csd.sd : (G : Type) → [Group G] → ℚ :=
+fun G [Group G] => ↑(Nat.card (Csd.Pairs G)) / ↑(Nat.card (Subgroup G)) ^ 2
+def Csd.csd : (G : Type) → [Group G] → ℚ :=
+fun G [Group G] => ↑(Nat.card (Csd.CyclicPairs G)) / ↑(Nat.card (Csd.CyclicSubs G)) ^ 2
+Csd.Family.counts (n : ℕ) :
+  Nat.card (Subgroup (Csd.Family.V n)) = 27 * (n + 2) ∧
+    Nat.card { B // Csd.Family.active B } = 27 ∧
+      Nat.card { B // IsCyclic ↥B } = 8 * (n + 2) + 4 ∧ Nat.card { B // Csd.Family.active B ∧ IsCyclic ↥B } = 8
+'Csd.Family.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.decode_injective {p n : ℕ} [Fact (Nat.Prime p)] : Function.Injective Csd.Family.decode
+'Csd.Family.decode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.decode_surjective {p n : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) : Function.Surjective Csd.Family.decode
+'Csd.Family.decode_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.graph_cyclic {p n : ℕ} (i : ZMod p) (B : Subgroup (Csd.Family.V n)) :
+  IsCyclic ↥(Csd.Family.graph i B) ↔ IsCyclic ↥B
+'Csd.Family.graph_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.full_cyclic {p n : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) (B : Subgroup (Csd.Family.V n)) :
+  IsCyclic ↥(Csd.Family.full B) ↔ ¬Csd.Family.active B ∧ IsCyclic ↥B
+'Csd.Family.full_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.classify_perm {p n : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) (x y : Csd.Family.Param p n) :
+  Csd.Family.compat x y ↔ Csd.Family.perm ((Csd.Family.classify hp) x) ((Csd.Family.classify hp) y)
+'Csd.Family.classify_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.classify_cyclic {p n : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) (x : Csd.Family.Param p n) :
+  Csd.Family.ok x ↔ IsCyclic ↥((Csd.Family.classify hp) x)
+'Csd.Family.classify_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.tally (p n : ℕ) [Fact (Nat.Prime p)]
+  (h :
+    Nat.card (Subgroup (Csd.Family.V n)) = 27 * (n + 2) ∧
+      Nat.card { B // Csd.Family.active B } = 27 ∧
+        Nat.card { B // IsCyclic ↥B } = 8 * (n + 2) + 4 ∧ Nat.card { B // Csd.Family.active B ∧ IsCyclic ↥B } = 8) :
+  Nat.card (Csd.Family.Param p n) = 27 * (p + 2 * n + 3) ∧
+    Nat.card { x // Csd.Family.ok x } = 8 * (p + 2 * n + 3) ∧
+      Nat.card { r // Csd.Family.compat r.1 r.2 } + p * (p - 1) * 27 ^ 2 = (27 * (p + 2 * n + 3)) ^ 2 ∧
+        Nat.card { r // Csd.Family.ok r.1 ∧ Csd.Family.ok r.2 ∧ Csd.Family.compat r.1 r.2 } + p * (p - 1) * 8 ^ 2 =
+          (8 * (p + 2 * n + 3)) ^ 2
+'Csd.Family.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.size (p n : ℕ) : Nat.card (Csd.Family.W p n) = p * (2 ^ (n + 2) * (4 * 2))
+'Csd.Family.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.statistics {p : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) (n : ℕ) :
+  Nat.card (Subgroup (Csd.Family.W p n)) = 27 * (p + 2 * n + 3) ∧
+    Nat.card (Csd.CyclicSubs (Csd.Family.W p n)) = 8 * (p + 2 * n + 3) ∧
+      Nat.card (Csd.Pairs (Csd.Family.W p n)) + p * (p - 1) * 27 ^ 2 = (27 * (p + 2 * n + 3)) ^ 2 ∧
+        Nat.card (Csd.CyclicPairs (Csd.Family.W p n)) + p * (p - 1) * 8 ^ 2 = (8 * (p + 2 * n + 3)) ^ 2
+'Csd.Family.statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.formula {p : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) (n : ℕ) :
+  Csd.csd (Csd.Family.W p n) = 1 - ↑p * (↑p - 1) / (↑p + 2 * ↑n + 3) ^ 2 ∧
+    Csd.sd (Csd.Family.W p n) = 1 - ↑p * (↑p - 1) / (↑p + 2 * ↑n + 3) ^ 2
+'Csd.Family.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.non_nilpotent {p : ℕ} [Fact (Nat.Prime p)] (hp : 2 < p) (n : ℕ) : ¬Group.IsNilpotent (Csd.Family.W p n)
+'Csd.Family.non_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.Family.approximate (x ε : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 1) (he : 0 < ε) :
+  ∃ p n, Nat.Prime p ∧ 2 < p ∧ |1 - ↑p * (↑p - 1) / (↑p + 2 * ↑n + 3) ^ 2 - x| < ε
+'Csd.Family.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.counts :
+  Nat.card (Subgroup Csd.A) = 54 ∧
+    Nat.card { B // Csd.active B } = 27 ∧
+      Nat.card { B // IsCyclic ↥B } = 20 ∧ Nat.card { B // Csd.active B ∧ IsCyclic ↥B } = 8
+'Csd.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.witness_size : Nat.card Csd.W = 96
+'Csd.witness_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.exact_counts :
+  Nat.card (Subgroup Csd.W) = 162 ∧
+    Nat.card (Csd.CyclicSubs Csd.W) = 48 ∧ Nat.card (Csd.Pairs Csd.W) = 21870 ∧ Nat.card (Csd.CyclicPairs Csd.W) = 1920
+'Csd.exact_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.degrees : Csd.csd Csd.W = 5 / 6 ∧ Csd.sd Csd.W = 5 / 6
+'Csd.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.answer : ∃ G x, Finite G ∧ Csd.csd G = Csd.sd G ∧ Csd.sd G ≠ 1
+'Csd.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.at96 : ∃ G x, Finite G ∧ Nat.card G = 96 ∧ Csd.csd G = 5 / 6 ∧ Csd.sd G = 5 / 6
+'Csd.at96' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.family (p n : ℕ) (h : Nat.Prime p) (hp : 2 < p) :
+  ∃ G x,
+    Finite G ∧
+      ¬Group.IsNilpotent G ∧
+        Nat.card G = p * (2 ^ (n + 2) * 8) ∧ Csd.csd G = Csd.sd G ∧ Csd.sd G = 1 - ↑p * (↑p - 1) / (↑p + 2 * ↑n + 3) ^ 2
+'Csd.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Csd.dense_common (x ε : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 1) (he : 0 < ε) :
+  ∃ G x_1, Finite G ∧ ¬Group.IsNilpotent G ∧ Csd.csd G = Csd.sd G ∧ Csd.sd G < 1 ∧ |↑(Csd.sd G) - x| < ε
+'Csd.dense_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CsdProof.Base
+replaying CsdProof.Classify
+replaying CsdProof.Counts
+replaying CsdProof.Cyclic
+replaying CsdProof.Group
+replaying CsdProof.Growth
+replaying CsdProof.LayerMaps
+replaying CsdProof.Limit
+replaying CsdProof.Param
+replaying CsdProof.Permute
+replaying CsdProof.Setup
+replaying CsdProof.Tally
+replaying Solution
+Passed 21 axiom checks and 13 kernel replays.
