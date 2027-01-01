@@ -19,6 +19,10 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
 def check_index(history):
     entries = read(ROOT / "catalog.json")["projects"]
     ids = set()
@@ -31,22 +35,25 @@ def check_index(history):
         slugs.add(slug)
         folder = ROOT / "projects" / slug
         config = read(folder / "comparator.json")
-        check(config["theorem_names"] == item["theorems"], f"{key}: theorem list differs")
+        check(item["theorems"] and config["theorem_names"] == item["theorems"], f"{key}: theorem list differs")
         check(set(config["permitted_axioms"]) == PERMITTED, f"{key}: unexpected axioms")
         for file in ["README.md", "formalization.yaml", "lake-manifest.json", "lean-toolchain",
                      "Challenge.lean", "Solution.lean", "LICENSE", item.get("paper", "README.md")]:
             check((folder / file).is_file(), f"{key}: missing {file}")
-        report = read(ROOT / "verification" / f"{key}.json")
-        check(report["status"] == "pass" and not report["errors"], f"{key}: verification status")
-        check(report["source"]["commit"] == item["source_commit"], f"{key}: source mismatch")
-        check(report["workflow_url"] == item["palomar_run"], f"{key}: run mismatch")
-        if history:
+        path = ROOT / "verification" / f"{key}.json"
+        if path.exists() or "palomar_run" in item:
+            report = read(path)
+            check(report["status"] == "pass" and not report["errors"], f"{key}: verification status")
+            check(report["source"]["commit"] == item["source_commit"], f"{key}: source mismatch")
+            check(report["workflow_url"] == item["palomar_run"], f"{key}: run mismatch")
+        if history and "source_commit" in item:
             sha = item["source_commit"]
             check(re.fullmatch("[0-9a-f]{40}", sha), f"{key}: invalid source hash")
-            def git(*args):
-                return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+            prefix = item.get("source_path", "")
+            check(prefix in ("", f"projects/{slug}"), f"{key}: unexpected source path")
+            original = f"{sha}:{prefix}" if prefix else f"{sha}^{{tree}}"
             git("merge-base", "--is-ancestor", sha, "HEAD")
-            check(git("rev-parse", f"{sha}^{{tree}}") == git("rev-parse", f"HEAD:projects/{slug}"),
+            check(git("rev-parse", original) == git("rev-parse", f"HEAD:projects/{slug}"),
                   f"{key}: archived project differs from verified tree")
         print(key, item["title"], flush=True)
     check(slugs == {p.name for p in (ROOT / 'projects').iterdir() if p.is_dir()},

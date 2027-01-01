@@ -1,7 +1,7 @@
 # Mathematics · Benjamin Liu
 
 [![Verify Lean proofs](https://github.com/BenjaminLiuPenrose/math/actions/workflows/verify.yml/badge.svg)](https://github.com/BenjaminLiuPenrose/math/actions/workflows/verify.yml)
-[Releases](https://github.com/BenjaminLiuPenrose/math/releases) · [Catalog (JSON)](catalog.json) · [Verification records](verification) · [Citation](CITATION.cff)
+[Releases](https://github.com/BenjaminLiuPenrose/math/releases) · [Catalog (JSON)](catalog.json) · [Verification records](verification) · [Citation](CITATION.cff) · [Adding a result](CONTRIBUTING.md)
 
 A collection of mathematical results with reproducible Lean 4 proofs. Each entry links the question, the precise statement proved and the proof files. The projects build independently with their own pinned dependencies.
 
@@ -25,7 +25,7 @@ Lean verifies the order-64 counterexamples. The [paper](projects/subgroup-diamon
 
 [Erdős #1151](https://www.erdosproblems.com/1151) asks about sets of subsequential limits of interpolating polynomials. Every odd row of Chebyshev nodes contains zero, so at zero the interpolants take the value $f(0)$ infinitely often. This rules out the empty target there.
 
-The project also proves that a closed domain of finite clustering must be the whole interval, and that no single function realizes the target $\{-1,1\}$ at every point. These are three consequences of [Przemek Chojecki’s work](https://www.ulam.ai/research/erdos1151.pdf). [Nicolas Fernando Martini’s earlier Lean development](https://github.com/rolottr/erdos-1151-cluster-sets/tree/4d949636cb15c36f37688591bac86b4036d538cc) includes these conclusions. This entry covers only those three statements and makes no priority claim.
+The project also proves that a closed domain of finite clustering must be the whole interval, and that no single function has exactly the two cluster values −1 and 1 at every point. These are three consequences of [Przemek Chojecki’s work](https://www.ulam.ai/research/erdos1151.pdf). [Nicolas Fernando Martini’s earlier Lean development](https://github.com/rolottr/erdos-1151-cluster-sets/tree/4d949636cb15c36f37688591bac86b4036d538cc) includes these conclusions. This entry covers only those three statements and makes no priority claim.
 
 ## Reproduce the proofs
 
