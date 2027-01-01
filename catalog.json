@@ -2,6 +2,25 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0008",
+      "slug": "absolute-centers",
+      "title": "Complete realization of finite abelian groups as absolute centers",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Affirmative solution of the complete realization conjecture",
+      "scope": "A single finite group H realizes A as its absolute center. The absolute centers of all subgroups of H have exactly the isomorphism types of the subgroups of A. The proof also specifies a semidirect product for H.",
+      "sources": [
+        "https://doi.org/10.1080/00927872.2023.2274954",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%20134.pdf#page=3",
+        "https://doi.org/10.26493/1855-3974.3554.51c"
+      ],
+      "theorems": [
+        "AC.answer",
+        "AC.semidirect_answer"
+      ],
+      "paper": "paper/AbsoluteCenters.pdf"
+    },
+    {
       "id": "M0007",
       "slug": "perfect-totient-groups",
       "title": "Perfect totient groups of non-perfect totient order",
@@ -26,19 +45,26 @@
     {
       "id": "M0006",
       "slug": "tracey-generators",
-      "title": "Tracey's generator bound for minimally transitive groups",
+      "title": "Tracey's generator bound and subgroup intervals",
       "date": "2027-01-01",
       "area": "Finite groups",
-      "result": "Partial formalization of a published theorem",
-      "scope": "Two unconditional cases of Theorem 1.1 for minimally transitive groups, covering solvable groups and prime-power degrees. The general Lean proof requires four external results.",
+      "result": "Two cases of a generator bound and four subgroup interval results",
+      "scope": "Lean proves Tracey's Theorem 1.1 for solvable groups and for prime-power degrees. It also proves the printed subgroup interval bound, the quarter bound for solvable groups and indices with at most four distinct prime factors, and examples showing sharpness. The general quarter bound in Lean assumes Tracey's theorem.",
       "sources": [
-        "https://arxiv.org/abs/1506.04256"
+        "https://arxiv.org/abs/1506.04256",
+        "https://arxiv.org/abs/2505.00413",
+        "https://arxiv.org/abs/2609.10343"
       ],
       "theorems": [
         "TraceyGenerators.solvable_rank",
-        "TraceyGenerators.prime_power_rank"
+        "TraceyGenerators.prime_power_rank",
+        "IntervalBounds.printed",
+        "IntervalBounds.solvable",
+        "IntervalBounds.four_primes",
+        "IntervalBounds.sharp_examples"
       ],
-      "paper": "paper/Tracey.pdf"
+      "paper": "paper/Tracey.pdf",
+      "companion_paper": "paper/Intervals.pdf"
     },
     {
       "id": "M0005",

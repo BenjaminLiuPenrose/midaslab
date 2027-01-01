@@ -22,6 +22,13 @@ example (h : (Nat.card (G ⧸ H)).primeFactors.card ≤ 4) :
       Nat.card (G ⧸ H) ^ (Ω (Nat.card (G ⧸ H)) + 13) :=
   IntervalBounds.four_primes H h
 
+example (m : ℕ) :
+    let V := Multiplicative ((Fin m → ZMod 2) × (Fin m → ZMod 2))
+    let U : Subgroup V := ⊥
+    Nat.card (V ⧸ U) = 2 ^ (2 * m) ∧
+      Nat.card (V ⧸ U) ^ Ω (Nat.card (V ⧸ U)) ≤ Nat.card {K : Subgroup V // U ≤ K} ^ 4 :=
+  IntervalBounds.sharp_examples m
+
 section
 variable {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
 
@@ -42,3 +49,8 @@ example {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
     [Group.IsSolvable M] (hm : Minimal Overgroups.TransitiveOn M) :
     Group.rank M ≤ (Nat.card X).primeFactors.sup (Nat.card X).factorization + 1 :=
   TraceyGenerators.solvable_rank M hm
+
+example {X : Type} [Finite X] [Nonempty X] (M : Subgroup (Equiv.Perm X))
+    (hm : Minimal Overgroups.TransitiveOn M) {p a : ℕ} (hp : p.Prime) (h : Nat.card X = p^a) :
+    Group.rank M ≤ a + 1 :=
+  TraceyGenerators.prime_power_rank M hm hp h

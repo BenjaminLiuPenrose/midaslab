@@ -7,13 +7,20 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 | ID | Project | Contribution | Materials |
 |:---|:---|:---|:---|
+| M0008 | [Absolute centers](projects/absolute-centers) | Every finite abelian group is completely $L$-realisable | [Paper](projects/absolute-centers/paper/AbsoluteCenters.pdf) · [Proofs](projects/absolute-centers/Solution.lean) · [Source audit](projects/absolute-centers/SOURCES.md) |
 | M0007 | [Perfect totient groups](projects/perfect-totient-groups) | A noncyclic perfect totient group can have order that fails the integer condition | [Paper](projects/perfect-totient-groups/paper/PerfectTotient.pdf) · [Proofs](projects/perfect-totient-groups/Solution.lean) · [Source audit](projects/perfect-totient-groups/SOURCES.md) |
-| M0006 | [Tracey's generator bound](projects/tracey-generators) | Two cases of the published bound for minimally transitive groups, plus a conditional reduction of the full theorem | [Note](projects/tracey-generators/paper/Tracey.pdf) · [Proofs](projects/tracey-generators/Solution.lean) · [Local checks](projects/tracey-generators/checks/verification.txt) |
+| M0006 | [Generators and subgroup intervals](projects/tracey-generators) | Two cases of Tracey’s theorem and four subgroup interval results | [Generators](projects/tracey-generators/paper/Tracey.pdf) · [Intervals](projects/tracey-generators/paper/Intervals.pdf) · [Proofs](projects/tracey-generators/Solution.lean) · [Local checks](projects/tracey-generators/checks/verification.txt) |
 | M0005 | [Minimum cyclicity degree](projects/cyclicity-degree) | The elementary abelian group uniquely minimizes the fraction of cyclic subgroups at each prime-power order | [Paper](projects/cyclicity-degree/paper/Cyclicity.pdf) · [Proofs](projects/cyclicity-degree/Solution.lean) · [Source audit](projects/cyclicity-degree/SOURCES.md) |
 | M0004 | [Lexicographic ordering](projects/lex-factorizations) | A counterexample to the proposed ordering of abelian groups by factorization number | [Proofs](projects/lex-factorizations/Solution.lean) · [Source audit](projects/lex-factorizations/SOURCES.md) · [Verification](verification/M0004.json) |
 | M0003 | [Factorizations of finite p-groups](projects/prime-power-factorizations) | Conjecture 6 proved with a unique maximizer and bounds at fixed factor orders | [Paper](projects/prime-power-factorizations/paper/Factorizations.pdf) · [Proofs](projects/prime-power-factorizations/Solution.lean) · [Verification](verification/M0003.json) |
 | M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
 | M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
+
+## M0008 · Absolute centers
+
+The absolute center $L(H)$ consists of the elements fixed by every automorphism of $H$. [Fasolă and Tărnăuceanu (2024), p. 1827](https://www.math.uaic.ro/~martar/pdf/articole/articol%20134.pdf#page=3) conjectured that every finite abelian group $A$ admits a finite group $H$ with $L(H)\cong A$ such that the absolute centers of the subgroups of $H$ realize **exactly the subgroup types of $A$**.
+
+The [proof](projects/absolute-centers/Solution.lean) constructs one such $H$ as a semidirect product with a cyclic normal subgroup of odd squarefree order. The [source audit](projects/absolute-centers/SOURCES.md) discusses an earlier report of ordinary realization. Priority for the complete result remains unconfirmed.
 
 ## M0007 · Perfect totient groups
 
@@ -21,9 +28,11 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 The [Lean proof](projects/perfect-totient-groups/Solution.lean) also gives an abelian example of order 349,695. The [minimum-order proofs](projects/perfect-totient-groups/Minimum.md) use separate group-theoretic arguments and finite computations.
 
-## M0006 · Generators of minimally transitive groups
+## M0006 · Generators and subgroup intervals
 
-[Tracey's Theorem 1.1](https://arxiv.org/pdf/1506.04256#page=1) bounds the number of generators by one plus the largest prime exponent in the permutation degree. Lean proves the bound for **solvable minimally transitive groups** and for **minimally transitive groups of prime-power degree**. The [general reduction](projects/tracey-generators/Overgroups/ReductionToCrowns.lean) still requires four group-theoretic results. The comparator covers only the two unconditional cases.
+[Tracey's Theorem 1.1](https://arxiv.org/pdf/1506.04256#page=1) bounds the number of generators by one plus the largest prime exponent in the permutation degree. Lean proves the bound for **solvable minimally transitive groups** and for **minimally transitive groups of prime-power degree**. The [general reduction](projects/tracey-generators/Overgroups/ReductionToCrowns.lean) still requires four group-theoretic results.
+
+The [companion paper](projects/tracey-generators/paper/Intervals.pdf) counts all subgroups between $H$ and $G$, including both endpoints. Write $n=[G:H]$ and let $\Omega(n)$ count prime factors with multiplicity. Lean proves the [displayed bound](https://arxiv.org/pdf/2505.00413#page=2) with exponent $\Omega(n)$, the stronger bound $n^{(\Omega(n)+13)/4}$ for solvable groups or indices with at most four distinct prime divisors, and examples showing the leading coefficient is sharp. The [general quarter bound](https://arxiv.org/pdf/2609.10343#page=2) uses Tracey's published theorem as a hypothesis in Lean. The comparator checks six unconditional statements.
 
 ## M0005 · Minimum cyclicity degree
 

@@ -9,7 +9,10 @@ on:
         options:
           - M0003
           - M0004
+          - M0005
+          - M0006
           - M0007
+          - M0008
 permissions:
   contents: read
 
@@ -47,3 +50,36 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"projects/perfect-totient-groups","comparator_config_path":"projects/perfect-totient-groups/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0005:
+    if: inputs.project == 'M0005'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0005
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/cyclicity-degree","comparator_config_path":"projects/cyclicity-degree/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0006:
+    if: inputs.project == 'M0006'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0006
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/tracey-generators","comparator_config_path":"projects/tracey-generators/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0008:
+    if: inputs.project == 'M0008'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0008
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/absolute-centers","comparator_config_path":"projects/absolute-centers/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

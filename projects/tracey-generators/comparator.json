@@ -3,7 +3,11 @@
   "solution_module": "Solution",
   "theorem_names": [
     "TraceyGenerators.solvable_rank",
-    "TraceyGenerators.prime_power_rank"
+    "TraceyGenerators.prime_power_rank",
+    "IntervalBounds.printed",
+    "IntervalBounds.solvable",
+    "IntervalBounds.four_primes",
+    "IntervalBounds.sharp_examples"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -1,0 +1,90 @@
+version: "v0.4"
+project:
+  name: "Complete realization of finite abelian groups as absolute centers"
+  description: >-
+    The absolute center L(K) consists of the elements of K fixed by every automorphism.
+    For each finite abelian group A we construct a finite group H with L(H) isomorphic
+    to A. As K runs over all subgroups of H, the isomorphism types of L(K) are exactly
+    those of the subgroups of A. This proves the conjecture of Fasolă and Tărnăuceanu
+    on complete L-realisability.
+  authors: ["Benjamin Liu"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D30", "20D45", "20K01"]
+sources:
+  - title: "Complete realization of finite abelian groups as absolute centers"
+    type: original-proof
+    relationship: other
+    note: >-
+      The semidirect product construction and proof were developed for this
+      formalization and the accompanying research note. No priority claim is made.
+  - title: "On groups occurring as absolute centers of finite groups"
+    authors: ["Georgiana Fasolă", "Marius Tărnăuceanu"]
+    type: paper
+    id: "https://doi.org/10.1080/00927872.2023.2274954"
+    relationship: background
+    note: >-
+      Communications in Algebra 52 (2024), no. 5, pp. 1826–1831. Page 1827 defines
+      complete realisability, states the cyclic case in Theorem 1.1 and poses the
+      conjecture for all finite abelian groups. Question (2) concerns ordinary realization.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "On the absolute centre and the autocommutator subgroup of a group"
+    authors: ["Mattia Brescia"]
+    type: paper
+    id: "https://doi.org/10.26493/1855-3974.3554.51c"
+    relationship: background
+    note: >-
+      Ars Mathematica Contemporanea 27 (2027), article P1.01, published online
+      25 November 2026. Page 2 reports ordinary realization for finite abelian groups
+      without specifying the finiteness of the ambient group or either subgroup condition.
+      We could not locate the cited 2025 preprint On groups with finitely many
+      automorphisms to check its precise scope.
+    license: "CC-BY-4.0"
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    Both theorems prove all three clauses of complete L-realisability using one
+    finite ambient group for each finite abelian target. The second theorem also
+    specifies the structure of the ambient group.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Codex agents searched the literature, developed the construction and proof,
+        wrote the Lean modules, checked axiom dependencies, ran kernel replays
+        and prepared the manuscript and documentation.
+  notes: "Benjamin Liu directed the research. Codex agents carried out the mathematics and formalization."
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate agent checked the formal statement against the published conjecture.
+    A Lean check expands all three clauses with an independent definition of the
+    absolute center. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    In clause (iii) Lean writes the isomorphism from U to L(K). Taking its inverse
+    gives the direction in the source. The subgroup conditions compare isomorphism
+    types and impose no compatibility with inclusions.
+alignment:
+  namespace: AC
+  statements:
+    - source: "Fasolă and Tărnăuceanu (2024), conjecture following Theorem 1.1 on page 1827"
+      lean: AC.answer
+      module: Solution
+      status: proved
+      note: "Every finite abelian group is completely L-realisable."
+    - source: "Accompanying research note, theorem on page 1"
+      lean: AC.semidirect_answer
+      module: Solution
+      status: proved
+      note: >-
+        One may take H to be a semidirect product of a cyclic normal subgroup of
+        odd squarefree order by a finite abelian group of coprime order.
