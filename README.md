@@ -1,7 +1,7 @@
-# Mathematics · Benjamin Liu
+# MidasLab · Mathematics by Benjamin Liu
 
-[![Verify Lean proofs](https://github.com/BenjaminLiuPenrose/math/actions/workflows/verify.yml/badge.svg)](https://github.com/BenjaminLiuPenrose/math/actions/workflows/verify.yml)
-[Releases](https://github.com/BenjaminLiuPenrose/math/releases) · [Catalog (JSON)](catalog.json) · [Verification records](verification) · [Citation](CITATION.cff) · [Adding a result](CONTRIBUTING.md)
+[![Verify Lean proofs](https://github.com/BenjaminLiuPenrose/midaslab/actions/workflows/verify.yml/badge.svg)](https://github.com/BenjaminLiuPenrose/midaslab/actions/workflows/verify.yml)
+[Releases](https://github.com/BenjaminLiuPenrose/midaslab/releases) · [Catalog (JSON)](catalog.json) · [Verification records](verification) · [Citation](CITATION.cff) · [Adding a result](CONTRIBUTING.md)
 
 A collection of mathematical results with reproducible Lean 4 proofs. Each entry links the question, the precise statement proved and the proof files. The projects build independently with their own pinned dependencies.
 
@@ -48,4 +48,4 @@ Palomar ran independent mechanical checks on the original commits for [M0002](ht
 
 Benjamin Liu directed the projects and maintains the collection. OpenAI Codex agents contributed to research, proof development, verification and writing. See each project for its credits. The organization of the collection draws on [Clare Lab’s mathematics repository](https://github.com/clareLab/math).
 
-Cite the [versioned release](https://github.com/BenjaminLiuPenrose/math/releases), the project ID and the original mathematical sources. Licensed under [Apache 2.0](LICENSE).
+Cite the [versioned release](https://github.com/BenjaminLiuPenrose/midaslab/releases), the project ID and the original mathematical sources. Licensed under [Apache 2.0](LICENSE).
