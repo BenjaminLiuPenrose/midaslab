@@ -18,7 +18,10 @@
         "LexCount.counts",
         "LexCount.reversal",
         "LexCount.lex_rule_false"
-      ]
+      ],
+      "source_commit": "79d5dd8024ae15878eaff82dba10150dbe21fbab",
+      "source_path": "projects/lex-factorizations",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099487067"
     },
     {
       "id": "M0003",
@@ -36,7 +39,10 @@
         "Factorizations.equality",
         "Factorizations.embedding"
       ],
-      "paper": "paper/Factorizations.pdf"
+      "paper": "paper/Factorizations.pdf",
+      "source_commit": "79d5dd8024ae15878eaff82dba10150dbe21fbab",
+      "source_path": "projects/prime-power-factorizations",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099039484"
     },
     {
       "id": "M0002",

@@ -1,0 +1,32 @@
+{
+  "source": {
+    "bytes": 480708,
+    "commit": "79d5dd8024ae15878eaff82dba10150dbe21fbab",
+    "project_path": "projects/lex-factorizations",
+    "repository": "BenjaminLiuPenrose/midaslab",
+    "repository_url": "https://github.com/BenjaminLiuPenrose/midaslab",
+    "tree_url": "https://github.com/BenjaminLiuPenrose/midaslab/tree/79d5dd8024ae15878eaff82dba10150dbe21fbab/projects/lex-factorizations"
+  },
+  "status": "pass",
+  "workflow_url": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53099487067",
+  "execution_profile": "palomar-namespace-16x32-v1",
+  "checked_at": "2027-01-01T06:22:25Z",
+  "pipeline_commit": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+  "errors": [],
+  "warnings": [],
+  "kernel_results": [
+    {
+      "name": "con-ron",
+      "status": "accepted",
+      "detail": "con-ron: accepted 9694 declarations (--verified)",
+      "exit_code": 0
+    },
+    {
+      "name": "nanoda",
+      "status": "accepted",
+      "detail": "",
+      "exit_code": 0
+    }
+  ],
+  "report_sha256": "935d39040810e7826dbcfcc665b9f97c83717bdd2564f78396c1914b2a4197b5"
+}
