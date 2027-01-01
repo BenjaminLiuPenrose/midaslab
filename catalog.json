@@ -2,6 +2,26 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0012",
+      "slug": "two-degree-obstructions",
+      "title": "Necessary conditions for two relative subgroup commutativity degrees",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "A prime quotient, a permutability criterion and a coprime action",
+      "scope": "Three necessary conditions in the two-degree case of Lazorec and Tărnăuceanu’s Problem 2.6. The accompanying manuscript proposes the full classification. The Lean proofs cover the three stated conditions only.",
+      "sources": [
+        "https://doi.org/10.5486/PMD.2019.8290",
+        "https://publi.math.unideb.hu/paper/2285/download/10_5486_PMD_2019_8290.pdf#page=7",
+        "https://arxiv.org/pdf/1801.09133#page=9"
+      ],
+      "theorems": [
+        "Rel.Obstructions.prime_quotient",
+        "Rel.Obstructions.derived_pow_permutable",
+        "Rel.Obstructions.action_of_two"
+      ],
+      "paper": "paper/Classification.pdf"
+    },
+    {
       "id": "M0011",
       "slug": "cyclic-relative-gap",
       "title": "A gap for relative cyclic subgroup commutativity degrees",
