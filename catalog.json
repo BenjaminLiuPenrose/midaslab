@@ -18,7 +18,10 @@
         "PT.abelian_answer",
         "PT.nilpotent_answer"
       ],
-      "paper": "paper/PerfectTotient.pdf"
+      "paper": "paper/PerfectTotient.pdf",
+      "source_commit": "734b7a24cebc050872d412a42b508d7133216481",
+      "source_path": "projects/perfect-totient-groups",
+      "palomar_run": "https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/53115385763"
     },
     {
       "id": "M0006",
