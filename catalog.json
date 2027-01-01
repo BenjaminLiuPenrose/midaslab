@@ -2,6 +2,43 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0004",
+      "slug": "lex-factorizations",
+      "title": "A lexicographic reversal for factorization numbers of abelian p-groups",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Counterexample",
+      "scope": "Refutes the ordering question following Conjecture 6 by a strict increase from 4387 to 7371 at order 64. The paper gives a separate written proof for all primes.",
+      "sources": [
+        "https://arxiv.org/abs/1502.04778",
+        "https://arxiv.org/abs/1604.04973",
+        "https://arxiv.org/abs/1805.11693"
+      ],
+      "theorems": [
+        "LexCount.counts",
+        "LexCount.reversal",
+        "LexCount.lex_rule_false"
+      ]
+    },
+    {
+      "id": "M0003",
+      "slug": "prime-power-factorizations",
+      "title": "The unique maximum of the factorization number of a finite p-group",
+      "date": "2027-01-01",
+      "area": "Finite groups",
+      "result": "Theorem and equality criterion",
+      "scope": "Conjecture 6 for every prime and every finite group of prime-power order, with uniqueness and an injection preserving both subgroup orders.",
+      "sources": [
+        "https://arxiv.org/abs/1502.04778"
+      ],
+      "theorems": [
+        "Factorizations.maximum",
+        "Factorizations.equality",
+        "Factorizations.embedding"
+      ],
+      "paper": "paper/Factorizations.pdf"
+    },
+    {
       "id": "M0002",
       "slug": "subgroup-diamonds",
       "title": "Two counterexamples in subgroup lattices",

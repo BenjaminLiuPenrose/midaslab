@@ -1,0 +1,23 @@
+# Search for prior solutions of Tărnăuceanu’s Conjecture 6
+
+Checked on 1 January 2027 UTC. I found no direct competing claim or stronger result that settles the question in the records below. This is a search result. It cannot establish priority.
+
+## Scope
+
+Marius Tărnăuceanu, *On the factorization numbers of some finite p-groups*, Ars Combinatoria 128 (2016), 3–9. Compare the [journal PDF, page 4](https://combinatorialpress.com/article/ars/Volume%20128/volume-128-paper-1.pdf#page=4) with [arXiv:1502.04778, pages 1–4](https://arxiv.org/pdf/1502.04778#page=4). Conjecture 6 asks whether the elementary abelian group maximizes the number of ordered subgroup pairs with **set product** equal to the whole group among all groups of order pⁿ. Theorem 5 covers n at most three. The next question concerns arbitrary abelian types and is separate.
+
+## Literature and discussion
+
+The [OpenAlex citing works](https://api.openalex.org/works?filter=cites:W1535833513&select=id,title,doi,publication_year) listed six entries. Three concern [ZM-groups](https://doi.org/10.1080/00927872.2018.1482310), [cyclic factorizations](https://arxiv.org/abs/1702.01433) and [rank-three abelian groups](https://arxiv.org/abs/1604.04973). Another concerns [Ore’s theorem](https://openalex.org/W3197337295). I checked the [2023 spectral approach](https://arxiv.org/abs/2304.08170) and the public abstract of the [2026 permutability graph paper](https://doi.org/10.1007/s10986-026-09707-4). Neither search yielded the desired maximum. The latter full text was behind a subscription. Semantic Scholar returned a rate limit.
+
+Searches used the paper title and identifier, both spellings of factorization, subgroup pairs, elementary abelian maxima, subgroup intersections, permutability and subgroup lattice embeddings. Site-specific web searches on MathOverflow, Math Stack Exchange, arXiv, GitHub and AI indexes disclosed no matching proof. A bound on the number of single subgroups does not by itself give the required comparison for pairs with product G.
+
+## Formal proofs and AI collections
+
+- [Hexagon](https://hexagonmath.org/search?q=Tarnauceanu) returned two works for the unaccented name. They concern Chermak–Delgado ratios and the group-theoretical Gauss function. Searches for 1502.04778 and the exact phrases [factorization number](https://hexagonmath.org/search?q=%22factorization%20number%22), factorization numbers, factorisation number and subgroup pairs returned zero results.
+- The [Palomar index](https://data.palomar-registry.org/api/v1/results?q=factorization%20subgroup) returned no direct match under the title keywords, number or either spelling of the author name. Searches included elementary abelian groups and a first page of finite p-group entries. [PALOMAR-2026-09-03-000005](https://palomar-registry.org/entry?id=PALOMAR-2026-09-03-000005) bounds the number of intermediate subgroups in a single interval.
+- I scanned the [Clare Lab index](https://math.clarelab.moe/index.json), [trureturing sitemap](https://www.trureturing.org/sitemap.xml) and [OpenAI research overview](https://github.com/openai/math/blob/main/overview.tex) for both spellings of the author, the arXiv identifier and factorization-number keywords. The trureturing matches involved unrelated invariants.
+- I checked file paths in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/374e25f372e307c1ba4b994f8cceec6167619b39), [solved-conjectures](https://github.com/sparklesviii23/solved-conjectures/tree/cd18843191a60700dbaac32a6250e98e86d1424c) and [Blake Stone’s collection](https://github.com/blakestone-x/math/tree/03f5881f7914134d498745b46ee37668558a758c). The last includes other questions of Tărnăuceanu.
+- [GitHub commits](https://github.com/search?q=%22Tarnauceanu%22&type=commits) returned 134 hits for the author. The 134 messages and narrower query results did not identify the target. [The identifier](https://github.com/search?q=%221502.04778%22&type=commits) returned zero hits in commits and issues. Combinations of factorization number and p-group or subgroup returned no commit matches. An initial rate limit cleared. The [author and factorization issue search](https://github.com/search?q=%22Tarnauceanu%22+%22factorization%22&type=issues) returned three results for each spelling. Two concern element orders and [the third](https://github.com/the-omega-institute/trureturing/issues/31395) concerns a minimum of subgroup commutativity degrees.
+
+These checks concern discoverable public metadata, selected publications and repository paths. They may miss papers with different terminology, newly posted material, unindexed manuscripts, unadvertised code and private proofs.

@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "A lexicographic reversal for factorization numbers of abelian p-groups"
+  description: >-
+    The factorization numbers of C₄³ and C₈ × C₂³ are 4387 and 7371, respectively.
+    Their types are (2,2,2) and (3,1,1,1), in increasing lexicographic order.
+    These exact counts refute the proposed reverse ordering in the open
+    problem immediately following Tărnăuceanu's Conjecture 6.
+  authors: ["Benjamin Liu"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D40", "20K01", "20D60"]
+sources:
+  - title: "A lexicographic reversal for factorization numbers of abelian p-groups"
+    type: original-proof
+    relationship: other
+    note: >-
+      The paired counterexample and the proof by counting common upper bounds
+      were developed for this formalization and its accompanying note.
+      The note and proof are released together. No claim of priority is made.
+  - title: "On the factorization numbers of some finite p-groups"
+    authors: ["Marius Tărnăuceanu"]
+    type: paper
+    id: "https://arxiv.org/abs/1502.04778"
+    relationship: background
+    note: "Ars Combinatoria 128 (2016), pp. 3–9. The last question on printed p. 6 asks about lexicographic ordering of the types."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Factorization numbers of finite rank 3 abelian p-groups"
+    authors: ["Marius Tărnăuceanu"]
+    type: paper
+    id: "https://arxiv.org/abs/1604.04973"
+    relationship: background
+    note: "Corollary 4 is consistent with the first count. Example (b) in the preprint differs by one coefficient. Neither formula is used by Lean."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "On the sum of element orders of finite abelian groups"
+    authors: ["Marius Tărnăuceanu", "Dan Gregorian Fodor"]
+    id: "https://arxiv.org/abs/1805.11693"
+    type: paper
+    relationship: background
+    license: unknown
+    author_endorsement: not-contacted
+    note: "The type convention on p. 3 also appears in Tărnăuceanu's 2015 habilitation thesis, p. 119."
+related_formalizations:
+  - id: "https://github.com/BenjaminLiuPenrose/subgroup-diamonds/tree/1798300433cf4df0c8fcd7a8acd8e6267908678a"
+    relationship: builds-on
+    note: "Reuses our complete subgroup tables, order certificates and type proofs for the same groups. The common-upper-bound test and ordered-pair computation are new here."
+status:
+  scope: "A disproof at p = 2 and n = 6. The extension to every prime in the accompanying note is a written proof."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        A team of agents searched for prior work, developed the mathematical
+        arguments, wrote the Lean sources, ran axiom checks and kernel replays,
+        and prepared the manuscript and documentation.
+  notes: "Benjamin Liu directed the work and authorized publication. The agents carried out the mathematics and formalization."
+review:
+  status: agent-reviewed
+  notes: "Agents checked the type convention and polynomial calculation. A separate enumeration using cyclic generation and explicit sumsets reproduced both totals. No human peer review is claimed."
+fidelity:
+  divergences: "A single pair suffices to refute the universal ordering rule. The separate request for an arbitrary-rank formula is outside this formalization."
+alignment:
+  namespace: LexCount
+  statements:
+    - source: "Accompanying note, table on p. 1"
+      lean: LexCount.counts
+      module: Solution
+      status: proved
+      note: "Two exact ordered-pair counts."
+    - source: "Accompanying note, Theorem 2 at p = 2"
+      lean: LexCount.reversal
+      module: Solution
+      status: proved
+      note: "Group types, comparison and strict reversal."
+    - source: "Open problem following Conjecture 6, final sentence"
+      lean: LexCount.lex_rule_false
+      module: Solution
+      status: proved
+      note: "Negative answer to the ordering question."

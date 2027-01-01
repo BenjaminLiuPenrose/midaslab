@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm,top=18mm,bottom=19mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{112F47}
+\definecolor{teal}{HTML}{006963}
+\definecolor{mist}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={Benjamin Liu},pdftitle={Subgroup factorizations of finite p-groups}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries MIDASLAB \quad / \quad FINITE GROUPS \hfill 1 JAN 2027 \quad \textbar \quad #1 / 05}\par
+{\color{ink}\rule{\linewidth}{0.8pt}}\par\smallskip
+{\color{ink}\sffamily\bfseries\huge #2\par}\smallskip}
+\newcommand{\sect}[1]{\par\smallskip{\color{teal}\sffamily\large\bfseries #1\par}}
+\newcommand{\foot}[1]{\vfill{\color{teal}\rule{\linewidth}{0.45pt}}\par{\small #1}\par}
+\newcommand{\claim}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\ga}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_p}
+\newcommand{\F}{\mathbb{F}_p}
+\newcommand{\Fc}{\mathcal F}
+\newcommand{\Sec}{\operatorname{Sec}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\begin{document}
+\head{01}{Subgroup factorizations of finite $p$-groups}
+{\sffamily\large Benjamin Liu\par}
+{\small Research direction and maintenance \quad $\cdot$ \quad Proofs developed with OpenAI Codex\par}
+
+For a finite group $G$, let
+\[
+ \Fc(G)=\{(H,K)\mid H,K\leq G,\ HK=G\},\qquad F_2(G)=\card{\Fc(G)}.
+\]
+Here $HK=\{hk:h\in H,\ k\in K\}$. Order matters, the factors may overlap, and either may be the whole group. Generating $G$ together does not suffice. For instance, two distinct subgroups of order two in $S_3$ generate the group, but their product has just four elements.
+
+\sect{Two questions on the same page}
+On p.~6 of \href{https://combinatorialpress.com/article/ars/Volume\%20128/volume-128-paper-1.pdf\#page=4}{\emph{Ars Combinatoria} 128 (2016)}, Marius T\u{a}rn\u{a}uceanu asks whether the elementary abelian group maximizes this count at fixed prime-power order. He also asks whether the count orders abelian types in reverse lexicographic order. The answers differ.
+
+\claim{\textbf{Theorem 1.} Let $p$ be a prime, $n\geq0$ and $\card G=p^n$. Put $V=\F^n$. There is an injection $\Fc(G)\hookrightarrow\Fc(V)$ preserving the orders of both factors. In particular
+\[
+ F_2(G)\leq F_2(V),\qquad F_2(G)=F_2(V)\quad\Longleftrightarrow\quad G\cong V.
+\]
+This proves Conjecture 6, including for nonabelian groups.}
+
+\claim{\textbf{Theorem 2.} Put $A=C_{p^2}^3$ and $B=C_{p^3}\times C_p^3$. Both have order $p^6$. The type $(2,2,2)$ precedes $(3,1,1,1)$, yet
+\[
+ F_2(B)-F_2(A)=p^3(7p^4+21p^3+16p^2+9p+11)>0.
+\]
+Thus the proposed equivalence in the ordering question fails for every prime.}
+
+\sect{The smallest prime in this family}
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Group & Type with trailing zeros & Subgroups & Ordered factorizations\\
+\midrule
+$C_4^3$ & $(2,2,2,0,0,0)$ & 129 & 4,387\\
+$C_8\times C_2^3$ & $(3,1,1,1,0,0)$ & 169 & 7,371\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\foot{\textbf{Formal scope.} Lean verifies all of Theorem 1 and the order-64 counterexample in Theorem 2, which suffices to answer the ordering question. Pages 3 and 4 give supplementary mathematical arguments. Page 5 records provenance and reproducibility.}
+\newpage
+\head{02}{A comparison through the center}
+
+\textbf{Proof of Theorem 1.} Induct on $n$, starting with the trivial group. If $n>0$, choose a central subgroup $Z$ of order $p$, possible by the class equation and Cauchy's theorem. Write $q:G\to Q=G/Z$. By induction fix a size-preserving injection from $\Fc(Q)$ into $\Fc(E)$, where $E=\F^{n-1}$. We compare lifts through $q$ with lifts through $\pi:E\times\F\to E$.
+
+\sect{Which pairs of lifts work?}
+Fix $(U,W)\in\Fc(Q)$, with image $(U',W')$. Set $T=U\cap W$ and $T'=U'\cap W'$. Then $\card T=\card{T'}$ since $\card U\card W=\card Q\card T$ and the corresponding three orders agree.
+
+A subgroup above $U$ either contains $Z$ and equals $q^{-1}U$, or meets $Z$ trivially and is the image of a unique homomorphic section $s:U\to G$ of $q$. Its order is respectively $p\card U$ or $\card U$. The analogous alternatives hold above $W$.
+
+If one lift is a full preimage, the two lifts cover $G$. If both are section images, say $s(U)$ and $t(W)$, they cover precisely when $s|_T\ne t|_T$. Indeed, agreement forces their product to meet $Z$ only in $1$. In case of disagreement take $x\in T$ with $z=s(x)t(x)^{-1}\ne1$. This $z$ generates $Z$ and is central. Hence $s(x)$ and $t(x)$ commute and $z^j=s(x)^jt(x)^{-j}$. Given $g$ lifting $uw$, the element $s(u)^{-1}gt(w)^{-1}$ lies in $Z$, so these two powers can be absorbed into the two factors.
+
+\sect{Why the choices fit}
+Let $\Sec_q(U)$ denote the sections above $U$. At most $\card U/\card T$ of them extend any fixed section above $T$. Adjoin generators one at a time from $T$ to $U$. Each new generator multiplies the subgroup order by at least $p$ and has at most $p$ lifts. The images of the generators determine the section. Starting with the trivial subgroup gives $\card{\Sec_q(T)}\leq\card T$.
+
+For $\pi$, sections are graphs of linear functionals. There are exactly $\card{T'}$ sections on $T'$, and each extends to exactly $\card{U'}/\card{T'}$ on $U'$ by extending a basis. First inject the sections on $T$ into those on $T'$. Using this \emph{same} injection on both sides, inject the extensions on $U$ and on $W$ into the corresponding extensions on $U'$ and on $W'$. Distinct restrictions stay distinct. Send full preimages to full preimages. The lifting criterion gives the claimed injection, since different quotient pairs have different images.
+
+\sect{Equality forces splitting}
+Equality makes the resulting injection surjective. Every model pair downstairs lifts, so the downstairs injection is also surjective. By induction $Q$ is elementary abelian. Above the image of $(Q,Q)$ take the zero graph as first factor and the full preimage as second. Its antecedent has first factor of order $\card Q$ mapping onto $Q$. Thus $q$ splits. Centrality gives $G\cong Q\times Z$. The converse follows from invariance under isomorphism. \hfill$\square$
+
+\foot{The Lean proof uses this argument. The only use of centrality in the lifting criterion is to turn a nonidentity element of $Z$ in the product into all its powers inside that product.}
+\newpage
+\head{03}{A direct count at fixed factor orders}
+
+Here is a second proof of the bound. It gives a sharp count for each pair of orders, without choosing a central quotient. We write $\ga{n}{a}$ for the number of $a$-dimensional subspaces of $\F^n$, taking it to be zero outside $0\leq a\leq n$.
+
+For $0\leq a,b\leq n$ let $N_{a,b}(G)$ count those $(H,K)\in\Fc(G)$ with $\card H=p^a$ and $\card K=p^b$. If $r=a+b-n<0$ this number is zero. Otherwise the intersection $I=H\cap K$ has order $p^r$.
+
+\claim{\textbf{Sharp bound.} For $r\geq0$,
+\[
+   N_{a,b}(G)\ \leq\
+   \ga{n}{a}\ga{a}{r}p^{(a-r)(n-a)}
+   \ =\ N_{a,b}(\F^n).
+\]
+In particular, summing the right side gives the maximum of $F_2$ at order $p^n$.}
+
+\sect{Counting subgroups}
+A $p$-group of order $p^n$ has at most $\ga{n}{a}$ subgroups of order $p^a$. To see this, induct on $n$ with the trivial cases $a=0,n$ immediate. Fix a maximal subgroup $M$. Every proper subgroup of a finite $p$-group is strictly contained in its normalizer, so $M$ is normal of index $p$.
+
+Those subgroups contained in $M$ contribute at most $\ga{n-1}{a}$. For each remaining subgroup $H$, the intersection $J=H\cap M$ has order $p^{a-1}$. Fix $x\notin M$. Then $H\cap Mx$ is one right coset of $J$. This coset determines $H$ together with $J$, and there are at most $\card M/\card J=p^{n-a}$ choices. This gives the Gaussian recursion
+\[
+   \ga{n-1}{a}+p^{n-a}\ga{n-1}{a-1}=\ga{n}{a}.
+\]
+
+\sect{Counting the second factor}
+There are at most $\ga{n}{a}\ga{a}{r}$ choices of $H$ and $I$. Fix them. Take an index-$p$ chain $H=H_0< H_1<\cdots<H_{n-a}=G$, obtained by taking a saturated chain in the subgroup lattice. Choose $x_j\in H_j\setminus H_{j-1}$.
+
+Since $HK=G$, the intersection $K\cap Hx_j$ is nonempty and is a single right coset of $I$. There are at most $\card H/\card I=p^{a-r}$ choices at each step. These cosets determine $K$. Indeed, $H(K\cap H_j)=H_j$, so $\card{K\cap H_j}=p^{r+j}$. Adjoining any representative of the $j$th coset strictly enlarges $K\cap H_{j-1}$ within $K\cap H_j$, hence generates the latter.
+
+For vector spaces, choose $H$ and $I$ freely. In $V/I$, the subspace $K/I$ is any complement of $H/I$. Fixing one complement identifies the others with graphs of linear maps from a space of dimension $n-a$ to one of dimension $a-r$. This attains the bound. \hfill$\square$
+
+\foot{The central proof on page 2 also gives uniqueness directly. The argument on this page is a separate mathematical check and an explicit evaluation of the extremal coefficients.}
+\newpage
+\head{04}{A reversal for every prime}
+
+\textbf{Proof of Theorem 2.} For an abelian $p$-group $D$, let $L(D)$ be its number of subgroups. Two subgroups sum to $D$ exactly when their images span $D/pD$. Indeed, any proper sum lies in a maximal subgroup, which contains $pD$. For the inverse image $\widetilde S$ of a subspace $S\leq D/pD$, the number of pairs with both images in $S$ is $L(\widetilde S)^2$. Subspace M\"obius inversion gives
+\[
+  F_2(D)=\sum_{S\leq D/pD} m_{\operatorname{codim}S}\,L(\widetilde S)^2,
+  \qquad m_c=(-1)^c p^{\binom{c}{2}}.
+\]
+The weights follow by expanding $\prod_{i=0}^{d-1}(1-p^i t)$ at $t=1$ using the Gaussian binomial theorem.
+
+\sect{The two sums}
+Write $L[c_1,\ldots,c_k]$ in column notation, where $c_i$ counts cyclic factors of order at least $p^i$. Put $X_j=L[3,j]$, $Y_j=L[j+1,1]$, $Z_j=L[j+1,1,1]$ for $0\leq j\leq3$. Then
+\[
+\begin{aligned}
+ F_2(A)&=\sum_{j=0}^3\ga{3}{j}\,m_{3-j}X_j^2,\\
+ F_2(B)&=\sum_{j=0}^3\ga{3}{j}\bigl(m_{4-j}Y_j^2+p^{3-j}m_{3-j}Z_j^2\bigr).
+\end{aligned}
+\]
+For $A$, lifting a basis change modulo $p$ shows that a $j$-space gives $j$ cyclic factors of order $p^2$ and $3-j$ of order $p$. For $B$, let $W$ be the three-space from the short factors. First choose $S\cap W$ of dimension $j$. If $S\subseteq W$, the inverse image is $C_{p^2}\times C_p^j$. Otherwise normalize one additional vector to have first coordinate one. Its short coordinates are free modulo $S\cap W$, giving $p^{3-j}$ choices. Its lift generates a cyclic factor of order $p^3$, containing $pB$, disjoint from the short factors.
+
+\sect{Evaluating the terms}
+The classical subgroup count in column notation is
+\[
+ L[c_1,\ldots,c_k]=
+ \sum_{\substack{c_i\ge d_i\ge d_{i+1}\\ d_{k+1}=0}}
+ \ \prod_{i=1}^k p^{d_{i+1}(c_i-d_i)}\ga{c_i-d_{i+1}}{d_i-d_{i+1}} .
+\]
+One derivation counts injective maps of the type with columns $d_i$ and divides by its automorphisms. For a generator of order $p^i$ the top multiple has $p^{c_i}-p^u$ choices after $u$ longer or equal generators, with $p^{\sum_{h<i}c_h}$ lifts. Independence of these multiples detects injectivity on the elements killed by $p$, hence on the whole group. Dividing by the same product with $c=d$ gives the displayed summand.
+
+Substitution gives $F_2(A)=5p^8+8p^7+16p^6+15p^5+21p^4+16p^3+20p^2+11p+13$. Subtracting this from the second sum gives the positive difference on page 1. \hfill$\square$
+
+\foot{For $p=2$, the lists $(X_j)$, $(Y_j)$ and $(Z_j)$ are $(16,27,54,129)$, $(3,8,27,118)$ and $(4,11,38,169)$, respectively. The independent Lean calculation uses the actual subgroup lattices.}
+\newpage
+\head{05}{Checks and provenance}
+
+\sect{A coefficient in the rank-three example}
+Example (b) on p.~3 of \href{https://arxiv.org/pdf/1604.04973\#page=3}{arXiv:1604.04973} and in the \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%2081.pdf\#page=3}{author-hosted copy} has $7p^7$ in the count for $A$. The calculation above agrees with Corollary 4 of that paper and gives $8p^7$. The issue can be isolated without expanding the entire expression. In order of descending $j$, the four terms of the sum for $A$ are
+\[
+ X_3^2-(p^2+p+1)X_2^2+p(p^2+p+1)X_1^2-p^3X_0^2.
+\]
+Here $X_3=3p^4+4p^3+8p^2+5p+7$, $X_2=2p^3+6p^2+4p+6$, $X_1=4p^2+3p+5$ and $X_0=2p^2+2p+4$. The contributions at degree seven are $24-28+16-4=8$. At $p=2$ the two versions give $4{,}259$ and $4{,}387$ respectively. The direct count gives $4{,}387$.
+
+\sect{Verification}
+\textbf{M0003.} The Lean model uses ordered pairs satisfying $\forall g\in G,\ \exists h\in H,\ \exists k\in K,\ hk=g$. It compares them to the same pairs in a product of $n$ copies of the cyclic group of order $p$. The proof checks the injection, the numerical bound and the equality criterion.
+
+\textbf{M0004.} A certified enumeration identifies each subgroup with a set of elements. For each such set the computation records the proper subgroups containing it. Two subgroups of an abelian group sum to the whole group exactly when these two records are disjoint. Lean verifies this criterion and checks the table and counts. An independent calculation generates subgroups by adjoining cyclic subgroups and forms the sumsets explicitly.
+
+The two projects pin Lean 4.36.0 and Mathlib. They use the standard axioms of propositional extensionality, classical choice and quotient soundness. The comparison templates are separate from the solutions. The written extension to all primes in Theorem 2 uses the calculation on page 4.
+
+\sect{Sources and scope}
+\small
+[1] M. T\u{a}rn\u{a}uceanu, \href{https://arxiv.org/abs/1502.04778}{On the factorization numbers of some finite $p$-groups}, \emph{Ars Combinatoria} 128 (2016), 3--9. See Conjecture 6 and the subsequent ordering question.
+
+[2] M. T\u{a}rn\u{a}uceanu, \href{https://www.math.uaic.ro/~martar/pdf/teza\%20abilitare/teza\%20abilitare.pdf}{habilitation thesis} (2015), printed pp.~119 and 200. Types use nonincreasing exponents, padded with zeros on the right. See Problem 18.
+
+[3] M. Farrokhi D.\ G., \href{https://doi.org/10.22108/ijgt.2013.1599}{Factorization numbers of finite abelian groups}, \emph{Int. J. Group Theory} 2 (2013), 1--8. Theorem 2.5 already supplies a general recurrence. We claim no new general algorithm.
+
+[4] G. Birkhoff, \emph{Subgroups of abelian groups}, Proc. London Math. Soc. (2) 38 (1935), 385--401. See also the \href{https://github.com/BenjaminLiuPenrose/midaslab}{MidasLab repository} for the project sources and search records.
+
+\foot{Benjamin Liu directed the work. OpenAI Codex agents developed the proofs, formalizations, checks and manuscript. The review was by agents. Priority and human peer review are unconfirmed.}
+\end{document}

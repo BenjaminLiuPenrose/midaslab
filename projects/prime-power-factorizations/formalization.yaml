@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "The unique maximum of the factorization number of a finite p-group"
+  description: >-
+    For every finite group G of order p^n, the ordered pairs of subgroups H,K with
+    HK = G inject into the corresponding pairs in the elementary abelian group,
+    preserving both subgroup orders. This proves Tărnăuceanu's Conjecture 6.
+    Equality of the total counts characterizes the elementary abelian group.
+  authors: ["Benjamin Liu"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D40", "20D60"]
+sources:
+  - title: "The unique maximum of the factorization number of a finite p-group"
+    type: original-proof
+    relationship: other
+    note: >-
+      The central lifting argument, order-preserving comparison and equality criterion
+      were developed for this formalization and its accompanying note.
+      The note and proof are released together. No claim of priority is made.
+  - title: "On the factorization numbers of some finite p-groups"
+    authors: ["Marius Tărnăuceanu"]
+    type: paper
+    id: "https://arxiv.org/abs/1502.04778"
+    relationship: background
+    note: "Ars Combinatoria 128 (2016), pp. 3–9. Conjecture 6 on printed p. 6 asks for the upper bound. The author proves it for n at most three."
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: "All primes and all nonnegative n. The setwise product is used even when the factors do not commute."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        A team of agents searched for prior work, developed the mathematical
+        arguments, wrote the Lean sources, ran axiom checks and kernel replays,
+        and prepared the manuscript and documentation.
+  notes: "Benjamin Liu directed the work and authorized publication. The agents carried out the mathematics and formalization."
+review:
+  status: agent-reviewed
+  notes: "An independent agent audited the statements against the journal and recompiled the proofs. No human peer review is claimed."
+fidelity:
+  divergences: "The maximum is proved as asked. Uniqueness and the injection are additional results."
+alignment:
+  namespace: Factorizations
+  statements:
+    - source: "Conjecture 6"
+      lean: Factorizations.maximum
+      module: Solution
+      status: proved
+      note: "Upper bound at fixed prime-power order."
+    - source: "Accompanying note, Theorem 1"
+      lean: Factorizations.equality
+      module: Solution
+      status: proved
+      note: "Unique maximizer up to group isomorphism."
+    - source: "Accompanying note, Theorem 1"
+      lean: Factorizations.embedding
+      module: Solution
+      status: proved
+      note: "Injection preserving each factor order."
