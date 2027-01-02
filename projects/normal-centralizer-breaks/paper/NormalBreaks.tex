@@ -1,0 +1,157 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Breaking points among centralizers of normal subgroups},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Breaking points among centralizers of normal subgroups}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{Question and result}\label{question-and-result}
+
+In \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%2096.pdf\#page=2}{M. Tărnăuceanu, C. R. Math. 356 (2018), 843--845, p.~844}, the final problem asks which groups have a breaking point in
+\[
+ \mathcal C'=\{C_G(H):H\triangleleft G\}.
+\]
+Call a member comparable by inclusion with every member a cut, allowing the endpoints. A breaking point is a cut strictly between \(Z(G)\) and \(G\). The paper's obstruction concerns the larger lattice of all centralizers.
+
+\textbf{Theorem 1.} For any group form the table with row
+\[
+ N(x)=\{y:(gxg^{-1})y=y(gxg^{-1})\text{ for all }g\in G\}.
+\]
+Draw \(x\to y\) when some element of \(N(y)\) is absent from \(N(x)\). Mark \(x\) if all vertices reachable from it by finite paths, including \(x\), belong to \(N(x)\). The required groups are exactly those having a marked noncentral element. In fact the marked elements form a characteristic subgroup, the largest abelian cut. This uses only conjugation and multiplication in G.
+
+\textbf{Theorem 2.} For a finite group of order \(n\) put \(d_x=|N(x)|\), \(H_t=\{x:d_x\ge t\}\), \(f(t)=|H_t|\) and \(z=f(n)=|Z(G)|\). For each integer \(0\le t\le n\), put \(k=f(t)\). Retain \(t\) exactly when
+\[
+ z< k<n,\qquad f(k)=t,\qquad
+ \sum_{x:d_x\ge t}d_x=\sum_{y\in G}\min(k,d_y).
+\]
+Then the breaking points are precisely the sets \(H_t\) so obtained, with dual \(H_k\). Distinct retained thresholds give distinct subgroups since \(t=f(k)\). Thus the multiset of degrees alone determines existence, the number, sizes, inclusion order and duality of the breaking points. A histogram with suffix counts and sums and prefix sums implements all tests in linear time once the degrees are known.
+
+\subsection{Proof for arbitrary groups}\label{proof-for-arbitrary-groups}
+
+Write \(P(S)\) for the centralizer of the normal closure of S. Thus \(P(S)=\bigcap_{s\in S} N(s)\). The relation \(y\in N(x)\) is symmetric by conjugation, so \(S\subseteq P(T)\) iff \(T\subseteq P(S)\). In particular \(P^2\) is extensive, \(P^3=P\), and the sets fixed by \(P^2\) are exactly the images of P, namely the members of \(\mathcal C'\). Each is normal, so P on them is the ordinary centralizer. This order reversing involution interchanges the endpoints and preserves cuts. A member is a cut if it is comparable to each row, since all members are intersections of rows.
+
+Write \(R_x\) for the reachable set. Any cut A containing x contains \(R_x\). Indeed for \(u\in A\) we have \(P(A)\subseteq N(u)\). If \(u\to v\), comparison of \(N(v)\) with the cut \(P(A)\) forces \(P(A)\subseteq N(v)\), giving \(v\in A\). Induct on path length. Thus membership in any abelian cut implies marking.
+
+Conversely \(B=P(R_x)\) is a cut. For \(y\in R_x\), its row contains B. For \(y\notin R_x\), no vertex of \(R_x\) points to y, so its row is contained in B. If x is marked then \(x\in B\), and always \(x\in P(B)\). The smaller of the two comparable cuts B and \(P(B)\) contains x and is abelian, since it is contained in its centralizer.
+
+Let M be the set of marked elements. It is a union of a chain of abelian cuts and consequently \(M\subseteq P(M)\). Put \(D=P^2(M)\). Then \(D\subseteq P(M)=P(D)\). Any row containing M contains D by closedness. A row missing some marked element must be contained in an abelian cut containing that element, hence is contained in M. Therefore D is an abelian cut, so \(D\subseteq M\), proving equality. All automorphisms preserve the table and reachability. Thus M is characteristic. A breaking point and its dual are both internal, so their smaller member supplies a noncentral marked element. Conversely if M contains such an element it properly contains the center and cannot equal the nonabelian group G. This proves Theorem 1, including abelian and trivial groups.
+
+\subsection{Finite reconstruction}\label{finite-reconstruction}
+
+For any set S of size k, symmetry gives
+\[
+ \sum_{x\in S}d_x=\sum_y|S\cap N(y)|\le\sum_y\min(k,d_y).
+\]
+Equality means every row is comparable with S, by individual saturation. In this case \(P(S)=H_k\), since having size at least k forces the row to contain S, including ties. Moreover every row is comparable with \(P(S)\). Indeed a row indexed by S contains \(P(S)\). For \(y\notin S\), every \(x\in N(y)\) has y in its row, so that row contains S and \(x\in P(S)\).
+
+Apply this twice to a cut A of size k and its dual of size t. We obtain \(P(A)=H_k,\ A=H_t\), and all the required tests for an internal cut. Conversely the equality for \(S=H_t\) gives \(P(S)=H_k\), then \(P^2(S)=H_{f(k)}=S\). This makes S a member and hence a cut, strictly internal by the bounds. This proves Theorem 2. The scalar equality is a tight row-sum bound related to \href{https://doi.org/10.4153/CJM-1960-040-0}{Ryser's structure matrix}. Closedness accounts for the second threshold test.
+
+For example in \(S_3\) the degrees are 6,3,3,1,1,1. Threshold 3 gives k=3 and both sums 12. The recovered subgroup is \(A_3\), as expected from the source. For an abelian group z=n, so no threshold qualifies.
+
+\subsection{Relation to existing methods}\label{relation-to-existing-methods}
+
+\href{https://doi.org/10.1007/s00012-009-2141-1}{Deiters and Erné (2009), §4} analyze ordinal sums of contexts. In the symmetric table here, a cut and its polar give an all-one rectangle with opposite all-zero rectangle. The proof above derives the diagonal reachability test, constructs the maximal abelian cut even in infinite groups, and specifies exactly which tight thresholds are already closed. All proofs above are independent of external decomposition theorems. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/normal-centralizer-breaks/SOURCES.md}{status} for scope of the search. Priority is unconfirmed.
+
+In particular, \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0008414X00045132\#page=7}{Ryser (1958), Theorems 3.3--3.4} give a closely related finite result on invariant positions. In our finite table a mark corresponds to an invariant one at \((x,x)\) across binary matrices with the same margins. Indeed x belongs to both sides of the rectangle from the abelian cut and its dual. The zero slack forces that rectangle in every realization. Conversely Ryser's rectangle for such a position has all ones on \(I\times J\) with x in both sets and zeros on the opposite corner. Rows outside I are contained in J and rows in I contain J, so no path escapes I, which lies in \(N(x)\). See also \href{https://www.sciencedirect.com/science/article/pii/S0012365X25000524}{Barrus, Trenk and Whitman, Lemma 4.9} for the tight degree inequality in graph decomposition. The linear time observation assumes word operations on counts and sums through \(n^2\). These comparisons and implementation comments are outside the Lean theorems.
+
+\end{document}

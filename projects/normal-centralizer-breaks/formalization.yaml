@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "Breaking points among centralizers of normal subgroups"
+  description: >-
+    A breaking point among the centralizers of normal subgroups of G is one strictly
+    between the center and G that is comparable with every other such centralizer. For
+    an arbitrary group, one exists if and only if some noncentral element passes an
+    explicit test on directed paths in the table recording which elements commute with
+    all conjugates of a given element. For a finite group, the row sizes of this table
+    determine all breaking points through a numerical test. This gives a recognition
+    criterion for an open problem of Tărnăuceanu (2018).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E15", "20D30", "20E34"]
+sources:
+  - title: "Breaking points among centralizers of normal subgroups"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/normal-centralizer-breaks/paper/NormalBreaks.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/NormalBreaks.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Breaking points in centralizer lattices"
+    type: paper
+    authors: ["Marius Tărnăuceanu"]
+    id: "https://doi.org/10.1016/j.crma.2018.06.006"
+    relationship: background
+    note: >-
+      Poses the question. Final open problem, page 844,
+      https://www.numdam.org/item/CRMATH_2018__356_8_843_0.pdf#page=2. The row-sum
+      inequality goes back to Ryser (https://doi.org/10.4153/CJM-1960-040-0), and
+      Deiters and Erné (https://doi.org/10.1007/s00012-009-2141-1) treat related
+      lattice decompositions of contexts.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The answer is a recognition criterion on elements. It is not a list of isomorphism
+    types. The linear-time remark and the comparison with matrix theory are in the paper
+    only. Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The answer is a recognition criterion on elements. It is not a list of isomorphism
+    types. The linear-time remark and the comparison with matrix theory are in the paper
+    only.
+alignment:
+  namespace: NormalBreak
+  statements:
+    - source: "Accompanying manuscript"
+      lean: NormalBreak.classification
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu (2018), final open problem, for an arbitrary group. A breaking point exists exactly when some noncentral element passes the path test."
+    - source: "Accompanying manuscript"
+      lean: NormalBreak.reconstruction
+      module: Solution
+      status: proved
+      note: "For a finite group the breaking points are exactly the sets high G t at thresholds passing the numerical test."
+    - source: "Accompanying manuscript"
+      lean: NormalBreak.numerical
+      module: Solution
+      status: proved
+      note: "The values of d alone decide whether a finite group has a breaking point."
