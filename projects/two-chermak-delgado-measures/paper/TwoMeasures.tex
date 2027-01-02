@@ -1,0 +1,172 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Prime-power orders with exactly two Chermak--Delgado measures},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Prime-power orders with exactly two Chermak--Delgado measures}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{Question and result}\label{question-and-result}
+
+For a finite group \(G\) write
+\[
+ m_G(H)=|H|\,|C_G(H)|\qquad (H\le G).
+\]
+\href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%20103.pdf\#page=6}{Tărnăuceanu, Problem 1, p.~2050088-6} asks for the prime numbers \(p\) and positive integers \(n\) admitting a group of order \(p^n\) on which this function has exactly two distinct values. The cited paper already gives all odd \(n\) in Corollary 2.3(a) and Theorem 3.3. We include a direct construction for completeness.
+
+\textbf{Theorem.} For every prime \(p\) and every positive integer \(n\), such a group exists if and only if \(n\) is odd.
+
+\subsection{\texorpdfstring{Reduction to a group with one subgroup of order \(p\)}{Reduction to a group with one subgroup of order p}}\label{reduction-to-a-group-with-one-subgroup-of-order-p}
+
+Suppose \(G\) is an example. Write \(N=|G|\) and choose a central element \(z\) of order \(p\), using the nontrivial center of a nontrivial finite \(p\)-group and Cauchy's theorem. The trivial subgroup and \(\langle z\rangle\) already realize \(N\) and \(pN\). If \(z\notin B\) then adjoining \(z\) strictly raises the measure of \(B\), since its centralizer is unchanged. Thus \(m_G(B)=N\).
+
+Choose \(B\) maximal \textbf{among abelian subgroups missing \(z\)}. Put \(C=C_G(B)\), so \(B\le Z(C)\), and let \(\pi:C\to Q=C/B\) be the quotient map. We have
+\[
+ N=|B|^2|Q|.
+\]
+For \(x\in Q\) put \(D_x=\pi^{-1}(\langle x\rangle)\). This subgroup is abelian, since it is generated by a lift of \(x\) together with the central subgroup \(B\) of \(C\). If \(x\ne 1\), maximality forces \(z\in D_x\). In particular every nontrivial cyclic subgroup of \(Q\) contains \(P=\langle\pi(z)\rangle\), of order \(p\). Thus all elements killed by the \(p\)-th power belong to \(P\).
+
+Since \(C_G(D_x)\) is contained in \(C\) and maps into \(C_Q(x)\), the lower bound on the measure gives the first inequality below. The upper bound and commutativity of \(D_x\) give the second.
+\[
+ |Q|\le o(x)|C_Q(x)|,\qquad o(x)^2\le p|Q|. \tag{1}
+\]
+Here \(o(x)\) denotes element order.
+
+\subsection{The obstruction in the quotient}\label{the-obstruction-in-the-quotient}
+
+We prove directly that \(|Q|\) equals \(p\) or \(p^3\). There is also a shortcut using the classification of finite \(p\)-groups with a unique subgroup of order \(p\) as cyclic or generalized quaternion. The argument below avoids that classification.
+
+Suppose \(|Q|>p\). We first record a property of commuting elements. If \(y\) has order \(p^2\), \(t\) commutes with \(y\), and \(t^p\ne 1\), then \(y\in\langle t\rangle\). Indeed, replace \(t\) by a suitable power of order \(p^2\). Then \(y^p\) and \(t^p\) generate \(P\), so \(y^p=t^{pi}\) for some \(i\). Now \((yt^{-i})^p=1\) gives \(yt^{-i}\in P\le\langle t\rangle\). If instead \(t^p=1\), then \(t\in P\le\langle y\rangle\).
+
+In particular no \(y\) of order \(p^2\) is central in \(Q\). Otherwise each \(t\) and \(y\) belong to a common cyclic subgroup. Its full preimage in \(C\) is abelian, so every element of \(C\) centralizes \(D_y\). This gives \(m_G(D_y)=p^2N\), which is impossible.
+
+Take a central element of order \(p\) in \(Q/P\) and choose a lift \(y\) in \(Q\). Then \(y^p\in P\) but \(y\notin P\), so \(o(y)=p^2\). The map
+\[
+ d(t)=tyt^{-1}y^{-1}
+\]
+takes values in \(P\le Z(Q)\), hence is a homomorphism. Its kernel \(K=C_Q(y)\) is proper by the preceding paragraph and has index \(p\). Choose \(x\notin K\). Since \(x^p\in K\), if \(x^p\) had order greater than \(p\), the commuting property applied to \(x^p\) and \(y\) would give \(y\in\langle x^p\rangle\), a contradiction. Thus every element outside \(K\) has order \(p^2\), as \(P\le K\).
+
+If \(t\) centralizes \(x\) and lies in \(K\), either \(t\in P\) or \(y\in\langle t\rangle\). The latter is impossible because \(x\) would centralize \(y\). If \(t\) is outside \(K\) and centralizes \(x\), both have order \(p^2\), and again the commuting property gives \(t\in\langle x\rangle\). Thus \(C_Q(x)=\langle x\rangle\). By (1), \(|Q|\le p^4\), so \(o(t)^2\le p^5\) for all \(t\). As these orders are powers of \(p\), each is at most \(p^2\). Consequently \(K=\langle y\rangle\) by the commuting property. Its index gives \(|Q|=p^3\).
+
+We conclude that \(N\) is the product of a square and \(p\) or \(p^3\). Hence \(n\) is odd.
+
+\subsection{Realization of every odd exponent}\label{realization-of-every-odd-exponent}
+
+Write \(n=2d+1\) with \(d\ge0\), and put \(V=\mathbf F_p^d\times\mathbf F_p^d\). On \(V\times\mathbf F_p\) define
+\[
+ (a,b,s)(a',b',s')=(a+a',b+b',s+s'+a\cdot b').
+\]
+Bilinearity gives associativity, zero is the identity, and the inverse is \((-a,-b,-s+a\cdot b)\). This group has order \(p^{2d+1}\). Projection onto \(V\) has central kernel \(L\) of order \(p\). For any subgroup \(H\) its image \(W\) is a subspace since the base field is prime. Two elements commute exactly when their projections pair to zero under
+\[
+ ((a,b),(a',b'))\longmapsto a\cdot b'-a'\cdot b.
+\]
+Testing against the coordinate vectors gives nondegeneracy, including in characteristic two. Therefore \(C_G(H)\) is the preimage of \(W^\perp\), and \(|W||W^\perp|=|V|\). We obtain
+\[
+ m_G(H)=|H\cap L|\,|W|\,p\,|W^\perp|=|H\cap L|\,|G|.
+\]
+The two possibilities occur for the trivial subgroup and \(L\), also for \(d=0\). This proves the theorem.
+
+\subsection{Reference}\label{reference}
+
+M. Tărnăuceanu, \emph{Finite groups with a certain number of values of the Chermak--Delgado measure}, J. Algebra Appl. 19 (2020), 2050088, \href{https://doi.org/10.1142/S0219498820500887}{DOI}. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/two-chermak-delgado-measures/SOURCES.md}{the search record} for coverage limits. Priority is unconfirmed.
+
+\end{document}
