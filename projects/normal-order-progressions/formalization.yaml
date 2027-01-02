@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "Orders of proper normal subgroups in arithmetic progression"
+  description: >-
+    For a nontrivial finite group, the set of orders of proper normal subgroups is an
+    arithmetic progression if and only if any two distinct intermediate normal subgroups
+    are complementary direct factors and intermediate orders a < b satisfy b = 2a − 1.
+    In particular the progression has at most three terms. The trivial subgroup counts
+    as proper, and progressions with one or two terms are allowed. This answers an open
+    problem of Tărnăuceanu (2022).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D60", "20D30", "20E15"]
+sources:
+  - title: "Orders of proper normal subgroups in arithmetic progression"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/normal-order-progressions/paper/NormalProgressions.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/NormalProgressions.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Arithmetic progressions in finite groups"
+    type: paper
+    authors: ["Marius Tărnăuceanu"]
+    id: "https://doi.org/10.1142/S1793557122500966"
+    relationship: background
+    note: >-
+      Poses the question. Open problem on page 2250096-3. Author version
+      https://www.math.uaic.ro/~martar/pdf/articole/articol%20114.pdf#page=3. The
+      source treats the corresponding questions for all proper subgroups and all
+      proper abelian subgroups.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The Lean statement uses complements and the numerical relation. The reformulation by
+    chief length and products of simple groups is proved in the paper only. Whether two
+    simple groups have orders a and 2a-1 is not examined. The proof is short. Priority
+    remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The Lean statement uses complements and the numerical relation. The reformulation by
+    chief length and products of simple groups is proved in the paper only. Whether two
+    simple groups have orders a and 2a-1 is not examined. The proof is short.
+alignment:
+  namespace: NormalAP
+  statements:
+    - source: "Accompanying manuscript"
+      lean: NormalAP.classification
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu (2022), open problem. The orders of proper normal subgroups of a nontrivial finite group form an arithmetic progression exactly under the two stated conditions."
+    - source: "Accompanying manuscript"
+      lean: NormalAP.all_groups
+      module: Solution
+      status: proved
+      note: "The same classification without assuming that the group is nontrivial. The trivial group has no proper subgroup, and the empty set is not counted as a progression."
