@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Cyclic subgroup commutativity degrees of metacyclic groups"
+  description: >-
+    The cyclic subgroup commutativity degree of a finite group is the probability that
+    two uniformly chosen cyclic subgroups permute. For every finite metacyclic group,
+    with a cyclic normal subgroup of order m and cyclic quotient of order n, this degree
+    equals an explicit weighted double sum whose index set has m times the number of
+    divisors of n elements. Each term is tested using only products, powers and orders
+    of elements. Nonsplit extensions are included. This gives an evaluation for a
+    problem of Tărnăuceanu and Lazorec (2018).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D60", "20P05", "20F16"]
+sources:
+  - title: "Cyclic subgroup commutativity degrees of metacyclic groups"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/metacyclic-cyclic-commutativity/paper/MetacyclicDegrees.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/MetacyclicDegrees.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Cyclic subgroup commutativity degrees of finite groups"
+    type: paper
+    authors: ["Marius Tărnăuceanu", "Mihai-Silviu Lazorec"]
+    id: "https://doi.org/10.4171/RSMUP/139-9"
+    relationship: background
+    note: >-
+      Poses the question. Problem 5.1, page 239,
+      https://ems.press/content/serial-article-files/43970#page=15. Lazorec gives a
+      formula for ZM-groups (https://arxiv.org/pdf/1712.06692#page=7). Subgroup
+      descriptions by Yang
+      (https://link.springer.com/article/10.1007/s11401-020-0197-6) and Jimenez Ramos
+      (https://arxiv.org/pdf/2610.15777#page=9) would also allow direct enumeration.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The formula is a finite sum with an explicit test, not a closed product formula. The
+    count mtau(n), the coordinate arithmetic and the worked inversion example are
+    explained in the paper. The formal statement uses the group operations. Priority
+    remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The formula is a finite sum with an explicit test, not a closed product formula. The
+    count mtau(n), the coordinate arithmetic and the worked inversion example are
+    explained in the paper. The formal statement uses the group operations.
+alignment:
+  namespace: MetaCsd
+  statements:
+    - source: "Accompanying manuscript"
+      lean: MetaCsd.formula
+      module: Solution
+      status: proved
+      note: "The cyclic subgroup commutativity degree of a finite group mapping to a cyclic group with cyclic kernel, where c generates the target. The evaluation uses only rows and the power test."
+    - source: "Accompanying manuscript"
+      lean: MetaCsd.metacyclic
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu and Lazorec (2018), Problem 5.1, for an arbitrary finite metacyclic group. For every cyclic normal subgroup N with cyclic quotient, the degree equals the explicit sum for a generator of the quotient."

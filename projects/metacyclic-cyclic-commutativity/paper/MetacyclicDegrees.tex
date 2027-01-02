@@ -1,0 +1,198 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Cyclic subgroup commutativity degrees of metacyclic groups},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Cyclic subgroup commutativity degrees of metacyclic groups}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{The question}\label{the-question}
+
+Tărnăuceanu and Lazorec, \href{https://ems.press/content/serial-article-files/43970\#page=15}{Rend. Sem. Mat. Univ. Padova 139 (2018), Problem 5.1, p.239}, ask for an explicit evaluation on Zassenhaus metacyclic groups or, more generally, on arbitrary metacyclic groups. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/metacyclic-cyclic-commutativity/SOURCES.md}{the literature note} for related published and preprint formulas. We address the explicitly stated general case. For a finite group G let C(G) be the set of cyclic subgroups including the trivial subgroup. Then csd(G) is the number of ordered pairs A,B in C(G) satisfying AB=BA divided by \textbar C(G)\textbar². All products of subsets here are setwise products.
+
+\subsection{Evaluation}\label{evaluation}
+
+Take any cyclic normal subgroup N=⟨a⟩ of order m with cyclic quotient Q of order n.~Write f for the projection, choose a generator c of Q, and take any lift t of c.~No assumption on the order of t is needed. Use one row for each pair
+
+\begin{verbatim}
+r | n,   0 ≤ i < m.
+\end{verbatim}
+
+Associate to this row the element x = \(a^i\) \(t^{n/r}\) and weight
+
+\begin{verbatim}
+W(x) = φ(r)/φ(o(x)),
+\end{verbatim}
+
+where o is element order. For two rows (r,i) and (s,j) with respective elements x,y compute
+
+\begin{verbatim}
+d = gcd(r,s),    X = x^(r/d),    Y = y^(s/d),
+b = lcm(o(x^r), o(y^s)),        C = xy(yx)⁻¹,
+M = o((XY⁻¹)^b),                D(k) = (X^k Y^(−k))^b.
+\end{verbatim}
+
+Put E(x,y)=1 precisely when all these tests succeed, and put it equal to zero otherwise.
+
+\begin{itemize}
+\tightlist
+\item
+  \(C^{bM}\) = 1.
+\item
+  D(M) = 1.
+\item
+  D(M/p) ≠ 1 for each distinct prime divisor p of M.
+\end{itemize}
+
+\textbf{Theorem.} For every finite metacyclic G,
+
+\[\operatorname{csd}(G)=\frac{\sum_x W(x)\sum_y W(y)E(x,y)}{\left(\sum_x W(x)\right)^2}.\]
+
+The sums run over mτ(n) rows, where τ counts divisors. There is no search through subgroups or overgroups. The return test needs only 1+ω(M) evaluations of D, where ω counts distinct prime divisors.
+
+Here are integer evaluation details for the usual presentation. Write tat⁻¹=\(a^h\) and \(t^n\)=\(a^l\). Coordinates \(a^i\) \(t^u\) multiply by the rule
+
+\begin{verbatim}
+(i,u)(j,v) = (i + h^u j + l floor((u+v)/n) mod m,  u+v mod n)
+\end{verbatim}
+
+for normalized exponents. Reduce the row with r=1 using \(t^n\)=\(a^l\). An element \(a^i\) \(t^u\) with quotient order R=n/gcd(n,u) has R-th power in N, with first coordinate
+
+\[z\equiv i\sum_{k=0}^{R-1}h^{ku}+l\,uR/n\pmod m.\]
+
+Its order is Rm/gcd(m,z). Thus ordinary power arithmetic suffices throughout. These coordinate identities follow by moving the normal factor past the lift and collecting \(t^n\). The formal theorem uses the operations of the group and the coordinate bijection for each row. The displayed arithmetic implementation is explanatory.
+
+\subsection{Proof of the pair test}\label{proof-of-the-pair-test}
+
+The quotient images of X and Y coincide with \(c^{n/d}\). This element generates the intersection of the two projected cyclic subgroups. More generally the argument works for any X in A=⟨x⟩ and Y in B=⟨y⟩ with a common image generating that intersection. Denote the order of the image by d.
+
+Every subgroup of N is normal in G by uniqueness at its order. In particular ⟨C⟩ is normal. The equality AB=BA holds exactly when ⟨C⟩ is contained in AB. Necessity follows since AB is then a subgroup containing x and y. Conversely in the quotient by ⟨C⟩, x and y commute. For v in B, u in A this gives u⁻¹vu v⁻¹ in ⟨C⟩, whence vu belongs to u(AB)v ⊆ AB. Inversion gives the reverse inclusion.
+
+The subgroups A∩N and B∩N are generated by \(x^r\) and \(y^s\) respectively. Their product K in cyclic N has order b and is exactly the kernel of raising to the b-th power on N. Indeed they both lie in this kernel and their orders force its size. Here b divides m.
+
+For z in N we claim
+
+\begin{verbatim}
+z ∈ AB   iff   z^b ∈ {D(i) | 0 ≤ i < d}.
+\end{verbatim}
+
+If z=uv with u in A and v in B, then f(u)=f(v)⁻¹ is in the projected intersection, so equals f(X)\^{}i for one of these i. The two correcting factors \(uX^{-i}\) and \(Y^i\) v are in A∩N and B∩N. All three factors of z=(\(uX^{-i}\))(\(X^i\) \(Y^{-i}\))(\(Y^i\) v) are in N, proving the forward direction. Conversely equality of b-th powers gives z in K \(X^i\) \(Y^{-i}\). Since B∩N is normal, this lies in AB.
+
+Set w=D(1). All D(i) lie in ⟨w⟩, by the identity
+
+\begin{verbatim}
+D(i+j) = (X^i D(j) X^(−i)) D(i)
+\end{verbatim}
+
+and normality of ⟨w⟩. This identity follows by multiplying inside N before taking b-th powers. If AB is a subgroup, it contains all powers of XY⁻¹ and of C. The preceding claim forces the set of D(i) for i\textless d to contain all powers of w and also \(C^b\). Conversely if the set has size M, then it equals ⟨w⟩. If also \(C^{bM}\)=1, then \(C^b\) belongs to this unique order-M subgroup of N. Thus all powers of C belong to AB by the claim, proving permutability.
+
+It remains to evaluate that size. We have D(d)=1 since \(X^d\) and \(Y^d\) lie in the two kernels. The identity shows D(i+j)=D(i) exactly when D(j)=1. For the least positive such return T, reduction of indices modulo T therefore gives T distinct terms before the first repetition, and the returns occur exactly at multiples of T. In particular T divides d and the required size is T. The equality T=M holds precisely when T divides M and divides none of the M/p for prime p dividing M. Indeed if T is a proper divisor take any prime divisor of M/T. This proves the three tests including M=1.
+
+\subsection{Removing repeated generators}\label{removing-repeated-generators}
+
+Each cyclic subgroup H has φ(\textbar H\textbar) generators. Thus summing any function of H over all elements x generating H with weight 1/φ(o(x)) gives its value once.
+
+For precision, fix two quotient elements q,q' of order r. There is an exponent i prime to r with \(q^i\)=q' since the quotient is cyclic. Choose an exponent k congruent to i modulo r and prime to \textbar G\textbar·\textbar Q\textbar. Such a k exists by taking it congruent to 1 modulo every prime of that product absent from r, using the Chinese remainder theorem. Then x ↦ \(x^k\) permutes G and preserves every generated subgroup, since a power with inverse exponent modulo \textbar G\textbar{} inverts this map. It sends the fibre over q bijectively onto the fibre over q', since powering by k also permutes Q. Hence the weighted sums on all φ(r) fibres are identical. We may use the single fibre over \(c^{n/r}\) with the weight multiplied by φ(r). Its elements are exactly the m rows displayed for r. Applied first to the constant one, and then in each variable to the permutability indicator just proved, this gives the denominator and numerator of the theorem. ∎
+
+\href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/metacyclic-cyclic-commutativity/README.md}{Lean guide} and \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/metacyclic-cyclic-commutativity/checks/review.md}{review} accompany this proof. The general formula does not assume the validity of any previous computational formula for ZM-groups. Priority is unconfirmed.
+
+\end{document}

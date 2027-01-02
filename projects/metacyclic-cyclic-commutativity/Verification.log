@@ -1,0 +1,24 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@MetaCsd.formula : ∀ {G : Type u_1} [inst : Group G] [Finite G] {Q : Type u_2} [inst_2 : Group Q] [inst_3 : Finite Q]
+  (f : G →* Q) {c : Q} [inst_4 : Fintype G] [IsCyclic ↥f.ker] [IsCyclic Q],
+  orderOf c = Nat.card Q → MetaCsd.csd G = MetaCsd.value f c
+'MetaCsd.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MetaCsd.metacyclic : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Finite G] [inst_2 : Fintype G] (N : Subgroup G)
+  [inst_3 : N.Normal] [IsCyclic ↥N] [IsCyclic (G ⧸ N)],
+  ∃ g, orderOf g = Nat.card (G ⧸ N) ∧ MetaCsd.csd G = MetaCsd.value (QuotientGroup.mk' N) g
+'MetaCsd.metacyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MetacyclicProof.Alignment
+replaying MetacyclicProof.Coordinates
+replaying MetacyclicProof.CyclicKer
+replaying MetacyclicProof.Fibre
+replaying MetacyclicProof.Lifts
+replaying MetacyclicProof.Permute
+replaying MetacyclicProof.Powers
+replaying MetacyclicProof.Return
+replaying MetacyclicProof.Rows
+replaying MetacyclicProof.Test
+replaying MetacyclicProof.Uniform
+replaying MetacyclicProof.Weight
+replaying Solution
+Passed 2 axiom checks and 13 kernel replays.
