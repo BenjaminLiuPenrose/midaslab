@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@LCMBound.characterization : ∀ {p : ℕ} [Fact (Nat.Prime p)] {G : Type} [inst : Group G] [Finite G],
+  IsPGroup p G → (LCMBound.Minimal G ↔ ∃ k, 0 < k ∧ LCMBound.Pattern p G k)
+'LCMBound.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LCMBound.unique_height : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {G : Type} [inst : Group G] [Finite G],
+  IsPGroup p G → ∀ {k l : ℕ}, LCMBound.Pattern p G k → LCMBound.Pattern p G l → k = l
+'LCMBound.unique_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MinimalProof.Converse
+replaying MinimalProof.Core
+replaying MinimalProof.Elements
+replaying MinimalProof.Forward
+replaying MinimalProof.Height
+replaying MinimalProof.Levels
+replaying MinimalProof.Pairs
+replaying MinimalProof.Roots
+replaying Solution
+Passed 2 axiom checks and 9 kernel replays.

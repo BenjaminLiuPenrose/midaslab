@@ -1,0 +1,158 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The structure of minimal non-LCM p-groups},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The structure of minimal non-LCM p-groups}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{Question}\label{question}
+
+Lazorec {[}1, Question 2.5{]} asks for the structure of a minimal non-LCM \(p\)-group. As in the proof of {[}1, Theorem 2.4{]}, minimality means that every proper \textbf{subgroup} is LCM. The version with all proper sections LCM has stronger hypotheses {[}2, Lemma 2.8 and Theorem 2.9{]}. For instance the generalized quaternion group of order 16 has a non-LCM dihedral quotient and is subgroup-minimal {[}1, p.5{]}.
+
+Write \(o(g)\) for element order. Call \(x\) good if \(o(x^i y)\) divides \(\operatorname{lcm}(o(x^i),o(y))\) for all nonnegative integers \(i\) and all \(y\). The LCM condition says that every element is good. Equivalently each set \(R_d=\{g:g^d=1\}\) is a subgroup. Indeed the divisibility gives closure under products, and conversely one takes \(d\) equal to the specified least common multiple. In a finite \(p\)-group it suffices to use \(d\) a power of \(p\) {[}1, Theorem 2.6{]}.
+
+\subsection{The characterization}\label{the-characterization}
+
+Let \(G\) be a finite \(p\)-group and \(F=\Phi(G)\) its Frattini subgroup. Then \(G\) is minimal non-LCM if and only if the following conditions hold for some \(d=p^k\), \(k\ge1\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(G/F\) is elementary abelian of order \(p^2\). The group \(F\) is LCM and has exponent \(d\).
+\item
+  Each line in \(G/F\) has a single order attached to it. More precisely, all elements over its nonzero points have the same order, either \(d\) or \(pd\).
+\item
+  At least two lines have order \(d\), and at least one has order \(pd\).
+\end{enumerate}
+
+The good elements in this case are exactly the union of \(F\) and the elements of order \(pd\). Thus the structure is determined for recognition purposes by one smaller LCM-group and the order pattern on the Frattini quotient. In particular one need not check the LCM property on all the maximal subgroups. This gives an intrinsic characterization, with no uniqueness assertion about extensions having the same data.
+
+\subsection{Proof of necessity}\label{proof-of-necessity}
+
+Take a failure \(x^d=y^d=1\), \((xy)^d\ne1\) with \(d=p^k\). Necessarily \(k\ge1\), and \(x,y\) generate \(G\) by minimality. A cyclic group is LCM. Hence the elementary abelian Frattini quotient has dimension two by the basis theorem. Its lines correspond to the maximal subgroups. Every element outside \(F\) lies in a unique maximal subgroup, and elements from two different lines generate \(G\). These basic facts also follow by elementary index calculations, as in the formal proof {[}Pairs and Core{]}.
+
+Here is the key power argument. Suppose \(z,w\) generate \(G\), and \(M\) is a maximal subgroup containing \(z\). It is normal of index \(p\) and excludes \(w\). If \(z^m=1\) and \(w^{pm}=1\), then every element of \(M\) has \(m\)-th power 1. In fact \(K=M\cap R_m\) is a subgroup by minimality and is normal in \(G\) by conjugation invariance. It contains \(z\), so \(G=K\langle w\rangle\). Writing an element of \(M\) as \(a w^j\) with \(a\in K\), we have \(w^j\in M\), so \(p\mid j\) by passing to \(G/M\). Thus \(w^j\in K\) and \(M=K\).
+
+Apply the argument with \(m=d\) to \(x,y\) in both orders. Their two maximal subgroups have exponent dividing \(d\). Thus \(F\) has exponent dividing \(d\), and every element of \(G\) has \(pd\)-th power 1 since its \(p\)-th power belongs to \(F\). In particular \(xy\) has order \(pd\) and \((xy)^p\in F\) has order \(d\). The group \(F\) is LCM by minimality.
+
+Given any \(z\notin F\), at least one of \(x,y\) generates \(G\) together with \(z\). Use it as \(w\). If \(o(z)<d\), the power argument with \(m=d/p\) makes the entire maximal subgroup containing \(z\) have exponent dividing \(d/p\). Since every \(p\)-th power lies in that subgroup, this would give \((xy)^d=1\). Thus \(z\) has order \(d\) or \(pd\). If its order is \(d\), applying the argument with \(m=d\) shows that the entire line has order \(d\). This proves the line condition and all required multiplicities.
+
+\subsection{Converse and good elements}\label{converse-and-good-elements}
+
+Under the three conditions let \(M\) be a maximal subgroup and \(r\) the order on its line. Then \(R_m\cap M=M\) if \(r\mid m\). Otherwise \(R_m\cap M=R_m\cap F\), a subgroup since \(F\) is LCM. This proves that every maximal subgroup and therefore every proper subgroup is LCM. But \(R_d\) contains two distinct maximal subgroups and misses the elements over a high line. It cannot be a subgroup.
+
+For \(z\in F\) and any \(y\), both lie in a common maximal subgroup, so \(z\) is good. For \(z\) of order \(pd\) every power either retains this order or belongs to \(F\). In the first case divisibility is automatic by the exponent bound, in the second it follows from goodness in \(F\) just proved. Finally if \(z\notin F\) has order \(d\), take another low maximal subgroup \(N\). Since \(G=\langle z\rangle N\), an element of order \(pd\) can be written \(z^i v\) with \(i\ge0\) and \(v\in N\). It violates goodness of \(z\). ∎
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  M.-S. Lazorec, \href{https://doi.org/10.1080/00927872.2026.2747763}{On some problems regarding LCM-groups}, Communications in Algebra (2026). Numbering follows the \href{https://arxiv.org/pdf/2602.06228v2\#page=4}{author version, pp.4--5}.
+\item
+  \href{https://arxiv.org/pdf/2212.03104v3\#page=6}{Amiri, Kashuba and Lima, On the structure of LC-nilpotent groups, pp.6--7}, quoting \href{https://doi.org/10.1016/0021-8693\%2876\%2990030-2}{Mann, Theorem 6}.
+\end{enumerate}
+
+\end{document}

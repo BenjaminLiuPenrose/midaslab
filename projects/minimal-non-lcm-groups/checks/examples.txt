@@ -1,0 +1,16 @@
+2027-01-01T22:00:37+00:00 67-minimal python examples.py exit 0
+p 2 k 1 low 2 patterns 3 group size, good count [(8, 4)]
+p 2 k 2 low 2 patterns 3 group size, good count [(64, 32)]
+p 2 k 3 low 2 patterns 3 group size, good count [(512, 256)]
+p 3 k 1 low 2 patterns 6 group size, good count [(81, 45)]
+p 3 k 1 low 3 patterns 4 group size, good count [(81, 27)]
+p 3 k 2 low 2 patterns 6 word tests pass
+p 3 k 2 low 3 patterns 4 word tests pass
+p 5 k 1 low 2 patterns 15 word tests pass
+p 5 k 1 low 3 patterns 20 word tests pass
+p 5 k 1 low 4 patterns 15 word tests pass
+p 5 k 1 low 5 patterns 6 word tests pass
+p 5 k 2 low 2 patterns 15 word tests pass
+p 5 k 2 low 3 patterns 20 word tests pass
+p 5 k 2 low 4 patterns 15 word tests pass
+p 5 k 2 low 5 patterns 6 word tests pass
