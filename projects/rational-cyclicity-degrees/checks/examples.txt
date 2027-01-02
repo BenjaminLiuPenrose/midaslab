@@ -1,0 +1,7 @@
+2027-01-01T16:39:52+00:00 24-cycdeg python examples.py exit 0
+m p a action 121 2 1 -1 order 242 cyclic 124 total 136
+m p a action 7 3 1 2 order 21 cyclic 9 total 10
+Product degree by coprime multiplicativity 279/340
+m p a action 15 2 3 -1 order 120 cyclic 27 total 36
+m p a action 7 3 3 2 order 189 cyclic 13 total 14
+

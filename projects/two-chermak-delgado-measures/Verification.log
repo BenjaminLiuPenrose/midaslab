@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+CD.orders : ∀ (p n : ℕ), Nat.Prime p → 0 < n → ((∃ G x, ∃ (_ : Finite G), Nat.card G = p ^ n ∧ CD.Two G) ↔ Odd n)
+'CD.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MeasureProof.Examples
+replaying MeasureProof.Heisenberg
+replaying MeasureProof.Layer
+replaying MeasureProof.Lift
+replaying MeasureProof.Measure
+replaying MeasureProof.Necessity
+replaying MeasureProof.Obstruction
+replaying MeasureProof.Reduction
+replaying MeasureProof.Roots
+replaying Solution
+Passed 1 axiom checks and 10 kernel replays.

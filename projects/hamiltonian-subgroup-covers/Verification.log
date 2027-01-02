@@ -1,0 +1,43 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@SubCovers.original : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Finite G],
+  (∀ (U : Subgroup G), U.Normal) →
+    ∀ (r : ℕ), SubCovers.answer G r = SubCovers.evaluation SubCovers.rep G (SubCovers.pool G True).card True r
+'SubCovers.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SubCovers.power_formula : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Finite G] (hn : ∀ (U : Subgroup G), U.Normal)
+  (r : ℕ),
+  SubCovers.answer G r =
+    ∑ j ∈ Finset.range (r + 1),
+      SubCovers.answer (G ⧸ SubCovers.forced G r) j *
+        ((SubCovers.pool G True).card - (SubCovers.pool (G ⧸ SubCovers.forced G r) True).card).choose (r - j)
+'SubCovers.power_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SubCovers.compressed : ∀ {G : Type u_2} [inst : Group G] [inst_1 : Finite G] {K Q : Type u_1} [inst_2 : Group K]
+  [inst_3 : Group Q] [inst_4 : Finite K] [inst_5 : Finite Q],
+  (∀ (U : Subgroup G), U.Normal) →
+    (∀ (U : Subgroup Q), U.Normal) →
+      ∀ (f : G →* Q),
+        Function.Surjective ⇑f →
+          ∀ (r : ℕ),
+            f.ker ≤ SubCovers.forced G r →
+              ∀ {ds : List ℕ},
+                SubCovers.Factors K Q ds →
+                  SubCovers.answer G r =
+                    ∑ j ∈ Finset.range (r + 1),
+                      SubCovers.compute K ds (Nat.card Q) (SubCovers.pool Q True).card True j *
+                        ((SubCovers.pool G True).card - (SubCovers.pool Q True).card).choose (r - j)
+'SubCovers.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverProof.Cap
+replaying CoverProof.Catalog
+replaying CoverProof.Digits
+replaying CoverProof.Epis
+replaying CoverProof.Extend
+replaying CoverProof.Factors
+replaying CoverProof.Profile
+replaying CoverProof.Pull
+replaying CoverProof.Quotients
+replaying CoverProof.Reduce
+replaying CoverProof.Slice
+replaying CoverProof.Split
+replaying CoverProof.Table
+replaying Solution
+Passed 3 axiom checks and 14 kernel replays.

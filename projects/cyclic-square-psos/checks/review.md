@@ -1,0 +1,7 @@
+Internal review notes written by the research agents, kept as recorded. They are not external peer review.
+
+# Independent scrutiny, 1 January 2027 UTC
+
+A separate reviewer read papers/94.txt pp.17–19, the literature note, manuscript and all twelve Lean modules through Solution.lean. The reviewer found no substantive gap in the proof and accepted the exhaustive recursive parametrization as answering §3. In particular the reviewer checked that PSOS quantifies over all actual subgroups of each occurring order, original uses the additive law of ZMod n written multiplicatively with only n positive, and membership with positive gives disjoint finite sets at the exact valuation. The review covered the count, prime restrictions, generation, termination, extra divisibility corollary, small values and certified gap. It recommended clarifying the starting row of the numerical induction. The paper now specifies i=4.
+
+The arithmetic membership criterion is immediate from known results. The construction at fixed valuation without any input size limit goes beyond it. The reviewer explicitly flagged that finiteness and whether anything exceeds 840 remain unsettled. Python has extra pruning outside Lean. The reviewer judged it sound. This was a source review without an independent build, replay or literature search by that reviewer. A separate literature agent supplied prior-art evidence summarized in [literature.md](../SOURCES.md). No priority conclusion.

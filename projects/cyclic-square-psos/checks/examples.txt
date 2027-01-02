@@ -1,0 +1,6 @@
+2027-01-01T19:50:51+00:00 48-square python generate.py exit 0
+0 [1]
+1 [6]
+2 []
+3 [840]
+block(2,256) > 10^6000 True

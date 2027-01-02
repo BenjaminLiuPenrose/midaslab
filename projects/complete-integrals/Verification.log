@@ -1,0 +1,24 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+IntegralTest.sym_complete : IntegralTest.CompleteIntegral (↥IntegralTest.Alt4) IntegralTest.Sym4
+'IntegralTest.sym_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IntegralTest.lower_bound : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [Finite G] [inst_2 : Group H] [Finite H],
+  ¬IsMulCommutative G → IntegralTest.CompleteIntegral G H → 12 ≤ Nat.card G
+'IntegralTest.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntegralTest.smallest : Nat.card ↥IntegralTest.Alt4 = 12 ∧
+  ¬IsMulCommutative ↥IntegralTest.Alt4 ∧
+    Finite IntegralTest.Sym4 ∧
+      IntegralTest.CompleteIntegral (↥IntegralTest.Alt4) IntegralTest.Sym4 ∧
+        ∀ (G : Type u_1) (H : Type u_2) [inst : Group G] [Finite G] [inst_2 : Group H] [Finite H],
+          ¬IsMulCommutative G → IntegralTest.CompleteIntegral G H → Nat.card ↥IntegralTest.Alt4 ≤ Nat.card G
+'IntegralTest.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IntegralTest.equality_case : ∀ {G : Type u_1} {H : Type u_2} [inst : Group G] [Finite G] [inst_2 : Group H] [Finite H],
+  ¬IsMulCommutative G → IntegralTest.CompleteIntegral G H → Nat.card G = 12 → Nonempty (G ≃* ↥IntegralTest.Alt4)
+'IntegralTest.equality_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying IntegralProof.Four
+replaying IntegralProof.Normal
+replaying IntegralProof.Pairs
+replaying IntegralProof.Small
+replaying IntegralProof.Tie
+replaying Solution
+Passed 4 axiom checks and 6 kernel replays.

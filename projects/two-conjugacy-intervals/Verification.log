@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@TwoIntervals.classification : ∀ {G : Type u_1} [inst : Group G] [Finite G],
+  TwoIntervals.InClass G ↔
+    ∃ p M,
+      Nat.Prime p ∧
+        M ≠ ⊥ ∧
+          IsCoatom M ∧
+            (∃ a, M.index = p ^ a) ∧ ∀ (S : Sylow p G), ∃ N ≤ ↑S, N ≠ ⊤ ∧ Nat.card ↥N = p ∧ TwoIntervals.Passes S M N
+'TwoIntervals.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoIntervals.maximal_avoiding : ∀ {G : Type u_1} [inst : Group G] [Finite G] {p : ℕ} {N : Subgroup G}
+  [Fact (Nat.Prime p)] (S : Sylow p G),
+  IsPGroup p ↥N →
+    ∀ (X : Subgroup G), Maximal (fun Y => ¬TwoIntervals.Below N Y) X ↔ Maximal (TwoIntervals.Produced S N) X
+'TwoIntervals.maximal_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying IntervalProof.CosetTest
+replaying IntervalProof.Endpoints
+replaying IntervalProof.Frontier
+replaying Solution
+Passed 2 axiom checks and 4 kernel replays.

@@ -1,0 +1,90 @@
+version: "v0.4"
+project:
+  name: "The structure of minimal non-LCM p-groups"
+  description: >-
+    A finite group is an LCM-group if the order of x^k y divides the least common
+    multiple of the orders of x^k and y for all x, y and k. A finite p-group is minimal
+    non-LCM, meaning that it is not LCM but all its proper subgroups are, if and only if
+    it has the following structure for some positive k. Its Frattini quotient has order
+    p^2, its Frattini subgroup is an LCM-group of exponent p^k, and each maximal
+    subgroup has a single element order outside the Frattini subgroup, equal to p^k or
+    p^(k+1), with at least two maximal subgroups of the lower order and at least one of
+    the higher. The integer k is unique. This answers a question of Lazorec (2026).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D15", "20D25", "20D60"]
+sources:
+  - title: "The structure of minimal non-LCM p-groups"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/minimal-non-lcm-groups/paper/MinimalNonLCM.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/MinimalNonLCM.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "On some problems regarding LCM-groups"
+    type: paper
+    authors: ["Mihai-Silviu Lazorec"]
+    id: "https://doi.org/10.1080/00927872.2026.2747763"
+    relationship: background
+    note: >-
+      Poses the question. Question 2.5, page 4 of
+      https://arxiv.org/pdf/2602.06228v2#page=4. The version with all proper sections
+      LCM was treated by Mann (https://doi.org/10.1016/0021-8693%2876%2990030-2) and
+      Amiri, Kashuba and Lima (https://arxiv.org/pdf/2212.03104v3#page=6). Part of
+      necessity also follows from Flake and Thevis
+      (https://publications.rwth-aachen.de/record/918248/files/918248.pdf#page=11).
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    This is an intrinsic structure theorem, not a classification up to isomorphism.
+    Minimality concerns proper subgroups, as in the source, not proper sections. The
+    Lean pattern bounds the exponent of the Frattini subgroup by p^k, and the exact
+    value is proved in the library. Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    This is an intrinsic structure theorem, not a classification up to isomorphism.
+    Minimality concerns proper subgroups, as in the source, not proper sections. The
+    Lean pattern bounds the exponent of the Frattini subgroup by p^k, and the exact
+    value is proved in the library.
+alignment:
+  namespace: LCMBound
+  statements:
+    - source: "Accompanying manuscript"
+      lean: LCMBound.characterization
+      module: Solution
+      status: proved
+      note: "Lazorec (2026), Question 2.5. A finite p-group is a minimal non-LCM-group, with minimality among proper subgroups, exactly when it has the stated order pattern for some positive k."
+    - source: "Accompanying manuscript"
+      lean: LCMBound.unique_height
+      module: Solution
+      status: proved
+      note: "The integer k in the pattern is determined by the group."

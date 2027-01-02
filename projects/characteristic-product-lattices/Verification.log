@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@CharProd.isomorphism : ∀ {H : Type u_1} {K : Type u_2} [inst : Group H] [inst_1 : Group K] [Finite H] [Finite K],
+  Nonempty (CharProd.Ch (H × K) ≃o CharProd.Ch H × CharProd.Ch K) ↔ CharProd.NoMix H K ∧ CharProd.NoCommon H K
+'CharProd.isomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CharProd.factor_test : ∀ {H : Type u_1} {K : Type u_2} [inst : Group H] [inst_1 : Group K] [Finite H] [Finite K],
+  CharProd.DisjointFactors H K → (CharProd.Diagonal H K ↔ CharProd.Silent H K ∧ CharProd.Silent K H)
+'CharProd.factor_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CharProd.product_lattice : ∀ {H : Type u_1} {K : Type u_2} [inst : Group H] [inst_1 : Group K] [Finite H] [Finite K],
+  CharProd.DisjointFactors H K →
+    (Nonempty (CharProd.Ch (H × K) ≃o CharProd.Ch H × CharProd.Ch K) ↔
+      (CharProd.Silent H K ∧ CharProd.Silent K H) ∧ CharProd.NoCommon H K)
+'CharProd.product_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ProductProof.Abstract
+replaying ProductProof.Blocks
+replaying ProductProof.Factors
+replaying ProductProof.Fixed
+replaying ProductProof.Glue
+replaying ProductProof.Pairs
+replaying ProductProof.Shear
+replaying Solution
+Passed 3 axiom checks and 8 kernel replays.

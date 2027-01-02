@@ -17,6 +17,19 @@ on:
           - M0010
           - M0011
           - M0012
+          - M0013
+          - M0014
+          - M0015
+          - M0016
+          - M0017
+          - M0018
+          - M0019
+          - M0020
+          - M0021
+          - M0022
+          - M0023
+          - M0024
+          - M0025
 permissions:
   contents: read
 
@@ -131,3 +144,146 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"projects/two-degree-obstructions","comparator_config_path":"projects/two-degree-obstructions/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0013:
+    if: inputs.project == 'M0013'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0013
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/complete-integrals","comparator_config_path":"projects/complete-integrals/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0014:
+    if: inputs.project == 'M0014'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0014
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/rational-cyclicity-degrees","comparator_config_path":"projects/rational-cyclicity-degrees/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0015:
+    if: inputs.project == 'M0015'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0015
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/two-chermak-delgado-measures","comparator_config_path":"projects/two-chermak-delgado-measures/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0016:
+    if: inputs.project == 'M0016'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0016
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/characteristic-product-lattices","comparator_config_path":"projects/characteristic-product-lattices/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0017:
+    if: inputs.project == 'M0017'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0017
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/normal-order-progressions","comparator_config_path":"projects/normal-order-progressions/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0018:
+    if: inputs.project == 'M0018'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0018
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/normal-centralizer-breaks","comparator_config_path":"projects/normal-centralizer-breaks/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0019:
+    if: inputs.project == 'M0019'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0019
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/exponent-class-posets","comparator_config_path":"projects/exponent-class-posets/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0020:
+    if: inputs.project == 'M0020'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0020
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/two-conjugacy-intervals","comparator_config_path":"projects/two-conjugacy-intervals/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0021:
+    if: inputs.project == 'M0021'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0021
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/cyclic-square-psos","comparator_config_path":"projects/cyclic-square-psos/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0022:
+    if: inputs.project == 'M0022'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0022
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/metacyclic-cyclic-commutativity","comparator_config_path":"projects/metacyclic-cyclic-commutativity/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0023:
+    if: inputs.project == 'M0023'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0023
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/hamiltonian-subgroup-covers","comparator_config_path":"projects/hamiltonian-subgroup-covers/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0024:
+    if: inputs.project == 'M0024'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0024
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/cyclic-order-density","comparator_config_path":"projects/cyclic-order-density/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  check-M0025:
+    if: inputs.project == 'M0025'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: midaslab0025
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"projects/minimal-non-lcm-groups","comparator_config_path":"projects/minimal-non-lcm-groups/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

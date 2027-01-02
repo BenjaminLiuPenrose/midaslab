@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@OrderDensity.density : ∀ {n : ℕ}, 2 < n → closure (OrderDensity.values n) = Set.Icc 0 1
+'OrderDensity.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DensityProof.Affine
+replaying DensityProof.Block
+replaying DensityProof.Bounds
+replaying DensityProof.Closure
+replaying DensityProof.Crossing
+replaying DensityProof.Stability
+replaying DensityProof.Step
+replaying DensityProof.Weights
+replaying Solution
+Passed 1 axiom checks and 9 kernel replays.

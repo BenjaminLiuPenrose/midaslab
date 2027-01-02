@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+NormalBreak.classification : ∀ (G : Type u_1) [inst : Group G],
+  (∃ A, NormalBreak.Breaking A) ↔ ∃ x ∉ Subgroup.center G, NormalBreak.Good x
+'NormalBreak.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NormalBreak.reconstruction : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] (A : Subgroup G),
+  NormalBreak.Breaking A ↔ ∃ t, NormalBreak.Test G t ∧ NormalBreak.pts A = NormalBreak.high G t
+'NormalBreak.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+NormalBreak.numerical : ∀ (G : Type u_1) [inst : Group G] [inst_1 : Fintype G],
+  (∃ A, NormalBreak.Breaking A) ↔ ∃ t, NormalBreak.Test G t
+'NormalBreak.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BreakingProof.Classification
+replaying BreakingProof.Counts
+replaying BreakingProof.Paths
+replaying BreakingProof.Polar
+replaying Solution
+Passed 3 axiom checks and 5 kernel replays.

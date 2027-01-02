@@ -2,6 +2,243 @@
   "version": 1,
   "projects": [
     {
+      "id": "M0025",
+      "slug": "minimal-non-lcm-groups",
+      "title": "The structure of minimal non-LCM p-groups",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "Minimal non-LCM p-groups characterized by their Frattini subgroup and element orders",
+      "scope": "This is an intrinsic structure theorem, not a classification up to isomorphism. Minimality concerns proper subgroups, as in the source, not proper sections. The Lean pattern bounds the exponent of the Frattini subgroup by p^k, and the exact value is proved in the library.",
+      "sources": [
+        "https://doi.org/10.1080/00927872.2026.2747763",
+        "https://arxiv.org/pdf/2602.06228v2#page=4"
+      ],
+      "theorems": [
+        "LCMBound.characterization",
+        "LCMBound.unique_height"
+      ],
+      "paper": "paper/MinimalNonLCM.pdf"
+    },
+    {
+      "id": "M0024",
+      "slug": "cyclic-order-density",
+      "title": "Density of the proportion of cyclic subgroups of order 1 or n",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "For each n>2 the proportion of cyclic subgroups of order 1 or n is dense in [0,1]",
+      "scope": "The theorem gives density. It does not determine which individual values occur. The case n=2 is due to the source.",
+      "sources": [
+        "https://doi.org/10.1007/s13226-026-01029-y",
+        "https://arxiv.org/pdf/2508.00681#page=8"
+      ],
+      "theorems": [
+        "OrderDensity.density"
+      ],
+      "paper": "paper/OrderDensity.pdf"
+    },
+    {
+      "id": "M0023",
+      "slug": "hamiltonian-subgroup-covers",
+      "title": "Counting covers of finite Hamiltonian groups by proper subgroups",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "Exact formulas for the number of covers by r proper subgroups, for every r",
+      "scope": "The table is finite and depends only on r, but it is extremely large. The result is structural and not intended for computation at large r. Related general facts on covers may give a shorter route to a signed bounded-quotient formula, as discussed in the source audit. Known formulas for the total number of subgroups are cited and not formalized.",
+      "sources": [
+        "https://bims.iranjournals.ir/article_446.html",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%2053.pdf#page=12"
+      ],
+      "theorems": [
+        "SubCovers.original",
+        "SubCovers.power_formula",
+        "SubCovers.compressed"
+      ],
+      "paper": "paper/HamiltonianCovers.pdf"
+    },
+    {
+      "id": "M0022",
+      "slug": "metacyclic-cyclic-commutativity",
+      "title": "Cyclic subgroup commutativity degrees of metacyclic groups",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "An explicit divisor sum for every finite metacyclic group",
+      "scope": "The formula is a finite sum with an explicit test, not a closed product formula. The count mτ(n), the coordinate arithmetic and the worked inversion example are explained in the paper. The formal statement uses the group operations.",
+      "sources": [
+        "https://doi.org/10.4171/RSMUP/139-9",
+        "https://ems.press/content/serial-article-files/43970#page=15"
+      ],
+      "theorems": [
+        "MetaCsd.formula",
+        "MetaCsd.metacyclic"
+      ],
+      "paper": "paper/MetacyclicDegrees.pdf"
+    },
+    {
+      "id": "M0021",
+      "slug": "cyclic-square-psos",
+      "title": "Squares of cyclic groups with perfect subgroup order subsets",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "A finite search for each power of two, and the full list 1,6,840 up to 10^{3000}",
+      "scope": "This is a parametrization by finite searches. It does not decide whether there is a solution beyond 840, and the search can be impractical for large powers of two. The initial segment is proved by forced divisibility and kernel arithmetic.",
+      "sources": [
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%2094.pdf#page=3"
+      ],
+      "theorems": [
+        "Square.original",
+        "Square.initial_segment",
+        "Square.finite_exceptions"
+      ],
+      "paper": "paper/CyclicSquares.pdf"
+    },
+    {
+      "id": "M0020",
+      "slug": "two-conjugacy-intervals",
+      "title": "Two intervals covering the poset of subgroup classes",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "A permutation criterion for two intervals to cover all conjugacy classes of subgroups",
+      "scope": "This is a recognition theorem. Whether the source intended an explicit list of groups is uncertain. The test can involve many subsets, and no speed advantage is claimed. The simplifications for solvable groups and normal endpoints are proved in the paper only.",
+      "sources": [
+        "https://doi.org/10.21136/CMJ.2019.0066-18",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%2098.pdf#page=6"
+      ],
+      "theorems": [
+        "TwoIntervals.classification",
+        "TwoIntervals.maximal_avoiding"
+      ],
+      "paper": "paper/TwoIntervals.pdf"
+    },
+    {
+      "id": "M0019",
+      "slug": "exponent-class-posets",
+      "title": "Posets of subgroup exponents",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "Criteria for the exponent classes of subgroups to form a poset or a lattice, with a sharp bound",
+      "scope": "The characterization is a test on group elements. It is not a list of isomorphism types. Problem 1 of the source, on surjectivity, is separate. Nothing is claimed about the least order of a counterexample.",
+      "sources": [
+        "https://pubs.ub.ro/uploads/articole/4070/SSRSMI20140124V24S01A0013.pdf#page=6"
+      ],
+      "theorems": [
+        "ExpClasses.classification",
+        "ExpClasses.sharp_bound"
+      ],
+      "paper": "paper/ExponentPosets.pdf"
+    },
+    {
+      "id": "M0018",
+      "slug": "normal-centralizer-breaks",
+      "title": "Breaking points among centralizers of normal subgroups",
+      "date": "2027-01-02",
+      "area": "Group theory",
+      "result": "A path test for all groups and a numerical test for finite groups",
+      "scope": "The answer is a recognition criterion on elements. It is not a list of isomorphism types. The linear-time remark and the comparison with matrix theory are in the paper only.",
+      "sources": [
+        "https://doi.org/10.1016/j.crma.2018.06.006",
+        "https://www.numdam.org/item/CRMATH_2018__356_8_843_0.pdf#page=2"
+      ],
+      "theorems": [
+        "NormalBreak.classification",
+        "NormalBreak.reconstruction",
+        "NormalBreak.numerical"
+      ],
+      "paper": "paper/NormalBreaks.pdf"
+    },
+    {
+      "id": "M0017",
+      "slug": "normal-order-progressions",
+      "title": "Orders of proper normal subgroups in arithmetic progression",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "A classification of finite groups whose proper normal subgroup orders form an arithmetic progression",
+      "scope": "The Lean statement uses complements and the numerical relation. The reformulation by chief length and products of simple groups is proved in the paper only. Whether two simple groups have orders a and 2a-1 is not examined. The proof is short.",
+      "sources": [
+        "https://doi.org/10.1142/S1793557122500966",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%20114.pdf#page=3"
+      ],
+      "theorems": [
+        "NormalAP.classification",
+        "NormalAP.all_groups"
+      ],
+      "paper": "paper/NormalProgressions.pdf"
+    },
+    {
+      "id": "M0016",
+      "slug": "characteristic-product-lattices",
+      "title": "Characteristic subgroup lattices of direct products",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "A criterion for the characteristic subgroup lattice of H× K to factor, including abstract isomorphisms",
+      "scope": "The compared theorems cover the isomorphism criterion. The description of the full lattice by Goursat data is proved in the library as `CharProd.catalogIso` and is not among the compared statements. Deciding the criterion requires the automorphism groups of the factors.",
+      "sources": [
+        "https://bims.iranjournals.ir/article_446.html",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%2053.pdf#page=13"
+      ],
+      "theorems": [
+        "CharProd.isomorphism",
+        "CharProd.factor_test",
+        "CharProd.product_lattice"
+      ],
+      "paper": "paper/CharacteristicProducts.pdf"
+    },
+    {
+      "id": "M0015",
+      "slug": "two-chermak-delgado-measures",
+      "title": "Prime-power orders with exactly two Chermak–Delgado measures",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "Groups of order p^n with exactly two Chermak–Delgado measures exist exactly for odd n",
+      "scope": "The theorem determines the possible orders. It does not classify the groups with exactly two measures.",
+      "sources": [
+        "https://doi.org/10.1142/S0219498820500887",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%20103.pdf#page=6"
+      ],
+      "theorems": [
+        "CD.orders"
+      ],
+      "paper": "paper/TwoMeasures.pdf"
+    },
+    {
+      "id": "M0014",
+      "slug": "rational-cyclicity-degrees",
+      "title": "Every rational number in (0,1] is a cyclicity degree",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "Every rational number in (0,1] is the fraction of cyclic subgroups of some finite group",
+      "scope": "Density is included as a consequence and is not new. The proof uses the prime number theorem in arithmetic progressions and Dirichlet's theorem from Mathlib and its dependencies.",
+      "sources": [
+        "https://doi.org/10.1007/s10474-015-0480-2",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%2072.pdf#page=15"
+      ],
+      "theorems": [
+        "CycReal.fraction",
+        "CycReal.rational",
+        "CycReal.density"
+      ],
+      "paper": "paper/RationalCyclicity.pdf"
+    },
+    {
+      "id": "M0013",
+      "slug": "complete-integrals",
+      "title": "The smallest nonabelian group with a complete integral",
+      "date": "2027-01-02",
+      "area": "Finite groups",
+      "result": "A₄ is the unique nonabelian finite group of least order with a complete integral",
+      "scope": "The source's broader Problem 1, the classification of all completely realizable groups, is not addressed. Commutators are formed inside the ambient group, and the three isomorphism conditions are stated independently as in the source.",
+      "sources": [
+        "https://doi.org/10.1142/S0219498824501639",
+        "https://www.math.uaic.ro/~martar/pdf/articole/articol%20127.pdf#page=6"
+      ],
+      "theorems": [
+        "IntegralTest.sym_complete",
+        "IntegralTest.lower_bound",
+        "IntegralTest.smallest",
+        "IntegralTest.equality_case"
+      ],
+      "paper": "paper/CompleteIntegral.pdf"
+    },
+    {
       "id": "M0012",
       "slug": "two-degree-obstructions",
       "title": "Necessary conditions for two relative subgroup commutativity degrees",

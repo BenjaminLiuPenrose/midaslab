@@ -1,0 +1,94 @@
+version: "v0.4"
+project:
+  name: "Characteristic subgroup lattices of direct products"
+  description: >-
+    Let H and K be finite groups with no common nontrivial direct factor. The lattice of
+    characteristic subgroups of H × K is abstractly isomorphic to the product of the two
+    characteristic subgroup lattices if and only if every homomorphism from either group
+    to the center of the other is trivial and the groups have no common nontrivial
+    section fixed by all automorphisms on both sides. A version for arbitrary finite
+    factors uses automorphisms written as block homomorphisms. This gives a criterion
+    for the isomorphism asked about by Tărnăuceanu (2013, Problem 4).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D45", "20D30", "20D40"]
+sources:
+  - title: "Characteristic subgroup lattices of direct products"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/characteristic-product-lattices/paper/CharacteristicProducts.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/CharacteristicProducts.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Some combinatorial aspects of finite Hamiltonian groups"
+    type: paper
+    authors: ["Marius Tărnăuceanu"]
+    id: "https://bims.iranjournals.ir/article_446.html"
+    relationship: background
+    note: >-
+      Poses the question. Problem 4, page 853. Author version
+      https://www.math.uaic.ro/~martar/pdf/articole/articol%2053.pdf#page=13.
+      Goursat's lemma and the block description of automorphisms of a direct product
+      are classical. Miller (1975)
+      (https://msp.org/pjm/1975/60-2/pjm-v60-n2-p15-s.pdf) treats splitting of normal
+      subgroups.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The compared theorems cover the isomorphism criterion. The description of the full
+    lattice by Goursat data is proved in the library as CharProd.catalogIso and is not
+    among the compared statements. Deciding the criterion requires the automorphism
+    groups of the factors. Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorems cover the isomorphism criterion. The description of the full
+    lattice by Goursat data is proved in the library as CharProd.catalogIso and is not
+    among the compared statements. Deciding the criterion requires the automorphism
+    groups of the factors.
+alignment:
+  namespace: CharProd
+  statements:
+    - source: "Accompanying manuscript"
+      lean: CharProd.isomorphism
+      module: Solution
+      status: proved
+      note: "For arbitrary finite factors, the characteristic subgroup lattice of H × K is abstractly isomorphic to the product of the two lattices exactly when automorphisms have no off-diagonal part and there is no common nontrivial fixed section."
+    - source: "Accompanying manuscript"
+      lean: CharProd.factor_test
+      module: Solution
+      status: proved
+      note: "Without a common nontrivial direct factor, all automorphisms of H × K are diagonal exactly when there are no nontrivial homomorphisms from either factor to the center of the other."
+    - source: "Accompanying manuscript"
+      lean: CharProd.product_lattice
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu (2013), Problem 4. If the finite groups H and K have no common nontrivial direct factor, their product has a characteristic subgroup lattice abstractly isomorphic to the product of the two lattices exactly when central homomorphisms in both directions are trivial and there is no common nontrivial fixed section."

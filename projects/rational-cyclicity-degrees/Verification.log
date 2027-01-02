@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@CycReal.fraction : ∀ {r s : ℕ},
+  0 < r → r < s → r.Coprime s → ∃ G x, ∃ (_ : Finite G), s * CycReal.cyc G = r * Nat.card (Subgroup G)
+'CycReal.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CycReal.rational : ∀ (q : ℚ), 0 < q → q ≤ 1 → ∃ G x, ∃ (_ : Finite G), CycReal.degree G = q
+'CycReal.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+CycReal.density : ∀ x ∈ Set.Icc 0 1,
+  ∃ G x_1, ∃ (_ : ∀ (n : ℕ), Finite (G n)), Filter.Tendsto (fun n => ↑(CycReal.degree (G n))) Filter.atTop (nhds x)
+'CycReal.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CyclicityProof.AP
+replaying CyclicityProof.Abundance
+replaying CyclicityProof.Action
+replaying CyclicityProof.Counts
+replaying CyclicityProof.High
+replaying CyclicityProof.Lift
+replaying CyclicityProof.Low
+replaying CyclicityProof.Parameters
+replaying Solution
+Passed 3 axiom checks and 9 kernel replays.

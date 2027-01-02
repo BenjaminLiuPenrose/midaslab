@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "Prime-power orders with exactly two Chermak–Delgado measures"
+  description: >-
+    The Chermak–Delgado measure of a subgroup H of a finite group G is the order of H
+    times the order of its centralizer. For a prime p and a positive integer n, some
+    group of order p^n has exactly two values of this measure if and only if n is odd.
+    The construction for odd n was known. The exclusion of even n completes the answer
+    to a question of Tărnăuceanu (2020).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D15", "20D30"]
+sources:
+  - title: "Prime-power orders with exactly two Chermak–Delgado measures"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/two-chermak-delgado-measures/paper/TwoMeasures.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/TwoMeasures.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Finite groups with a certain number of values of the Chermak–Delgado measure"
+    type: paper
+    authors: ["Marius Tărnăuceanu"]
+    id: "https://doi.org/10.1142/S0219498820500887"
+    relationship: background
+    note: >-
+      Poses the question. Problem 1, page 2050088-6. Author version
+      https://www.math.uaic.ro/~martar/pdf/articole/articol%20103.pdf#page=6. The
+      source already gives every odd exponent in Corollary 2.3(a) and Theorem 3.3. The
+      contribution here is the exclusion of even exponents. An explicit construction
+      is included for completeness.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The theorem determines the possible orders. It does not classify the groups with
+    exactly two measures. Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The theorem determines the possible orders. It does not classify the groups with
+    exactly two measures.
+alignment:
+  namespace: CD
+  statements:
+    - source: "Accompanying manuscript"
+      lean: CD.orders
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu (2020), Problem 1. For a prime p and positive n, some group of order p^n has exactly two Chermak–Delgado measures exactly when n is odd. The odd exponents were already known."

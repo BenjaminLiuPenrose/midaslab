@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@NormalAP.classification : ∀ {G : Type u_1} [inst : Group G] [Finite G] [Nontrivial G],
+  NormalAP.Progression G ↔ NormalAP.Shape G
+'NormalAP.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NormalAP.all_groups : ∀ {G : Type u_1} [inst : Group G] [Finite G],
+  NormalAP.Progression G ↔ Nontrivial G ∧ NormalAP.Shape G
+'NormalAP.all_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ProgressionProof.Bound
+replaying ProgressionProof.Shape
+replaying Solution
+Passed 2 axiom checks and 3 kernel replays.

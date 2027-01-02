@@ -1,0 +1,136 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Every rational number in (0{,}1{]} is a cyclicity degree},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Every rational number in (0,1{]} is a cyclicity degree}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/rational-cyclicity-degrees/SOURCES.md}{the question and prior work}. Write c(G) for the fraction of subgroups of G that are cyclic.
+
+\textbf{Theorem.} Every rational number in (0,1{]} occurs as c(G) for a finite group G. Consequently every point of {[}0,1{]} is the limit of a sequence of cyclicity degrees. This answers the exact question of Tărnăuceanu and Tóth, \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%2072.pdf\#page=15}{Acta Math. Hungar. 145 (2015), §5, p.~503}. Density was already established, for example by \href{https://arxiv.org/pdf/2405.04141\#page=11}{Lazorec, Corollary 3.3}.
+
+\textbf{Proof.} For coprime integers 0 \textless{} r \textless{} s we construct a finite group of cyclicity degree r/s. Every subgroup of C₇ is cyclic, giving the endpoint 1. The limit statement follows by approximation by positive rationals below 1, also at either endpoint.
+
+Use a semidirect product of \(C_m\) by \(C_{p^a}\) (a ≥ 1), the generator acting by an automorphism u of order p fixing only the identity, where p is prime and p does not divide m. The cases used are m odd greater than one and u inversion for p = 2, or m = 7 and u multiplication by 2 for p = 3. Its cyclicity degree is
+
+\begin{verbatim}
+(a τ(m) + m) / (a τ(m) + σ(m)),
+\end{verbatim}
+
+where τ counts divisors and σ sums them. This specializes Tărnăuceanu--Tóth, Theorem 3.4.1. Indeed subgroups projecting into the maximal proper subgroup of the complement lie in a cyclic group of order \(mp^{a-1}\), giving aτ(m) such subgroups. For surjective projection, the intersection with \(C_m\) can have any index d dividing m, and the lifts of the specified generator form a single coset of that intersection. Every choice works since each lift is conjugate to the standard generator by an element of \(C_m\) (the map 1−u is bijective) and preserves the intersection. More explicitly, conjugate the product of the intersection with the standard complement (a semidirect product) to arrange the chosen lift. This gives precisely that intersection, and every subgroup containing the lift with this intersection must coincide with the constructed one by multiplying each element by an appropriate power of the lift. Thus there are σ(m) subgroups with full projection. A lift acts by u on the intersection. If the subgroup is cyclic then this action is trivial, forcing the intersection to be trivial since u has no nonidentity fixed points. Conversely in that case projection is an isomorphism. This gives m cyclic subgroups with full projection, as required.
+
+\textbf{Adjustment.} We first arrange that the reduced target R/S has 3 dividing D = S−R. If 3 divides s−r already, take R=r, S=s. Otherwise choose N with \(3^N\) \textgreater{} rs. Choose b arbitrarily large with (s−r)(2b+7) ≡ r mod \(3^N\), possible since the coefficient is invertible. Use the group with m=7, p=3 and complement of order \(3^b\). Its degree is (2b+7)/(2b+8). Divide the original target by this to obtain R/S in lowest terms, still below 1 for large b. The unreduced difference is divisible by \(3^N\). The common divisor of r(2b+8) and s(2b+7) divides s·r(2b+8)−r·s(2b+7) = rs, so it cannot absorb all factors of 3. Thus 3 \textbar{} D in either case.
+
+\textbf{Realizing R/S.} Choose a finite set of primes q\textgreater7 congruent to −1 modulo D, with product of (1+1/q+1/q²) exceeding S/R. This is possible by divergence of the sum of reciprocal primes in a reduced residue class. Indeed, the prime number theorem in arithmetic progressions gives a count asymptotic to x/(φ(D) log x). Thus the primes between \(16^j\) and \(16^{j+1}\) in that class contribute at least a positive constant times 1/j for all sufficiently large j, and the product is at least one plus the sum. Let n be the product of their squares. Then σ(n) ≡ n mod D and n is a unit modulo D. Put k equal to the number of these primes plus one. For
+
+\begin{verbatim}
+F(X) = R σ(n)(X²+X+1) − S n X²
+\end{verbatim}
+
+we have F(−1) ≡ 0 mod D and \(F'\)(−1) ≡ R n mod 3, a unit. Starting at −1, lift a root modulo D to one modulo D \(3^k\) by successively adding a multiple of the old modulus, choosing the digit from 0,1,2 using the unit derivative. These lifts remain −1 modulo D, hence are units modulo D \(3^k\). Dirichlet supplies another prime Q\textgreater7 in this lifted class outside the set. With m=nQ², τ(m)=\(3^k\), so a=(R σ(m)−S m)/(D τ(m)) is a positive integer. The inversion group with complement of order \(2^a\) therefore has degree R/S. It has order coprime to the adjustment group, so their product works. For coprime orders each subgroup lies in the product of its projections, whose orders are coprime divisors of its order. Hence it equals that product, and is cyclic precisely when both projections are cyclic. The two counts therefore multiply independently.
+
+\textbf{Formalization detail.} \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/rational-cyclicity-degrees/CyclicityProof/Lift.lean}{Lift.lean} uses an equivalent iteration. Modulo M=D·\(3^k\) set A=Rσ(n), B=Sn, and b=A⁻¹(B−A). Here A is a unit since σ(n) ≡ 1 mod D and R is coprime to D. Then b is zero modulo D. The map x ↦ b x²−1 sends congruence modulo D·\(3^j\) to congruence modulo D·\(3^{j+1}\) for j\textless k. Starting at −1, k iterations give a fixed point modulo M, exactly F(x) ≡ 0. Every iterate stays −1 modulo D. The convergence argument uses the prime number theorem in mathlib and the exact attainment theorem uses Dirichlet's theorem for the final prime.
+
+Priority is unconfirmed.
+
+\end{document}

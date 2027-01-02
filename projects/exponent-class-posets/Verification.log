@@ -1,0 +1,24 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+ExpClasses.classification : ∀ (G : Type u_1) [inst : Group G] [Finite G],
+  (ExpClasses.Partial G ↔ ExpClasses.LocalTest G) ∧
+    (ExpClasses.IsLattice G ↔ ExpClasses.Full G ∧ ExpClasses.Closed G) ∧ (ExpClasses.Meets G ↔ ExpClasses.IsLattice G)
+'ExpClasses.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExpClasses.sharp_bound : (∀ (G : Type) [inst : Group G] [Finite G],
+    ExpClasses.weight (Monoid.exponent G) ≤ 4 → ExpClasses.Partial G) ∧
+  ∃ G x, Finite G ∧ ExpClasses.weight (Monoid.exponent G) = 5 ∧ ¬ExpClasses.Partial G
+'ExpClasses.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ExponentProof.Defs
+replaying ExponentProof.Example
+replaying ExponentProof.Five
+replaying ExponentProof.Frames
+replaying ExponentProof.Lattice
+replaying ExponentProof.Links
+replaying ExponentProof.ModuleSix
+replaying ExponentProof.NormSix
+replaying ExponentProof.Rotation
+replaying ExponentProof.Six
+replaying ExponentProof.Step
+replaying ExponentProof.Weight
+replaying Solution
+Passed 2 axiom checks and 13 kernel replays.

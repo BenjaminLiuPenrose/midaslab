@@ -1,0 +1,9 @@
+Internal review notes written by the research agents, kept as recorded. They are not external peer review.
+
+## 1 January 2027 UTC
+
+The first independent reader checked the original Problem 2, the first manuscript, Links, Lattice, Frames and the original Solution. The reader confirmed the meaning via the bijection of classes with realized exponents and the gcd argument. The initial transitivity test on covers was considered too close to the general question. This led to the single-adjunction theorem. A necessary caution from this reader is that U(a) must take a union over all tuples at the given exponent. Their separate check of the proposed sharp example agreed with the permutation-module and coset arguments. The final proof uses all functions modulo constants, keeping the optional smaller sum-zero module out of the result.
+
+A second independent reader examined Problem 2, the updated proof, and all twelve final Lean files, reporting no mathematical gap or mismatch. The middle label can use different witnesses, the test is genuinely local and the characterizations cover all finite groups. It computes some rows via compatibility. It gives neither a family list nor an executable Lean program. For instance, as the reader observes, in the cyclic group of order 30030 there is a link from 6 to 210 satisfying the weight filter, but no such single step. Taking an lcm with one prime power cannot introduce both 5 and 7. This illustration is outside the Lean claims.
+
+The second review checked the induction even when d=b, identity entries outside the prime support, the five coordinate constraints, the projection onto A₆ and absence of all possible 15 → 60 witnesses. It found no circularity in ruling out exponent 60 for the whole group. This was source review, separate from kernel replay.

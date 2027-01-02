@@ -1,0 +1,24 @@
+# Sources and search limits
+
+**Question.** Breaking points in the poset of conjugacy classes of subgroups of a finite group, Marius Tărnăuceanu. [Publication](https://doi.org/10.21136/CMJ.2019.0066-18). Equation (4), page 1083, and final open problem, page 1086. Author version https://www.math.uaic.ro/~martar/pdf/articole/articol%2098.pdf#page=6
+
+**Known before.** The argument combines standard facts on finite group actions and Sylow subgroups. See [tom Dieck, §§1.3 and 5.6](https://www.uni-math.gwdg.de/tammo/rep.pdf#page=84). The source solves the case $M=N$.
+
+**Limits.** This is a recognition theorem. Whether the source intended an explicit list of groups is uncertain. The test can involve many subsets, and no speed advantage is claimed. The simplifications for solvable groups and normal endpoints are proved in the paper only. The search was limited to indexed and accessible material. Priority is unconfirmed.
+
+## Search notes
+
+The research agents recorded these dated notes during the work on 1 January 2027. Names such as `papers/53.txt` refer to local text copies of the cited papers, and baseline means M0001 to M0012.
+
+1 January 2027 UTC. [M. Tărnăuceanu, Breaking points in the poset of conjugacy classes of subgroups of a finite group, Czechoslovak Math. J. 69 (144), 1081–1087 (2019), p.1086 final open problem](https://doi.org/10.21136/CMJ.2019.0066-18), [text](https://www.math.uaic.ro/~martar/pdf/articole/articol%2098.pdf#page=6), [preprint](https://arxiv.org/abs/1802.03555). Rechecked papers/98.txt equation (4) and pp.1084–1086. Need all finite G with subgroup conjugacy class poset covered by the principal ideal at M and principal filter at N, both endpoints proper nontrivial. Theorem 1 already solves M=N, Theorems 5 and 8 give sufficient conditions. [Breaz–Călugăreanu](https://math.ubbcluj.ro/~calu/2interv.pdf) on abelian groups does not treat general fusion. No overlap with the twelve projects or 35-breaking on centralizers.
+
+Exact title, conjugacy classes, two intervals, fixed-point and Hall subgroup queries with arXiv, GitHub, TrureTuring, Clare Lab, Plasma AI and recent literature did not yield an exact solution. Coverage of equivariant maps and permutation group results, Q&A and formal collections needs further checking before a count.
+
+
+Follow-up, 1 January 2027, 19:29 UTC. The published question reads “Characterize the finite groups which are contained in the class C.” The order is given on p.1082. No extra comparability or distinctness. The author notes the maximal/minimal reduction in the discussion of p-groups. Theorem 8 gives a sufficient direct-product condition.
+
+Independent literature review by lit47 also checked the [survey by Williams, §8.3](https://ems.press/content/serial-article-files/47656?nt=1), full-text preprints, indexed GitHub/Lean, MathOverflow, Valency and TrureTuring. The [TrureTuring ratio result](https://www.trureturing.org/research/lazorec-tarnauceanu-2025-rational-subgroup-conjugacy-attainment/) concerns numerical attainment. No direct answer or competing claim found. [Jones–Sezer](https://arxiv.org/abs/2402.13672) on prime-power degree, [Burness–Hall](https://arxiv.org/abs/2010.02652) on prime order derangements and [Huang–Li–Xie](https://arxiv.org/abs/2404.18753) on subgroups with elementwise fixed points do not give the common fixed point test. In the Hall p′ case one can apply the standard D property for Hall subgroups together with conjugacy of order-p subgroups. This special case does not treat M with p dividing its order.
+
+Closest argument found by lit47 is the general theory of G-sets in [tom Dieck, Representation Theory, §1.3 and §5.6](https://www.uni-math.gwdg.de/tammo/rep.pdf#page=84). I confirmed the indexed subset formula and discussion of Sylow conjugacy in §5.6. For any finite G-set Y the existence of an H-invariant subset of size prime to p dividing |G| is equivalent to a Sylow p-subgroup of H fixing a point of Y, by orbit decomposition. This observation is elementary. The literature reviewer warned that the criterion uses a short combination of standard results. No located theorem supplies the family recovering the maximal subgroups avoiding N. The specific step here is to range over the coset spaces of maximal N-avoiding subgroups inside one Sylow subgroup, prove both containment directions for the resulting stabilizers, and impose the prime-power maximal endpoint. The method yields a recognition theorem. Whether this answers an intended stronger demand for an explicit structural list is uncertain.
+
+No comprehensive citation search was possible. MathSciNet blocked access, and zbMATH, Crossref and OpenAlex citation data were unavailable to the reviewer. Name and exact-phrase searches can miss differently worded answers and unindexed formalizations. No priority conclusion.

@@ -1,0 +1,90 @@
+version: "v0.4"
+project:
+  name: "Two intervals covering the poset of subgroup classes"
+  description: >-
+    Consider finite groups with proper nontrivial subgroups M and N such that every
+    subgroup is conjugate into M or contains a conjugate of N. A finite group has this
+    property if and only if, for some prime p, a nontrivial maximal subgroup M of
+    p-power index and a subgroup N of order p in a Sylow p-subgroup pass an explicit
+    test on stabilizers of sets of cosets. The same stabilizers recover the maximal
+    subgroups containing no conjugate of N. This gives a recognition criterion for an
+    open problem of Tărnăuceanu (2019).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D30", "20D20", "20B05"]
+sources:
+  - title: "Two intervals covering the poset of subgroup classes"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/two-conjugacy-intervals/paper/TwoIntervals.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/TwoIntervals.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Breaking points in the poset of conjugacy classes of subgroups of a finite group"
+    type: paper
+    authors: ["Marius Tărnăuceanu"]
+    id: "https://doi.org/10.21136/CMJ.2019.0066-18"
+    relationship: background
+    note: >-
+      Poses the question. Equation (4), page 1083, and final open problem, page 1086.
+      Author version
+      https://www.math.uaic.ro/~martar/pdf/articole/articol%2098.pdf#page=6. The
+      argument combines standard facts on finite group actions and Sylow subgroups.
+      See tom Dieck, §§1.3 and 5.6
+      (https://www.uni-math.gwdg.de/tammo/rep.pdf#page=84). The source solves the case
+      M=N.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    This is a recognition theorem. Whether the source intended an explicit list of
+    groups is uncertain. The test can involve many subsets, and no speed advantage is
+    claimed. The simplifications for solvable groups and normal endpoints are proved in
+    the paper only. Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    This is a recognition theorem. Whether the source intended an explicit list of
+    groups is uncertain. The test can involve many subsets, and no speed advantage is
+    claimed. The simplifications for solvable groups and normal endpoints are proved in
+    the paper only.
+alignment:
+  namespace: TwoIntervals
+  statements:
+    - source: "Accompanying manuscript"
+      lean: TwoIntervals.classification
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu (2019), final open problem. A finite group belongs to the class exactly when some nontrivial maximal subgroup of prime-power index passes the permutation test with a subgroup of prime order in a Sylow subgroup. Any Sylow subgroup at that prime may be used."
+    - source: "Accompanying manuscript"
+      lean: TwoIntervals.maximal_avoiding
+      module: Solution
+      status: proved
+      note: "For a p-subgroup N, the maximal subgroups containing no conjugate of N are exactly the maximal members of the family of set stabilizers."

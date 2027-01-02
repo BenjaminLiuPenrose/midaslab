@@ -1,0 +1,170 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Two intervals covering the poset of subgroup classes},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Two intervals covering the poset of subgroup classes}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{Question}\label{question}
+
+M. Tărnăuceanu, \href{https://doi.org/10.21136/CMJ.2019.0066-18}{\emph{Breaking points in the poset of conjugacy classes of subgroups of a finite group}}, Czechoslovak Mathematical Journal 69 (144) (2019), 1081--1087, defines class \(\mathcal C\) in equation (4), p.~1083, and asks for a characterization on p.~1086. Write \(H\preceq K\) if \(gHg^{-1}\le K\) for some \(g\in G\). This is the order on classes, since conjugating two nested representatives back to either endpoint preserves inclusion. Thus the question concerns finite groups admitting \(1<M,N<G\) such that
+\[
+\forall X\le G,\qquad X\preceq M\quad\text{or}\quad N\preceq X.
+\tag{1}
+\]
+The endpoints may differ. A breaking point is a special case.
+
+\subsection{Characterization}\label{characterization}
+
+Take the following test on a finite group \(G\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use as candidates the nonidentity maximal subgroups \(M\) of prime-power index \(p^a\) with \(a\ge 1\). For each such \(M\) choose any one Sylow \(p\)-subgroup \(S\) of \(G\).
+\item
+  In \(S\) try each subgroup \(N\) of order \(p\) proper in \(G\). Form the family \(\mathcal F\) of subgroups \(P\le S\) maximal by inclusion subject to containing no \(G\)-conjugate of \(N\). All conjugacy checks use the ambient group.
+\item
+  For each \(P\in\mathcal F\) consider the left permutation action on \(\Omega_P=G/P\). For every subset \(T\) of \(\Omega_P\) with \(|T|\mid |G|\) and \(p\nmid |T|\), require that all the \(g\in G\) with \(gT=T\) have a \textbf{common fixed point} on \(\Omega_M=G/M\).
+\end{enumerate}
+
+\textbf{Theorem.} \(G\) belongs to \(\mathcal C\) if and only if some candidate \(M,N\) passes all tests in step 3. For a successful \(M\), every choice of \(S\) works with a suitable \(N\) in it. Failure for every \(N\) in one choice of \(S\) rules out \(M\).
+
+This is a finite characterization by maximal subgroups, a Sylow subgroup lattice and permutation actions. Given the maximal candidates, it requires no list of the mixed-order subgroup classes and no computation of their incidence relation. The subsets can be numerous, so this gives no general speed bound over enumerating subgroups. Only one representative per orbit on subsets is needed, since translating \(T\) conjugates its stabilizer and translates its fixed points. The full group elements in step 3 matter even if the action on \(\Omega_P\) has a kernel.
+
+\subsection{Proof}\label{proof}
+
+We use \(H\preceq K\) precisely when \(H\) fixes a point of \(G/K\), since \(xgK=gK\) precisely when \(g^{-1}xg\in K\).
+
+Assume (1). Enlarging \(M\) to a maximal subgroup and shrinking \(N\) to a subgroup of prime order preserve (1), by transitivity. These choices exist by finiteness and Cauchy's theorem. Put \(p=|N|\) for the new endpoint. For any prime \(d\) dividing \([G:M]\), a Sylow \(d\)-subgroup \(D\) cannot fix a point of \(G/M\), since otherwise \([G:M]\) divides \([G:D]\), prime to \(d\). Hence \(N\preceq D\), forcing \(p=d\). Thus the index is a positive power of \(p\). Sylow conjugacy lets us move \(N\) inside any specified \(S\) while preserving (1).
+
+Fix \(P,T\) as in the test and let \(Y\) be the setwise stabilizer of \(T\). If \(Y\) contained a conjugate of \(N\), that conjugate would act on \(T\) with a fixed point, since all its non-singleton orbits have size \(p\). This would put a conjugate of \(N\) inside \(P\). Hence (1) gives \(Y\preceq M\), the required simultaneous fixed point.
+
+Conversely suppose the test passes. Let \(X\le G\) with \(N\npreceq X\). Choose a Sylow \(p\)-subgroup \(Q\) of \(X\), allowing \(Q=1\). A conjugate of \(Q\) lies in \(S\) and contains no conjugate of \(N\). Extend it by inclusion to some \(P\in\mathcal F\) inside \(S\), using finiteness. Then \(Q\) fixes a point \(z\) of \(G/P\). Its \(X\)-orbit \(T=Xz\) has size \([X:X_z]\) dividing \([X:Q]\), which is prime to \(p\) and divides \(|G|\). Now \(X\) is contained in the setwise stabilizer of \(T\). By the test, \(X\) fixes a point of \(G/M\). This gives (1) and completes the proof.
+
+The same subset argument works for a fixed nontrivial \(p\)-group \(N\), since non-singleton orbits still have size divisible by \(p\).
+
+\subsection{Structural consequences}\label{structural-consequences}
+
+\textbf{Solvable groups.} For solvable \(G\), replace step 3 by \(P\preceq M\) for each \(P\in\mathcal F\). These are the singleton tests since the point stabilizers on \(G/P\) are the conjugates of \(P\). This works whenever the action on \(\Omega_M\) is affine over \(\mathbb F_p\).
+
+To see the affine structure for solvable \(G\), take its faithful permutation image \(B\) on \(\Omega_M\). The action is primitive by maximality of \(M\), since blocks containing the identity coset correspond to intermediate subgroups. A minimal nontrivial normal subgroup \(V\) of \(B\) is elementary abelian. Indeed its derived subgroup is characteristic and proper by solvability, hence trivial. For a prime dividing its order the elements killed by that prime form a nontrivial characteristic subgroup, hence all of \(V\). Its orbits form a block system, so it is transitive by faithfulness. As an abelian transitive group it acts regularly, because an element fixing one point fixes every point. Thus \(|V|=p^a\). Identifying the points with \(V\) using a basepoint, \(V\) acts by translations and the point stabilizer acts linearly by conjugation. Together these generate \(B\).
+
+Necessity follows from (1) at \(X=P\). Conversely for \(X\) avoiding \(N\), its Sylow \(p\)-subgroup \(Q\) satisfies \(Q\preceq P\preceq M\) for some \(P\) as above. Take a \(Q\)-fixed point of \(\Omega_M\). Its \(X\)-orbit has size prime to \(p\), so the sum of the orbit vectors divided by the orbit size is defined over \(\mathbb F_p\). Every affine transformation permuting the orbit fixes this average. Thus \(X\preceq M\).
+
+\textbf{Normal endpoints.} When \(M\) is normal, (1) is equivalent to requiring \(\langle x\rangle\) to contain a conjugate of \(N\) for every \(x\notin M\). Indeed take \(X=\langle x\rangle\) in one direction and any \(x\in X\smallsetminus M\) in the other. In particular, for finite nilpotent groups one can simply try nonidentity maximal \(M\) of prime index \(p\) and check that the unique order-\(p\) subgroups in \(\langle x\rangle\) for all \(x\notin M\) are mutually conjugate. Every maximal subgroup is normal here by the normalizer condition, and \(G/M\) is cyclic of prime order, so each such \(x\) has order divisible by \(p\). The resulting order-\(p\) subgroup is proper since \(M\) is nontrivial.
+
+\subsection{Exact recovery of maximal avoiding subgroups}\label{exact-recovery-of-maximal-avoiding-subgroups}
+
+There is a second interpretation of step 3. Collect the setwise stabilizers it produces before testing for a common fixed point. Their inclusion-maximal members are \textbf{exactly} the subgroups maximal among all those containing no conjugate of \(N\). Indeed each stabilizer avoids \(N\) by the fixed point argument on \(T\). Each avoiding subgroup lies inside such a stabilizer by the orbit construction, independently of \(M\). These two statements make the maximal elements identical. In particular one can take \(T\) transitive under its setwise stabilizer for each of these maximal members. This interpretation works also for a fixed \(p\)-group \(N\).
+
+\subsection{Formal scope}\label{formal-scope}
+
+The main theorem is TwoIntervals.classification in Solution.lean. CosetTest.lean defines the class and proves the fixed point implications. Frontier.lean proves cofinality, the orbit construction and TwoIntervals.test\_iff. Endpoints.lean proves the endpoint reductions. The natural exponent needs no positivity guard since a coatom has index greater than one. The classification quantifies over all Sylow choices, and TwoIntervals.test\_iff proves sufficiency for a single choice. TwoIntervals.maximal\_avoiding proves the equality of the two maximal families. The transitivity observation, solvable case and normal endpoint consequences are separate mathematical deductions outside the formal theorems.
+
+\subsection{Background}\label{background}
+
+The construction uses standard facts on finite group actions. See e.g.~\href{https://www.uni-math.gwdg.de/tammo/rep.pdf}{T. tom Dieck, Representation Theory}, §§1.3 and 5.6, on equivariant maps, subsets and the Sylow theorems. The argument above gives the required deductions directly. Priority is unconfirmed.
+
+\end{document}

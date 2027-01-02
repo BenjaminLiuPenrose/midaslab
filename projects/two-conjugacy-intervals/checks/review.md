@@ -1,0 +1,7 @@
+Internal review notes written by the research agents, kept as recorded. They are not external peer review.
+
+# Independent scrutiny on 1 January 2027 UTC
+
+The review47 agent checked the author's question, original pulled-back order, equation (4), all four Lean files and the actual proof in paper.md, including the solvable and normal cases. It subsequently reviewed the addition TwoIntervals.maximal_avoiding in Solution.lean. It found no gap, including in the direction of cofinality for the reverse implication.
+
+Specific checks included equal or incomparable endpoints, properness, strict positivity of the index exponent from IsCoatom, ambient conjugacy in the Sylow subgroup, the possibility of a trivial Sylow subgroup of X, the setwise action and simultaneous fixed point even in nonfaithful actions. The reviewer suggested the affine and normal refinements and the equality of maximal families. It regarded the result as a substantive characterization under the literal wording. It stressed that subset enumeration may be exponential and may encode all subgroups of order prime to p when P is trivial. No claim of efficient recognition or classification up to isomorphism. The reviewer did not run Lean or judge priority. The separate lit47 review and its reservations are recorded in literature.md. The final explanatory paragraph on maximal families follows the reviewed Lean proof and the reviewer's suggested argument.

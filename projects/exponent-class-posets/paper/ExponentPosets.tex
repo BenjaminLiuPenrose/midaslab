@@ -1,0 +1,202 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Posets of subgroup exponents},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Posets of subgroup exponents}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/SOURCES.md}{Source and search}. The original Problem 2 identifies subgroups of a finite group G when their exponents coincide, and orders classes by the existence of nested representatives. This is separate from surjectivity onto the divisor lattice in Problem 1.
+
+Write E for the set of subgroup exponents. There is exactly one class per value in E. Write \(a R b\) when some subgroup of exponent a lies in one of exponent b. Then \(a R b\) implies \(a\mid b\), by the least common multiple definition. Thus R is reflexive on E and antisymmetric. It has endpoints 1 and \(\exp G\).
+
+\subsection{Lattices}\label{lattices}
+
+\textbf{Proposition.} The following are equivalent for every finite G.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  R is a lattice order.
+\item
+  Every pair admits a greatest lower bound for R, even without assuming transitivity separately.
+\item
+  E is closed under gcd, and every divisibility between its members is realized by nested representatives.
+\end{enumerate}
+
+In particular the meet is always the gcd and the join is the numerically smallest member of E divisible by both inputs.
+
+Indeed, whenever \(p^i\mid a\) for \(a\in E\), a witness subgroup of exponent a contains an element whose order has at least this p-part, hence also one of order \(p^i\) by powering. Its cyclic subgroup witnesses \(p^i R a\). Thus a greatest lower bound d of a,b must be divisible by every prime power dividing their gcd. As d also divides the gcd, they coincide. This gives closure and forces \(a R b\) whenever \(a\mid b\), by taking their meet. Conversely divisibility on a gcd-closed set with a top has meets and joins. For joins, take the smallest common multiple in E and observe that its gcd with any other common multiple is still eligible and cannot be smaller. This also proves the formula. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Links.lean}{Links} and \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Lattice.lean}{Lattice}, especially ExpClasses.prime\_link, meets\_iff and lattice\_iff.
+
+\subsection{Test using group elements}\label{test-using-group-elements}
+
+Index rows and columns by divisors of \(\exp G\). At a label a try tuples u with one entry of order \(p^{v_p(a)}\) for each prime dividing a, all other entries set to 1. The Lean indexing by natural numbers has exactly this convention, since the order at all remaining primes must be one. A label a is admitted if some such tuple generates a subgroup whose elements all satisfy \(x^a=1\). For two labels a,b put a mark at (a,b) if an admitted tuple at a together with a tuple at b generates a subgroup in which every element satisfies \(x^b=1\). Thus each test uses at most twice the number of distinct primes in the group exponent, and closure of sets in the group table.
+
+The marks are exactly R. Given nested representatives, choose the indicated prime-power entries within each one as above. Conversely, the subgroup of the first tuple and that of both tuples have exponents dividing the indicated labels by the tests. Each prescribed prime power occurs, so their exponents equal those labels. The diagonal identifies E. No label outside the divisor set can be marked. \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Frames.lean}{Frames}, ExpClasses.compatibility, proves this.
+
+For each mark (a,b) with \(a<b\) that does not admit a two-step factorization through an intermediate integer, test that the marked columns in row b are included among those in row a. This suffices for the partial-order property. To see this, suppose (a,b) and (b,c) are marked. Induct on b−a. Equality is trivial and a mark without a factorization is covered by the test. For a factorization through d with \(a<d<b\), first apply induction at (d,b) to get (d,c), then at (a,d) to obtain (a,c). Necessity follows from transitivity. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/Solution.lean}{Solution}, ExpClasses.partial\_iff.
+
+\subsection{The partial order via one additional generator}\label{the-partial-order-via-one-additional-generator}
+
+For a positive integer n let Ω(n) count prime factors with multiplicity. Write m for the exponent of G. For each a take the set U(a) of columns marked in row a by the element test above. Call a tuple u at a admissible if it passes the single-label test.
+
+\textbf{Theorem.} The groups giving a poset are precisely those passing the following test on their multiplication table.
+
+\begin{itemize}
+\tightlist
+\item
+  Take each admissible tuple u at a label a divisible by at least two distinct primes. Adjoin a single element x of prime-power order not dividing a. Compute b as the exponent of the group generated by u and x.
+\item
+  Keep this trial only if the order of x is the full part of b at its prime and Ω(b) + 2 ≤ Ω(m).
+\item
+  Require \(U(b)\subseteq U(a)\) on every retained trial.
+\end{itemize}
+
+The sets U aggregate over all admissible tuples at a given label. They need only be computed at the endpoints of retained trials. Each mark can be computed with at most twice the number of distinct primes of m in generators. No list of subgroups or choice of a canonical representative of each class is required. The test characterizes by local conditions on elements, without enumerating isomorphism families.
+
+\textbf{Proof.} The generated groups before and after the adjunction realize the link from a to b. Necessity follows. For sufficiency suppose that \(a R b R c\) and \(a\not R c\), choosing such a triple with b−a smallest. Then
+\[
+a\mid b\mid c\mid m,\qquad a<b<c<m.
+\]
+Indeed equality at either interior step gives the desired link, as does c=m. And a has two distinct prime factors, since 1 and prime powers dividing c always link to c.~This proves Ω(m) ≥ 5 and leaves at least two steps of weight above b.
+
+Take witnesses H ≤ K for the first link and an admissible tuple u at a in H. Choose a prime p at which b has larger valuation than a. Take x in K of order the p-part of b. Write d for the exponent after adjoining x to u. Then a divides d, d divides b, and x forces the p-part of d to be that of b. In particular a \textless{} d and the trial at a,d is retained. Now \(d R b\) using K, so minimality gives \(d R c\). The test puts c in U(a), a contradiction.
+
+Thus every group with Ω(m) ≤ 4 gives a poset. \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Weight.lean}{Weight} and \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Step.lean}{Step} prove this bound and the characterization. The earlier cover test can be omitted.
+
+\subsection{Sharpness}\label{sharpness}
+
+\textbf{Theorem.} There is a group of exponent \(180=2^2 3^2 5\) for which transitivity fails. More precisely it realizes \(15 R 30 R 60\) with \(15\not R 60\).
+
+We first establish two facts about A = A₆. Its exponent is 60 by cycle lengths and elements of orders 3, 4 and 5. The exponent of A₅ is 30. In fact the only cycle length at most five failing to divide 30 is four, and a lone 4-cycle is odd. Cauchy's theorem supplies the lower bound.
+
+A subgroup H of A with 5 dividing its exponent contains a 5-cycle. Either H fixes the remaining point and lies in an A₅, or it is transitive, since the orbit of this point then includes each of the other five points.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A subgroup H whose exponent is divisible by 20 must equal A. It cannot lie in the point stabilizer. Thus 6 and 20 divide its order, so its index is at most six. For a proper subgroup, simplicity gives a faithful action on its cosets. Comparing orders forces degree six. The image in S₆ has index two, hence is A₆. But H fixes a coset, so its exponent divides 30, a contradiction.
+\item
+  There is no subgroup of exponent 15. Its order would be odd by Cauchy's theorem, forcing a fixed point. In A₅ its index is at most four since 15 divides its order. It is proper and a faithful coset action by simplicity is impossible by order.
+\end{enumerate}
+
+These are \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Six.lean}{Six} and \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Five.lean}{Five}. Simplicity of alternating groups of degree at least five and the unique index-two subgroup of the symmetric group are standard results used from mathlib.
+
+Take \(V=\mathbf F_3^6/\langle(1,\ldots,1)\rangle\) with coordinates 0 to 5. Let \(G=V\rtimes A\) under coordinate permutations, acting by precomposition with the inverse. Formally use the representative vanishing at 5, subtracting the new last coordinate after each action. Thus all coordinate differences are unchanged by this normalization. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/ModuleSix.lean}{ModuleSix}.
+
+Let π be projection to A. For a subgroup L of A, the exponent of its preimage divides three times the exponent of L, since raising to the latter exponent lands in V. It is also divisible by 3 and by the exponent of L using the embedded copy. In particular the preimages of the cyclic group generated by (01234) and its dihedral extension by (14)(23) have exponents 15 and 30. The extension has exponent 10 because the involution inverts the generator and all elements outside the cyclic subgroup are involutions. Inside the complement the chain A₅ ≤ A gives the second link. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Rotation.lean}{Rotation}.
+
+Now suppose H ≤ G has exponent 60. As 60 divides three times the exponent of πH, the latter is divisible by 20. Hence πH = A. We show that π is injective on H.
+
+Let \(v\in H\cap V\). For each 3-cycle g choose a lift h in H. The cubes of h and vh lie in V, so their ninth powers are trivial. Both cubes are therefore trivial since gcd(9,60)=3. Comparing them in the semidirect product gives
+\[
+v+gv+g^2v=0\quad\text{in }V.
+\]
+For any representative the sum on the left is zero at each fixed point and at a moved point equals the sum of the three moved coordinates. Being constant, it must vanish. Thus all such triple sums are zero. In the normalized representative the triples 012, 013, 014 and 015 force coordinates 2, 3, 4 and 5 to vanish. The triple 023 then gives coordinate 0, and 015 gives coordinate 1. This is precisely the difference-coordinate calculation of \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/NormSix.lean}{NormSix}.
+
+An exponent-15 subgroup inside H would consequently embed in A, contradicting fact 2. Finally the exponent of G is a multiple of 60 dividing 180. It cannot be 60 since G itself contains the first subgroup. Hence it is 180 as claimed. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/ExponentProof/Example.lean}{Example} and \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/exponent-class-posets/Solution.lean}{Solution}, especially Sharp.missing, Sharp.fails, Sharp.expE, ExpClasses.sharp\_bound and ExpClasses.classification.
+
+The sharpness concerns the number of prime factors of the exponent with multiplicity. No assertion is made about the minimum group order or uniqueness of this example. Priority is unconfirmed.
+
+\end{document}

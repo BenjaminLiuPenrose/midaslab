@@ -1,0 +1,140 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Orders of proper normal subgroups in arithmetic progression},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Orders of proper normal subgroups in arithmetic progression}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+M. Tărnăuceanu's \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%20114.pdf\#page=3}{open problem, p.~2250096-3} asks which finite groups have their proper normal subgroup orders in arithmetic progression. We include the trivial subgroup when proper and count each order once. As in Theorem 1.2 of the paper, singletons and two-term sets qualify. We use positive integer difference and a nonempty progression. The trivial group gives the empty set, so it is excluded by this convention and added if the empty progression is allowed.
+
+\subsection{Classification}\label{classification}
+
+For a nontrivial finite group \(G\) call a normal subgroup intermediate if it is neither trivial nor \(G\). Then the requested groups are exactly the following.
+
+\begin{itemize}
+\tightlist
+\item
+  Every pair of distinct intermediate normal subgroups is an internal direct product decomposition of \(G\).
+\item
+  For intermediate normal subgroups of distinct sizes \(a<b\), we have \(b=2a-1\).
+\end{itemize}
+
+Both requirements apply together. Equivalently the chief length is at most two, with the indicated numerical restriction when there are different intermediate sizes. In particular simple groups and groups with a unique intermediate normal subgroup qualify. With two or more intermediate normals the groups are products of two simple groups whose orders are equal or related by the displayed rule.
+
+\subsection{Proof}\label{proof}
+
+For any two normal subgroups of coprime orders \(x,y\) the intersection is trivial and their product is normal of order \(xy\). Write the order set as \(1,1+d,\ldots,1+kd\) with \(d>0\). Consecutive terms are coprime since a common divisor divides \(d\) and hence \(1\).
+
+If \(k\ge3\) let \(c<b<a\) be the last three terms. Then \(c\ge2\) and \(2b=a+c>a\). Both \(cb\) and \(ba\) exceed \(a\). Each must therefore equal \(|G|\) by the normal product observation. This contradicts \(c<a\). Thus there are at most three terms, and if two different intermediate sizes occur they have the form \(a=1+d\), \(b=1+2d\).
+
+No such pair can be nested since \(a\mid b\) would imply \(a\mid1\). Equal-size distinct subgroups cannot be nested either. Thus distinct intermediate normals have trivial intersection and full product, since the intersection and product are normal. Normality and trivial intersection imply commutation. This proves both requirements.
+
+Conversely, with no intermediate subgroup or only one intermediate size the assertion is immediate. Otherwise choose intermediate normals \(A,B\) with \(|A|=a<b=|B|\). Every intermediate \(X\ne A\) has \(a|X|=|G|=ab\) by the first condition. Thus the full set is exactly \(1,a,2a-1\), as required.
+
+For the structural reformulation, absence of nested distinct intermediate normals means every chief series has at most two steps. Each direct factor in the first condition is simple, since any normal subgroup of that factor is normal in its direct product with the other. Conversely for a product of two simple groups the series through either factor is a chief series of length two. Alternatively an intermediate normal projects trivially or surjectively to each factor. If one projection is trivial the subgroup equals the other factor. If both are surjective the intersections with the factors must both be trivial, since containing a factor would give the whole product. The subgroup then has the order of both factors. In particular possible diagonal subgroups create no new order. These facts justify the equivalent list above.
+
+The formal classification uses the two simultaneous requirements. \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/normal-order-progressions/SOURCES.md}{Literature and search limits}. Priority is unconfirmed.
+
+M. Tărnăuceanu, \emph{Arithmetic progressions in finite groups}, Asian-European J. Math. 15 (2022), 2250096, \href{https://doi.org/10.1142/S1793557122500966}{DOI}.
+
+\end{document}
