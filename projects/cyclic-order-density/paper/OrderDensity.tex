@@ -1,0 +1,175 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Density of the proportion of cyclic subgroups of order 1 or n},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Density of the proportion of cyclic subgroups of order 1 or n}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{Question and result}\label{question-and-result}
+
+Chhajer and Sharma {[}1{]} ask in the final Open problem of §4 whether, for each fixed integer \(n>2\), the values
+\[
+ \beta_n(G)=\frac{\#\{D\le G:D\ \mathrm{cyclic},\ |D|\in\{1,n\}\}}
+ {\#\{D\le G:D\ \mathrm{cyclic}\}}
+\]
+are dense in \([0,1]\) as \(G\) ranges over finite groups. The sample is uniform among cyclic subgroups, with the trivial subgroup included.
+
+\textbf{Theorem.} The answer is yes for every such \(n\).
+
+The result for \(n=2\) is {[}1, Theorem 1.2{]}. Their product argument for \(\beta_2\) applies when the two exponents have greatest common divisor at most two. Our groups will share an exponent factor \(n\). The proof of {[}2, Theorem 3{]} shows that element orders in large direct powers concentrate at the exponent. We use this observation with an additional fixed group and two weights to pass to a limit where the contribution from the shared factor is fixed. We then vary the remaining prime factors independently.
+
+\subsection{Stabilizing the order}\label{stabilizing-the-order}
+
+Write \(o(x)\) for element order and put \(w(m)=1/\varphi(m)\) and \(u(m)=w(m)\mathbf 1_{\{1,n\}}(m)\). For a finite group \(X\) the desired probability is
+\[
+ \beta_n(X)=\frac{\sum_{x\in X}u(o(x))}{\sum_{x\in X}w(o(x))}.
+\]
+Indeed each cyclic subgroup of order \(m\) is generated by exactly \(\varphi(m)\) elements. This is the usual generator weighting, also used in {[}1, §4{]}.
+
+For \(f=w,u\) write
+\[
+ T_f(G)=\sum_{x\in G} f(\operatorname{lcm}(o(x),n)),\qquad R(G)=T_w(G)/T_u(G).
+\]
+Both sums are positive by the term at the identity. We claim that
+\[
+ \lim_{k\to\infty}\beta_n(G\times C_n^k)=1/R(G).
+\]
+Fix a generator of \(C_n\). Among the \(n^k\) tuples at most \((n-1)^k\) omit that generator. All other tuples have order \(n\), so pairing any of them with \(x\) gives order \(\operatorname{lcm}(o(x),n)\). As \(0\le f\le 1\), the corresponding sum over the product divided by \(n^k\) differs from \(T_f(G)\) by at most \(|G|(1-1/n)^k\). Taking a ratio proves the claim. This accounts also for proper divisors of \(n\), including the order-one contribution.
+
+\subsection{A factor for each new prime}\label{a-factor-for-each-new-prime}
+
+Suppose \(p>n\) is prime and \(p\) divides none of the orders in \(G\). Put \(q=p^{\varphi(n)}\). Since \(n\mid q-1\) by Euler's theorem, the multiplicative group of the field of order \(q\) has a cyclic subgroup \(U\) of order \(n\). Let \(H\) be the group of maps \(t\mapsto at+b\) with \(a\in U\) and \(b\) in this field.
+
+There are \(q-1\) nonidentity translations, all of order \(p\). Every element with \(a\ne1\) fixes \(b/(1-a)\), so conjugating by a translation gives multiplication by \(a\). Including the identity, there are
+\[
+ A=qn-(q-1)
+\]
+elements of order dividing \(n\). For \(x\in G\) set \(m=\operatorname{lcm}(o(x),n)\). The stabilized order \(\operatorname{lcm}(o((x,y)),n)\) is \(m\) for these \(A\) choices of \(y\) and \(mp\) for each remaining choice. Now \(\gcd(m,p)=1\), so \(w(mp)=w(m)/(p-1)\), while \(u(mp)=0\). Hence
+\[
+ T_w(G\times H)=(A+(q-1)/(p-1))T_w(G),\quad
+ T_u(G\times H)=A T_u(G).
+\]
+Consequently the reciprocal \(R\) is multiplied by \(1+d_p\) where
+\[
+ d_p=\frac{q-1}{(p-1)A},\qquad
+ \frac1{2np}\le d_p\le \frac1{p-1}.
+\]
+Indeed \(q\le A\le qn\) and \(q-1\ge q/2\). Starting with the trivial group and using distinct primes, all orders after the steps indexed by \(S\) divide \(n\prod_{p\in S}p\) by the direct product order formula. This maintains the prime exclusion hypothesis.
+
+\subsection{Crossing any interval}\label{crossing-any-interval}
+
+Fix \(1\le a<b\). Choose \(N\ge n\) large enough that \(a/(p-1)<b-a\) for \(p>N\). The sum of prime reciprocals diverges, so some finite set \(S\) of primes above \(N\) has \(\sum_{p\in S}1/p>2na\). Starting at \(R=1\), adjoin one group at a time for the primes in \(S\). After the last step
+\[
+ R=\prod_{p\in S}(1+d_p)\ge 1+\sum_{p\in S}d_p>a.
+\]
+At the first crossing of \(a\), the new value is at most \(a+a/(p-1)<b\). Thus some \(G\) satisfies \(a<R(G)<b\).
+
+Given \(0<x<y<1\), use \(a=1/y\) and \(b=1/x\). The closure of the attainable probabilities meets \((x,y)\) at \(1/R(G)\). Equivalently, for sufficiently large finite \(k\) the actual probability on \(G\times C_n^k\) belongs to that interval. The closure therefore contains \((0,1)\) and both endpoints. Every probability is in \([0,1]\), proving equality. ∎
+
+\subsection{References}\label{references}
+
+{[}1{]} V. Chhajer and P. Sharma, \href{https://doi.org/10.1007/s13226-026-01029-y}{Finite groups with mostly involuted cyclic subgroups}, Indian Journal of Pure and Applied Mathematics (2026). Problem wording and page numbers follow the \href{https://arxiv.org/pdf/2508.00681\#page=8}{September 2026 author version, p.~8}.
+
+{[}2{]} I. Lima and M. Garonzi, \href{https://arxiv.org/pdf/1707.07293\#page=6}{On the number of cyclic subgroups of a finite group, Theorem 3 and proof}.
+
+\end{document}
