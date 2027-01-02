@@ -7,6 +7,19 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 
 | ID | Project | Contribution | Materials |
 |:---|:---|:---|:---|
+| M0025 | [The structure of minimal non-LCM p-groups](projects/minimal-non-lcm-groups) | Minimal non-LCM $p$-groups characterized by their Frattini subgroup and element orders | [Paper](projects/minimal-non-lcm-groups/paper/MinimalNonLCM.pdf) · [Proofs](projects/minimal-non-lcm-groups/Solution.lean) · [Source audit](projects/minimal-non-lcm-groups/SOURCES.md) |
+| M0024 | [Density of the proportion of cyclic subgroups of order 1 or n](projects/cyclic-order-density) | For each $n>2$ the proportion of cyclic subgroups of order $1$ or $n$ is dense in $[0,1]$ | [Paper](projects/cyclic-order-density/paper/OrderDensity.pdf) · [Proofs](projects/cyclic-order-density/Solution.lean) · [Source audit](projects/cyclic-order-density/SOURCES.md) |
+| M0023 | [Counting covers of finite Hamiltonian groups by proper subgroups](projects/hamiltonian-subgroup-covers) | Exact formulas for the number of covers by $r$ proper subgroups, for every $r$ | [Paper](projects/hamiltonian-subgroup-covers/paper/HamiltonianCovers.pdf) · [Proofs](projects/hamiltonian-subgroup-covers/Solution.lean) · [Source audit](projects/hamiltonian-subgroup-covers/SOURCES.md) |
+| M0022 | [Cyclic subgroup commutativity degrees of metacyclic groups](projects/metacyclic-cyclic-commutativity) | An explicit divisor sum for every finite metacyclic group | [Paper](projects/metacyclic-cyclic-commutativity/paper/MetacyclicDegrees.pdf) · [Proofs](projects/metacyclic-cyclic-commutativity/Solution.lean) · [Source audit](projects/metacyclic-cyclic-commutativity/SOURCES.md) |
+| M0021 | [Squares of cyclic groups with perfect subgroup order subsets](projects/cyclic-square-psos) | A finite search for each power of two, and the full list $1,6,840$ up to $10^{3000}$ | [Paper](projects/cyclic-square-psos/paper/CyclicSquares.pdf) · [Proofs](projects/cyclic-square-psos/Solution.lean) · [Source audit](projects/cyclic-square-psos/SOURCES.md) |
+| M0020 | [Two intervals covering the poset of subgroup classes](projects/two-conjugacy-intervals) | A permutation criterion for two intervals to cover all conjugacy classes of subgroups | [Paper](projects/two-conjugacy-intervals/paper/TwoIntervals.pdf) · [Proofs](projects/two-conjugacy-intervals/Solution.lean) · [Source audit](projects/two-conjugacy-intervals/SOURCES.md) |
+| M0019 | [Posets of subgroup exponents](projects/exponent-class-posets) | Criteria for the exponent classes of subgroups to form a poset or a lattice, with a sharp bound | [Paper](projects/exponent-class-posets/paper/ExponentPosets.pdf) · [Proofs](projects/exponent-class-posets/Solution.lean) · [Source audit](projects/exponent-class-posets/SOURCES.md) |
+| M0018 | [Breaking points among centralizers of normal subgroups](projects/normal-centralizer-breaks) | A path test for all groups and a numerical test for finite groups | [Paper](projects/normal-centralizer-breaks/paper/NormalBreaks.pdf) · [Proofs](projects/normal-centralizer-breaks/Solution.lean) · [Source audit](projects/normal-centralizer-breaks/SOURCES.md) |
+| M0017 | [Orders of proper normal subgroups in arithmetic progression](projects/normal-order-progressions) | A classification of finite groups whose proper normal subgroup orders form an arithmetic progression | [Paper](projects/normal-order-progressions/paper/NormalProgressions.pdf) · [Proofs](projects/normal-order-progressions/Solution.lean) · [Source audit](projects/normal-order-progressions/SOURCES.md) |
+| M0016 | [Characteristic subgroup lattices of direct products](projects/characteristic-product-lattices) | A criterion for the characteristic subgroup lattice of $H\times K$ to factor, including abstract isomorphisms | [Paper](projects/characteristic-product-lattices/paper/CharacteristicProducts.pdf) · [Proofs](projects/characteristic-product-lattices/Solution.lean) · [Source audit](projects/characteristic-product-lattices/SOURCES.md) |
+| M0015 | [Prime-power orders with exactly two Chermak–Delgado measures](projects/two-chermak-delgado-measures) | Groups of order $p^n$ with exactly two Chermak–Delgado measures exist exactly for odd $n$ | [Paper](projects/two-chermak-delgado-measures/paper/TwoMeasures.pdf) · [Proofs](projects/two-chermak-delgado-measures/Solution.lean) · [Source audit](projects/two-chermak-delgado-measures/SOURCES.md) |
+| M0014 | [Every rational number in (0,1] is a cyclicity degree](projects/rational-cyclicity-degrees) | Every rational number in $(0,1]$ is the fraction of cyclic subgroups of some finite group | [Paper](projects/rational-cyclicity-degrees/paper/RationalCyclicity.pdf) · [Proofs](projects/rational-cyclicity-degrees/Solution.lean) · [Source audit](projects/rational-cyclicity-degrees/SOURCES.md) |
+| M0013 | [The smallest nonabelian group with a complete integral](projects/complete-integrals) | $A_4$ is the unique nonabelian finite group of least order with a complete integral | [Paper](projects/complete-integrals/paper/CompleteIntegral.pdf) · [Proofs](projects/complete-integrals/Solution.lean) · [Source audit](projects/complete-integrals/SOURCES.md) |
 | M0012 | [Two relative subgroup degrees](projects/two-degree-obstructions) | Three necessary conditions in Lean. The full classification is a written draft | [Paper](projects/two-degree-obstructions/paper/Classification.pdf) · [Proofs](projects/two-degree-obstructions/Solution.lean) · [Source audit](projects/two-degree-obstructions/SOURCES.md) |
 | M0011 | [Relative cyclic subgroup degrees](projects/cyclic-relative-gap) | No finite group has exactly two relative cyclic subgroup commutativity degrees | [Paper](projects/cyclic-relative-gap/paper/CyclicGap.pdf) · [Proofs](projects/cyclic-relative-gap/Solution.lean) · [Source audit](projects/cyclic-relative-gap/SOURCES.md) |
 | M0010 | [Relative subgroup degrees](projects/nilpotent-relative-degrees) | A finite nilpotent group cannot have exactly two relative subgroup commutativity degrees | [Paper](projects/nilpotent-relative-degrees/paper/TwoDegrees.pdf) · [Proofs](projects/nilpotent-relative-degrees/Solution.lean) · [Source audit](projects/nilpotent-relative-degrees/SOURCES.md) |
@@ -19,6 +32,84 @@ A collection of mathematical results with reproducible Lean 4 proofs. Each entry
 | M0003 | [Factorizations of finite p-groups](projects/prime-power-factorizations) | Conjecture 6 proved with a unique maximizer and bounds at fixed factor orders | [Paper](projects/prime-power-factorizations/paper/Factorizations.pdf) · [Proofs](projects/prime-power-factorizations/Solution.lean) · [Verification](verification/M0003.json) |
 | M0002 | [Subgroup diamonds](projects/subgroup-diamonds) | Two strict-decrease conjectures disproved by the same pair of groups | [Paper](projects/subgroup-diamonds/paper/Diamonds.pdf) · [Proofs](projects/subgroup-diamonds/Solution.lean) · [Verification](verification/M0002.json) |
 | M0001 | [Erdős #1151 · Chebyshev interpolation](projects/erdos-1151-chebyshev-nodes) | Formalization of three known obstructions | [Statements](projects/erdos-1151-chebyshev-nodes/README.md#statements) · [Proofs](projects/erdos-1151-chebyshev-nodes/Solution.lean) · [Verification](verification/M0001.json) |
+
+## M0025 · The structure of minimal non-LCM p-groups
+
+A finite group is an LCM-group when $o(x^ky)$ divides $\operatorname{lcm}(o(x^k),o(y))$ for all $x,y$ and $k$. Lazorec asks for the structure of a $p$-group that is not LCM although all its proper subgroups are.
+
+**The Frattini subgroup and the orders on maximal subgroups decide it.** The Frattini quotient has order $p^2$, and the Frattini subgroup is LCM of exponent $p^k$ with $k\ge1$. Outside it, each maximal subgroup has a single element order, $p^k$ or $p^{k+1}$. At least two have the lower order and at least one has the higher. These conditions are also sufficient, and $k$ is unique. See the [Lean proof](projects/minimal-non-lcm-groups/Solution.lean) and the [source audit](projects/minimal-non-lcm-groups/SOURCES.md).
+
+## M0024 · Density of the proportion of cyclic subgroups of order 1 or n
+
+Fix $n>2$. Chhajer and Sharma ask whether the proportion of cyclic subgroups of order $1$ or $n$ is dense in $[0,1]$ as the finite group varies.
+
+**Yes, for every $n>2$.** Taking products with a large power of a cyclic group of order $n$ leads to a limit that is multiplicative over suitable affine groups. Each new prime changes the limit by a small factor, and the sum of reciprocal primes diverges, so every interval is reached. See the [Lean proof](projects/cyclic-order-density/Solution.lean) and the [source audit](projects/cyclic-order-density/SOURCES.md).
+
+## M0023 · Counting covers of finite Hamiltonian groups by proper subgroups
+
+Tărnăuceanu asks for the number of ways to write a finite Hamiltonian group as a union of $r$ proper subgroups, for arbitrary $r\ge 3$. Covers are unordered sets of distinct subgroups, and redundant members are allowed.
+
+**For each $r$, a fixed finite table gives the count for all such groups.** The input consists of the cyclic factors, the group order and the number of subgroups. A first reduction bounds the exponent of each cyclic $p$-factor by $\lfloor (r-2)/(p-1)\rfloor$. The second formula counts families by their members of small index. See the [Lean proof](projects/hamiltonian-subgroup-covers/Solution.lean) and the [source audit](projects/hamiltonian-subgroup-covers/SOURCES.md).
+
+## M0022 · Cyclic subgroup commutativity degrees of metacyclic groups
+
+The cyclic subgroup commutativity degree is the probability that two uniformly chosen cyclic subgroups permute. Tărnăuceanu and Lazorec ask for an explicit computation for ZM-groups or, more generally, arbitrary finite metacyclic groups.
+
+**A weighted double sum evaluates it in general.** For a cyclic normal subgroup of order $m$ with cyclic quotient of order $n$, each sum has $m\tau(n)$ rows. Each pair of rows is tested using a commutator and a few powers and element orders. Nonsplit extensions are included, and no subgroup enumeration is needed. See the [Lean proof](projects/metacyclic-cyclic-commutativity/Solution.lean) and the [source audit](projects/metacyclic-cyclic-commutativity/SOURCES.md).
+
+## M0021 · Squares of cyclic groups with perfect subgroup order subsets
+
+A finite group has perfect subgroup order subsets when, for each order of a subgroup, the number of subgroups of that order divides the group order. Tărnăuceanu asks for all positive $n$ such that $\mathbb Z_n\times\mathbb Z_n$ has this property.
+
+**A terminating search gives all solutions with each exact power of two.** There is no bound on $n$ or its prime factors in the input. Up to $10^{3000}$ the solutions are $1$, $6$ and $840$. For each positive $d$, only finitely many solutions are not divisible by $d$. **It remains open whether any further solution exists.** See the [Lean proof](projects/cyclic-square-psos/Solution.lean) and the [source audit](projects/cyclic-square-psos/SOURCES.md).
+
+## M0020 · Two intervals covering the poset of subgroup classes
+
+Order the conjugacy classes of subgroups of a finite group by inclusion of representatives. Tărnăuceanu asks which groups have proper nontrivial subgroups $M,N$ such that every subgroup is conjugate into $M$ or contains a conjugate of $N$.
+
+**A finite permutation test characterizes them.** One may take $M$ maximal of prime-power index $p^a$ and $N$ of order $p$ inside any chosen Sylow $p$-subgroup. The test asks that stabilizers of certain sets of cosets fix a coset of $M$. The same stabilizers recover exactly the maximal subgroups containing no conjugate of $N$. See the [Lean proof](projects/two-conjugacy-intervals/Solution.lean) and the [source audit](projects/two-conjugacy-intervals/SOURCES.md).
+
+## M0019 · Posets of subgroup exponents
+
+Group the subgroups of a finite group by exponent, and order the classes by existence of nested representatives. Tărnăuceanu asks when this relation is a partial order and when it is a lattice.
+
+**Both questions have tests on elements.** The relation is a partial order exactly when a one-step test on adjoining an element of prime-power order succeeds. It is a lattice exactly when the realized exponents are closed under gcd and every divisibility among them has nested witnesses. Transitivity is automatic when the exponent has at most four prime factors with multiplicity. A group of exponent $180$ shows that this bound is sharp. See the [Lean proof](projects/exponent-class-posets/Solution.lean) and the [source audit](projects/exponent-class-posets/SOURCES.md).
+
+## M0018 · Breaking points among centralizers of normal subgroups
+
+Tărnăuceanu asks which groups have a breaking point among the centralizers of normal subgroups: one strictly between the center and the group that is comparable with every other such centralizer.
+
+**A test on elements decides the question for every group.** Join $x$ to $y$ when some element commutes with all conjugates of $y$ but not with all conjugates of $x$. A breaking point exists exactly when some noncentral $x$ commutes with all conjugates of everything reachable from it. For finite groups, the multiset of the numbers $d(x)$ of elements commuting with every conjugate of $x$ already determines all the breaking points. See the [Lean proof](projects/normal-centralizer-breaks/Solution.lean) and the [source audit](projects/normal-centralizer-breaks/SOURCES.md).
+
+## M0017 · Orders of proper normal subgroups in arithmetic progression
+
+Tărnăuceanu asks which finite groups have the orders of their proper normal subgroups in arithmetic progression. The trivial subgroup counts when proper, and progressions with one or two terms qualify.
+
+**There are at most three terms.** A nontrivial finite group qualifies exactly when any two distinct intermediate normal subgroups are complementary direct factors, and intermediate orders $a<b$ satisfy $b=2a-1$. So the groups are simple, have a unique intermediate normal subgroup, or are products of two simple groups whose orders are equal or satisfy this relation. See the [Lean proof](projects/normal-order-progressions/Solution.lean) and the [source audit](projects/normal-order-progressions/SOURCES.md).
+
+## M0016 · Characteristic subgroup lattices of direct products
+
+Let $H,K$ be finite groups with no common nontrivial direct factor. Tărnăuceanu asks for the lattice of characteristic subgroups of $H\times K$ and when it is isomorphic to the product of the two characteristic subgroup lattices.
+
+**Two conditions are necessary and sufficient.** Every homomorphism from either factor to the center of the other is trivial, and no nontrivial section fixed by all automorphisms of $H$ is isomorphic to one fixed by all automorphisms of $K$. Any abstract lattice isomorphism already forces the map $(A,B)\mapsto A\times B$ to be one. The paper also describes the whole lattice by Goursat data and block homomorphisms. See the [Lean proof](projects/characteristic-product-lattices/Solution.lean) and the [source audit](projects/characteristic-product-lattices/SOURCES.md).
+
+## M0015 · Prime-power orders with exactly two Chermak–Delgado measures
+
+The Chermak–Delgado measure of a subgroup $H\le G$ is $|H|\,|C_G(H)|$. Tărnăuceanu asks for which primes $p$ and positive integers $n$ some group of order $p^n$ has exactly two values of this measure.
+
+**Exactly when $n$ is odd, for every prime.** For even exponents, take an abelian subgroup maximal subject to missing a central element of order $p$. The quotient of its centralizer has a single subgroup of order $p$, and the two-value condition forces its order to be $p$ or $p^3$. Heisenberg-type groups realize every odd exponent. See the [Lean proof](projects/two-chermak-delgado-measures/Solution.lean) and the [source audit](projects/two-chermak-delgado-measures/SOURCES.md).
+
+## M0014 · Every rational number in (0,1] is a cyclicity degree
+
+The cyclicity degree of a finite group is the proportion of its subgroups that are cyclic. Tărnăuceanu and Tóth ask whether every rational number in $(0,1]$ occurs, and whether the values are dense in $[0,1]$.
+
+**Every rational value occurs.** The groups are semidirect products of cyclic groups, with a second factor of coprime order when needed. Primes in an arithmetic progression make the divisor sum large enough, a lifting argument adjusts the number of divisors, and a last prime comes from Dirichlet's theorem. Density follows from exact attainment. See the [Lean proof](projects/rational-cyclicity-degrees/Solution.lean) and the [source audit](projects/rational-cyclicity-degrees/SOURCES.md).
+
+## M0013 · The smallest nonabelian group with a complete integral
+
+Fasolă and Tărnăuceanu call a finite group $H$ a complete integral of $G$ when $H'\cong G$ and the subgroups of $G$ are, up to isomorphism, exactly the derived subgroups of subgroups of $H$. They ask whether $A_4$ is the smallest nonabelian group with one.
+
+**Yes, and it is the only one of order twelve.** If $H'$ is nonabelian, no subgroup of $H$ has a cyclic derived subgroup of index two in $H'$. This excludes every nonabelian group with a cyclic subgroup of index two, including $Q_8$, with no bound on the order of $H$. All nonabelian groups of order below twelve have such a subgroup. $S_4$ is a complete integral of $A_4$. See the [Lean proof](projects/complete-integrals/Solution.lean) and the [source audit](projects/complete-integrals/SOURCES.md).
 
 ## M0012 · Necessary conditions for two relative subgroup degrees
 
