@@ -1,0 +1,218 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Squares of cyclic groups with perfect subgroup order subsets},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Squares of cyclic groups with perfect subgroup order subsets}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{Statement and answer}\label{statement-and-answer}
+
+The \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%2094.pdf\#page=3}{2017 Addendum, §3, p.19} of M. Tărnăuceanu asks for all positive n such that the number of subgroups of each occurring order in Cₙ × Cₙ divides n². We give a recursive parametrization by one nonnegative integer a. Each parameter produces a finite set, computed without any size cutoff on n.~Distinct parameters give disjoint sets. The first terms of their union in increasing order are 1, 6 and 840. Any further term exceeds \(10^{3000}\) and is divisible by \(2^{256}\). For every positive integer d, we can also list all terms not divisible by d by running only finitely many parameters. Whether there are further terms at all remains undecided here.
+
+Write σ for the sum of positive divisors. Put
+
+\begin{verbatim}
+B(p,e) = lcm(1, 1+p, 1+p+p², …, 1+p+…+p^e).
+\end{verbatim}
+
+\textbf{Theorem 1.} All answers are obtained as follows. For each a ≥ 0 start at
+
+\begin{verbatim}
+(k, l, m, D) = (2a, 2, 2^a, B(2,a)).
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Output m whenever D divides m². Even if there was no output, continue when k \textgreater{} 0.
+\item
+  Reduce m²/D to lowest terms U/V. For each divisor d of U with p=d−1 prime and p\textgreater l, keep p if V=1 or p is no larger than the least prime divisor of V.
+\item
+  For each such p take all positive e with e+1 \textless{} \(2^{k+1}\) for which \(2^{k+1}\) does not divide B(p,e). For each choice continue separately at
+
+\begin{verbatim}
+(k−1, p, mp^e, D B(p,e)).
+\end{verbatim}
+\end{enumerate}
+
+No bound on the largest prime or on m is supplied. The algorithm terminates for each a because every branch has length at most 2a and there are only finitely many choices at every step. In particular this gives finiteness at every fixed 2-adic valuation. The output predicate on two recursively maintained integers requires no factoring of the output m or enumeration of subgroups.
+
+\subsection{The counting formula}\label{the-counting-formula}
+
+The rank-two formula is known, see \href{https://arxiv.org/pdf/1312.1485\#page=6}{Tóth, Corollary 4.4} and the references there. Here are details of the version used in the proof.
+
+Let C be cyclic of order n.~A subgroup of C × C projects onto A in the first coordinate and meets the second factor in B. Its order is \textbar A\textbar\textbar B\textbar. For given A,B its remaining data are precisely a homomorphism A → C/B, taking x to yB when (x,y) is in the subgroup. Independence of the lift follows by taking a quotient of two pairs. Conversely taking the full inverse image of the graph recovers the subgroup. The number for \textbar A\textbar=s, \textbar B\textbar=t with both dividing n is gcd(s,n/t) since subgroups of each size are unique and the image of a generator may be any element killed by s.
+
+Fix a subgroup size j. Write j=uℓ, n=vℓ with (u,v)=1. Since j divides n², u divides ℓ. Write ℓ=um. For st=j, s,t dividing n, we have j dividing sn and tn, so u divides both s and t. The possibilities are precisely s=ui, t=um/i for i dividing m. Each gives gcd(ui,vi)=i subgroups. Their sum is σ(m). Every m dividing n occurs by taking j=m. Thus exactly the desired condition is
+
+\begin{verbatim}
+L(n) = lcm_{m|n} σ(m)  dividing  n².
+\end{verbatim}
+
+This equivalence alone follows directly from known counts. \href{https://oeis.org/A069934}{OEIS A069934} records L. It is multiplicative because for coprime factors the divisor sums range over all products from the two lists and taking their lcm adds the two maxima at each prime. Hence L(\(p^e\))=B(p,e).
+
+\subsection{Proof of Theorem 1}\label{proof-of-theorem-1}
+
+By increasing prime order, every state has D=L(m) and m has exact 2-adic valuation a. Therefore every output qualifies. Conversely fix any qualifying n=\(2^a\) r with r odd. At a prefix consider the unused factor R=n/m. Maintain the assertions that its primes exceed l, that D L(R) divides m² R², and that \(2^{k+1}\) does not divide L(R). They hold at the start by coprimality and the valuation of n². If R=1 then m is output.
+
+Otherwise write R=\(p^e\) S with p its least prime and p not dividing S. Cancel gcd(m²,D). Then V L(R) divides U R². Since (U,V)=1, V divides R². Thus the restriction involving the least prime of V holds. Also p+1 divides B(p,e), hence divides U R². Every prime factor of p+1 is smaller than p since p is odd. So p+1 divides U.
+
+For odd p, if \(2^j\) ≤ e+1 then \(2^j\) divides B(p,e). Indeed the geometric sum of length \(2^j\) factors as the product of 1+\(p^{2^i}\) for 0 ≤ i \textless{} j. All j factors are even. Since L(R)=B(p,e)L(S), k cannot be zero, and the exponent tests of step 3 hold. Further, \(2^k\) cannot divide L(S) because B(p,e) is even. This proves the assertions for the next state with R replaced by S. Hence a branch outputs n.~Its increasing prime sequence and exponents are unique by factorization.
+
+\textbf{Corollary.} To list the answers failing d\textbar n, write d=\(2^b\) u with u odd. It suffices to run a \textless{} max(b, φ(u²)) and discard outputs divisible by d.~Indeed for all larger a, the sum σ(\(2^{\varphi (u^{2})-1}\))=2\^{}φ(u²)−1 divides n² and is a multiple of u² by Euler's theorem. Thus u divides n, as does \(2^b\).
+
+\subsection{A certified initial segment}\label{a-certified-initial-segment}
+
+\textbf{Theorem 2.} For 1 ≤ n ≤ \(10^{3000}\) the complete list is 1,6,840.
+
+If a=v₂(n) and i ≤ a, every prime p dividing \(2^{i+1}\)−1 divides n, by the divisor sum condition. For distinct odd primes so forced, their product d divides n, so \(\sigma(d)=\prod(p+1)\) divides n². Consequently the sum of the indicated weights w with \(2^w\) dividing p+1 can never exceed 2a. Each row below uses p dividing \(2^{i+1}\)−1. The last column accumulates the weights.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+i & p & w & Total \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 3 & 2 & 2 \\
+2 & 7 & 3 & 5 \\
+3 & 5 & 1 & 6 \\
+4 & 31 & 5 & 11 \\
+6 & 127 & 7 & 18 \\
+9 & 11 & 2 & 20 \\
+10 & 23 & 3 & 23 \\
+12 & \(2^{13}\)−1 & 13 & 36 \\
+16 & \(2^{17}\)−1 & 17 & 53 \\
+18 & \(2^{19}\)−1 & 19 & 72 \\
+22 & 47 & 4 & 76 \\
+30 & \(2^{31}\)−1 & 31 & 107 \\
+36 & 223 & 5 & 112 \\
+38 & 79 & 4 & 116 \\
+42 & 431 & 4 & 120 \\
+60 & \(2^{61}\)−1 & 61 & 181 \\
+88 & \(2^{89}\)−1 & 89 & 270 \\
+106 & \(2^{107}\)−1 & 107 & 377 \\
+126 & \(2^{127}\)−1 & 127 & 504 \\
+190 & 383 & 7 & 511 \\
+\end{longtable}
+}
+
+Starting with the row i=4 when a ≥ 4, each successive row forces a to be at least the next i by rounding the total divided by two upwards. This yields a ≥ 256. Primality of the large Mersenne numbers is checked by the Lucas--Lehmer test. The recurrence for B gives B(2,256) \textgreater{} \(10^{6000}\) by direct integer arithmetic, verified by kernel reduction. This number divides n², proving the exclusion.
+
+At a=2 the first two rows already give a contradiction. At a=0,1,3 the corresponding initial products d=1,3,105 exhaust 2a. No other odd prime can divide n since its contribution is at least one. No p in d occurs twice, for σ(p²) would force a further prime. For p=3,5,7 one can take 13,31,19 respectively. The resulting integers 1,6,840 qualify since their L values are respectively 1,12,20160, dividing their squares. This completes the proof.
+
+The companion \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/cyclic-square-psos/README.md}{source guide} identifies the Lean results and checks. The \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/cyclic-square-psos/SOURCES.md}{literature record} describes the limits of the search. Priority is unconfirmed.
+
+\end{document}

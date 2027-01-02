@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "Squares of cyclic groups with perfect subgroup order subsets"
+  description: >-
+    A finite group has perfect subgroup order subsets if the number of subgroups of each
+    occurring order divides the group order. For the square of a cyclic group of order
+    n, a terminating search parametrized by the exact power of two dividing n outputs
+    all solutions, with no size bound on n. The only solutions up to 10^3000 are 1, 6
+    and 840. For each positive d, only finitely many solutions are not divisible by d.
+    Whether the full set of solutions is finite remains open.
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR", "math.NT"]
+  msc2020: ["20D60", "20K01", "11A25"]
+sources:
+  - title: "Squares of cyclic groups with perfect subgroup order subsets"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/cyclic-square-psos/paper/CyclicSquares.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/CyclicSquares.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Addendum to “On finite groups with perfect subgroup order subsets”"
+    type: paper
+    authors: ["Marius Tărnăuceanu"]
+    id: "https://www.math.uaic.ro/~martar/pdf/articole/articol%2094.pdf#page=3"
+    relationship: background
+    note: >-
+      Poses the question. Section 3, page 19, Int. J. Open Problems Compt. Math. 10(3)
+      (2017), 17–19. The reduction to lcm of sigma(d) over d | n divides n^2 follows
+      from known subgroup counts, see Tóth, Corollary 4.4
+      (https://arxiv.org/pdf/1312.1485#page=6) and OEIS A069934
+      (https://oeis.org/A069934).
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    This is a parametrization by finite searches. It does not decide whether there is a
+    solution beyond 840, and the search can be impractical for large powers of two. The
+    initial segment is proved by forced divisibility and kernel arithmetic. Priority
+    remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    This is a parametrization by finite searches. It does not decide whether there is a
+    solution beyond 840, and the search can be impractical for large powers of two. The
+    initial segment is proved by forced divisibility and kernel arithmetic.
+alignment:
+  namespace: Square
+  statements:
+    - source: "Accompanying manuscript"
+      lean: Square.original
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu (2017), Section 3. The square of the cyclic group of positive order n has perfect subgroup order subsets exactly when n is output by the finite search for some exponent of two."
+    - source: "Accompanying manuscript"
+      lean: Square.initial_segment
+      module: Solution
+      status: proved
+      note: "The only solutions up to 10^3000 are 1, 6 and 840."
+    - source: "Accompanying manuscript"
+      lean: Square.finite_exceptions
+      module: Solution
+      status: proved
+      note: "For each positive d, only finitely many positive solutions fail to be divisible by d. This does not decide whether the set of all solutions is finite."

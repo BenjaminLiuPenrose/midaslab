@@ -1,0 +1,23 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+@Square.original : ∀ {n : ℕ},
+  0 < n → (Square.PSOS (Multiplicative (ZMod n) × Multiplicative (ZMod n)) ↔ ∃ a, n ∈ Square.answers a)
+'Square.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Square.initial_segment : ∀ {n : ℕ},
+  0 < n → n ≤ 10 ^ 3000 → (Square.PSOS (Multiplicative (ZMod n) × Multiplicative (ZMod n)) ↔ n = 1 ∨ n = 6 ∨ n = 840)
+'Square.initial_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Square.finite_exceptions : ∀ {d : ℕ}, 0 < d → {n | 0 < n ∧ Square.Good n ∧ ¬d ∣ n}.Finite
+'Square.finite_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SquareProof.Complete
+replaying SquareProof.Cost
+replaying SquareProof.Counts
+replaying SquareProof.Cutoff
+replaying SquareProof.Force
+replaying SquareProof.Graphs
+replaying SquareProof.Jump
+replaying SquareProof.Layers
+replaying SquareProof.Prefix
+replaying SquareProof.Small
+replaying SquareProof.Tree
+replaying Solution
+Passed 3 axiom checks and 12 kernel replays.
