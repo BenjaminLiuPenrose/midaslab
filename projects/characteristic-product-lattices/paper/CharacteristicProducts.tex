@@ -1,0 +1,188 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Characteristic subgroup lattices of direct products},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Characteristic subgroup lattices of direct products}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\subsection{Problem and answer}\label{problem-and-answer}
+
+Write \(\mathcal C(U)\) for the lattice of characteristic subgroups of a finite group \(U\), ordered by inclusion. \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%2053.pdf\#page=13}{Tărnăuceanu, Problem 4, p.~853} asks for the characteristic lattice of \(H\times K\) when \(H,K\) have no common nontrivial direct factor, and asks when it is isomorphic to \(\mathcal C(H)\times\mathcal C(K)\). Here is a construction of the whole lattice and a separate criterion for the isomorphism. The isomorphism in the question may be any abstract lattice isomorphism.
+
+Call a section \(A/M\) of \(H\) fixed by automorphisms of \(H\) if \(M\trianglelefteq A\le H\) and every automorphism of \(H\) takes each coset of \(M\) in \(A\) onto itself. In particular \(A\) and \(M\) are characteristic in \(H\). Inner automorphisms show that \(A/M\) is abelian.
+
+\textbf{Theorem.} If the finite groups \(H,K\) have no common nontrivial direct factor, the required lattice isomorphism exists exactly under the following two conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every homomorphism \(H\to Z(K)\) and every homomorphism \(K\to Z(H)\) is trivial.
+\item
+  There are no isomorphic nontrivial sections of the two groups fixed by their respective automorphism groups.
+\end{enumerate}
+
+Whenever the lattices are isomorphic, the map \((A,B)\mapsto A\times B\) is an isomorphism. This last implication holds for arbitrary finite \(H,K\).
+
+The second test can use just sections of common prime order. Indeed a common fixed nontrivial finite abelian quotient has a quotient of prime order, and pulling back its kernel gives fixed sections on both sides. The proof and formal statement below use arbitrary common sections.
+
+\subsection{Constructing the lattice}\label{constructing-the-lattice}
+
+For any finite \(H,K\), list the data
+\[
+ A\le H,\quad B\le K,\quad M\trianglelefteq A,\quad N\trianglelefteq B,\quad
+ \theta:A/M\xrightarrow{\sim}B/N.
+\]
+Form the set
+\[
+ S=\{(x,y)\in A\times B:\theta(xM)=yN\}.
+\]
+These are subgroups, and Goursat's lemma says that every subgroup occurs. Use four homomorphisms
+\(a:H\to H,\ b:K\to H,\ c:H\to K,\ d:K\to K\).
+Keep quadruples for which the two images in each row commute elementwise, and
+\[
+ a(x)b(y)=1,\quad c(x)d(y)=1\quad\Longrightarrow\quad x=y=1.
+\]
+The notation on the right means each variable is its own group's identity. Retain a set \(S\) exactly if, for every such quadruple and every \((x,y)\in S\),
+\[
+ (a(x)b(y),c(x)d(y))\in S.
+\]
+Order the resulting sets by inclusion. This is the requested lattice, including when one or both factors are trivial. The meet is intersection. The join is the smallest retained set containing both, equivalently the subgroup they generate.
+
+To verify the construction, the row conditions give a homomorphism with the displayed coordinate formula. Its kernel is trivial, so finiteness makes it an automorphism. Conversely restricting an automorphism to the two factors and projecting supplies exactly such a quadruple, because the factors commute. Thus the retention test is both necessary and sufficient. This part implements the approach suggested in the question. It uses no classification of automorphisms.
+
+\subsection{Why the abstract isomorphism forces the natural one}\label{why-the-abstract-isomorphism-forces-the-natural-one}
+
+First consider a complementary pair \(X,Y\) in \(\mathcal C(G)\) for \(G=H\times K\). Intersection and subgroup join preserve characteristicity, so \(X\cap Y=1\) and \(XY=G\). Both subgroups are normal, hence they commute. We can identify \(G\) with \(X\times Y\).
+
+For either coordinate projection \(r:G\to G\) that replaces one coordinate by the identity, \(r(x)\) commutes with \(y\) whenever \(x\) commutes with \(y\). Thus for \(x\in X\), the \(Y\)-component of \(r(x)\) lies in \(Z(Y)\). This defines a homomorphism \(f:X\to Z(Y)\). It is trivial, since otherwise the automorphism \((x,y)\mapsto(x,f(x)y)\) in the internal coordinates would move \(X\). It follows that \(r(X)\le X\), and likewise \(r(Y)\le Y\). In particular both subgroups split along the original factors. This step applies to complementary pairs without any requirement that they induce lattice product decompositions.
+
+Let \(P(X)\) be the pair of coordinate intersections of a characteristic subgroup \(X\), viewed as subgroups of \(H,K\). They are characteristic by applying automorphisms separately. The preceding paragraph gives an injection
+\[
+ (X,Y)\longmapsto(P(X),P(Y))
+\]
+from ordered complementary pairs in \(\mathcal C(G)\) to those in \(\mathcal C(H)\times\mathcal C(K)\). Indeed the intersections in each coordinate are trivial between the two entries, and the products in each coordinate are full. The split subgroups are recovered as products.
+
+An abstract lattice isomorphism preserves complementary pairs. Finiteness forces this injection to be onto. Apply surjectivity to \(((H,1),(1,K))\). The split property proves that the two coordinate factors themselves are characteristic. Consequently all automorphisms are diagonal, acting by separate automorphisms of \(H\) and \(K\). All products of characteristic subgroups are now characteristic. The product map is an order embedding, and equality of the two lattice sizes makes it surjective. Conversely, if all automorphisms are diagonal and every characteristic subgroup splits, the product map has inverse \(P\).
+
+\subsection{Deciding diagonality from the factors}\label{deciding-diagonality-from-the-factors}
+
+Diagonal automorphisms alone imply condition 1, by considering shears in either direction as above. Conversely assume condition 1. Fix any automorphism \(e\) of \(G\) and write \(e(x,1)=(u,v)\). The two elements \(e(x,1),e(1,y)\) commute for every \(y\), hence so do \((1,v)\) and \(e(1,y)\). In particular the second coordinate of \(e^{-1}(1,v)\) is central in \(K\). As a function of \(x\) it is a homomorphism, so it vanishes by condition 1. We have proved that
+\[
+ e(b,1)=(1,v)\quad\text{for some } b\in H.
+\]
+Define \(A\) and \(A'\) as the kernels on \(H\) of the first and second coordinates of \(e(x,1)\), respectively. They are normal with trivial intersection. The displayed identity puts \(b\) in \(A\) and \(b^{-1}x\) in \(A'\), so \(H=A\times A'\) internally. The same argument on \(K\) for \(e^{-1}\) gives a direct factor \(B\) consisting of the \(y\) with \(e^{-1}(1,y)\in H\times1\). Restriction of \(e\) identifies \(A\) with \(B\). By hypothesis these are trivial, so \(v=1\). Reversing the roles gives preservation of both axes. Finiteness now gives diagonality.
+
+\subsection{Deciding splitting}\label{deciding-splitting}
+
+In a characteristic subgroup \(S\) described by Goursat data, every \(x\in A\) has a partner \(y\in B\) and conversely. Applying an automorphism of \(H\) alone to \((x,y)\) leaves the second coset unchanged. Injectivity of \(\theta\) forces the first coset to be unchanged too. The other factor works the same way. Thus the two sections are fixed. If condition 2 holds they are trivial, and \(S=A\times B\).
+
+Conversely, suppose all automorphisms are diagonal and condition 2 fails. For a pair of isomorphic nontrivial fixed sections, choose an isomorphism \(\theta\). The corresponding \(S\) is characteristic by diagonality, but is not a product since \(x\) can be chosen outside \(M\), has a partner, and \((x,1)\notin S\). This proves the criterion.
+
+\subsection{Scope}\label{scope}
+
+For arbitrary finite groups the same proof gives a test by replacing condition 1 with the requirement that all the retained homomorphism quadruples above have trivial off-diagonal entries. The no-common-factor hypothesis is only needed in the simplification to condition 1. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/characteristic-product-lattices/SOURCES.md}{source record} for the relationship to prior results. Priority is unconfirmed.
+
+M. Tărnăuceanu, \emph{Some combinatorial aspects of finite Hamiltonian groups}, Bull. Iranian Math. Soc. 39 (2013), 841--854.
+
+\end{document}
