@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "Every rational number in (0,1] is a cyclicity degree"
+  description: >-
+    The cyclicity degree of a finite group is the proportion of its subgroups that are
+    cyclic. Every rational number in (0,1] is the cyclicity degree of some finite group.
+    Consequently every point of [0,1] is a limit of such values. The density statement
+    was already known. Exact attainment answers a question of Tărnăuceanu and Tóth
+    (2015).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR", "math.NT"]
+  msc2020: ["20D60", "20E07", "11N13"]
+sources:
+  - title: "Every rational number in (0,1] is a cyclicity degree"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/rational-cyclicity-degrees/paper/RationalCyclicity.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/RationalCyclicity.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Cyclicity degrees of finite groups"
+    type: paper
+    authors: ["Marius Tărnăuceanu", "László Tóth"]
+    id: "https://doi.org/10.1007/s10474-015-0480-2"
+    relationship: background
+    note: >-
+      Poses the question. Section 5, page 503. Author version
+      https://www.math.uaic.ro/~martar/pdf/articole/articol%2072.pdf#page=15. Density
+      was proved earlier, for example in Lazorec, Corollary 3.3
+      (https://arxiv.org/pdf/2405.04141#page=11). The subgroup count for these
+      semidirect products specializes Theorem 3.4.1 of the source.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    Density is included as a consequence and is not new. The proof uses the prime number
+    theorem in arithmetic progressions and Dirichlet's theorem from Mathlib and its
+    dependencies. Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    Density is included as a consequence and is not new. The proof uses the prime number
+    theorem in arithmetic progressions and Dirichlet's theorem from Mathlib and its
+    dependencies.
+alignment:
+  namespace: CycReal
+  statements:
+    - source: "Accompanying manuscript"
+      lean: CycReal.fraction
+      module: Solution
+      status: proved
+      note: "Every reduced fraction strictly between zero and one is the cyclicity degree of a finite group, stated by cross multiplication."
+    - source: "Accompanying manuscript"
+      lean: CycReal.rational
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu and Tóth (2015), Section 5. Every rational number in (0,1] is the cyclicity degree of a finite group."
+    - source: "Accompanying manuscript"
+      lean: CycReal.density
+      module: Solution
+      status: proved
+      note: "Every point of the unit interval is a limit of cyclicity degrees. This was known before and follows here from exact attainment."
