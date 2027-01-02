@@ -1,0 +1,95 @@
+version: "v0.4"
+project:
+  name: "Counting covers of finite Hamiltonian groups by proper subgroups"
+  description: >-
+    For a finite group in which every subgroup is normal, in particular for every finite
+    Hamiltonian group, exact formulas give the number of sets of r distinct proper
+    subgroups whose union is the group. One formula uses a finite table depending only
+    on r, together with epimorphism counts and the total number of proper subgroups.
+    Another reduces the exponents of the cyclic factors to bounds depending on r. The
+    table multiplicities are computed from the cyclic factors. This gives a counting
+    formula for a problem of Tărnăuceanu (2013).
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR", "math.CO"]
+  msc2020: ["20D60", "20D30", "05A15"]
+sources:
+  - title: "Counting covers of finite Hamiltonian groups by proper subgroups"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/hamiltonian-subgroup-covers/paper/HamiltonianCovers.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/HamiltonianCovers.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Some combinatorial aspects of finite Hamiltonian groups"
+    type: paper
+    authors: ["Marius Tărnăuceanu"]
+    id: "https://bims.iranjournals.ir/article_446.html"
+    relationship: background
+    note: >-
+      Poses the question. Problem 1, page 852. Author version
+      https://www.math.uaic.ro/~martar/pdf/articole/articol%2053.pdf#page=12. The
+      index bound for covers and the power bound are close to results of Tomkinson,
+      Lettl and Sun (https://arxiv.org/abs/math/0411144) and Sambale
+      (https://arxiv.org/pdf/2609.09052#page=2).
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The table is finite and depends only on r, but it is extremely large. The result is
+    structural and not intended for computation at large r. Related general facts on
+    covers may give a shorter route to a signed bounded-quotient formula, as discussed
+    in the source audit. Known formulas for the total number of subgroups are cited and
+    not formalized. Priority remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The table is finite and depends only on r, but it is extremely large. The result is
+    structural and not intended for computation at large r. Related general facts on
+    covers may give a shorter route to a signed bounded-quotient formula, as discussed
+    in the source audit. Known formulas for the total number of subgroups are cited and
+    not formalized.
+alignment:
+  namespace: SubCovers
+  statements:
+    - source: "Accompanying manuscript"
+      lean: SubCovers.original
+      module: Solution
+      status: proved
+      note: "Tărnăuceanu (2013), Problem 1. For every finite group with all subgroups normal, in particular every finite Hamiltonian group, the number of covers by r proper subgroups is given by the finite table for r and the number of proper subgroups."
+    - source: "Accompanying manuscript"
+      lean: SubCovers.power_formula
+      module: Solution
+      status: proved
+      note: "The count reduces to the quotient by forced G r, whose cyclic factors have exponents bounded in terms of r."
+    - source: "Accompanying manuscript"
+      lean: SubCovers.compressed
+      module: Solution
+      status: proved
+      note: "The count computed on a quotient Q from a decomposition of Q into a base group and cyclic factors. The kernel must lie in forced G r."
