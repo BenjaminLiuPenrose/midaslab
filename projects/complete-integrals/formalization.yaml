@@ -1,0 +1,96 @@
+version: "v0.4"
+project:
+  name: "The smallest nonabelian group with a complete integral"
+  description: >-
+    A finite group H is a complete integral of G when its derived subgroup is isomorphic
+    to G and the subgroups of G are, up to isomorphism, exactly the derived subgroups of
+    subgroups of H. The least order of a nonabelian finite group with a finite complete
+    integral is twelve. The alternating group on four letters, with the symmetric group
+    as integral, is the only example of that order. There is no bound on the order of
+    the integral. The full classification of groups with complete integrals is outside
+    this result.
+  authors: ["Benjamin Liu"]
+  license: Apache-2.0
+  responsible_maintainers: ["Benjamin Liu"]
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D25", "20D60", "20E07"]
+sources:
+  - title: "The smallest nonabelian group with a complete integral"
+    type: paper
+    authors: ["Benjamin Liu"]
+    id: "https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/complete-integrals/paper/CompleteIntegral.pdf"
+    relationship: formalizes
+    note: >-
+      The accompanying manuscript, paper/CompleteIntegral.pdf, gives the written proof of the
+      compared statements.
+    license: Apache-2.0
+  - title: "Completely realizable groups"
+    type: paper
+    authors: ["Georgiana Fasolă", "Marius Tărnăuceanu"]
+    id: "https://doi.org/10.1142/S0219498824501639"
+    relationship: background
+    note: >-
+      Poses the question. Remark on page 6 of the author version,
+      https://www.math.uaic.ro/~martar/pdf/articole/articol%20127.pdf#page=6. The
+      source paper exhibits S_4 as an integral of A_4 and reports a computer search
+      for Q_8 up to order 500.
+    license: unknown
+    author_endorsement: not-contacted
+status:
+  scope: >-
+    The source's broader Problem 1, the classification of all completely realizable
+    groups, is not addressed. Commutators are formed inside the ambient group, and the
+    three isomorphism conditions are stated independently as in the source. Priority
+    remains unconfirmed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6.3"]
+      tool_setup: >-
+        Agents searched the public literature, developed the arguments, wrote the paper and
+        Lean code, and reviewed the proofs and sources.
+    - method: agent
+      framework: Claude Code
+      models: ["Claude Opus 5.6"]
+      tool_setup: >-
+        Agents prepared the statement file, metadata and package layout, rebuilt the proofs
+        and repeated the axiom checks and kernel replays.
+  notes: "Benjamin Liu directed the research. AI agents developed the proof, formalization and manuscript."
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agents reviewed the written proof, the Lean statements and the prior work. Their
+    notes are in checks/review.md. No external peer review is claimed.
+fidelity:
+  divergences: >-
+    The source's broader Problem 1, the classification of all completely realizable
+    groups, is not addressed. Commutators are formed inside the ambient group, and the
+    three isomorphism conditions are stated independently as in the source.
+alignment:
+  namespace: IntegralTest
+  statements:
+    - source: "Accompanying manuscript"
+      lean: IntegralTest.sym_complete
+      module: Solution
+      status: proved
+      note: "The symmetric group on four letters is a complete integral of the alternating group."
+    - source: "Accompanying manuscript"
+      lean: IntegralTest.lower_bound
+      module: Solution
+      status: proved
+      note: "A finite nonabelian group with a finite complete integral has order at least twelve. There is no bound on the order of the integral."
+    - source: "Accompanying manuscript"
+      lean: IntegralTest.smallest
+      module: Solution
+      status: proved
+      note: "The alternating group on four letters is a smallest nonabelian finite group with a complete integral, as conjectured by Fasolă and Tărnăuceanu."
+    - source: "Accompanying manuscript"
+      lean: IntegralTest.equality_case
+      module: Solution
+      status: proved
+      note: "At order twelve the alternating group is the only nonabelian example up to isomorphism."

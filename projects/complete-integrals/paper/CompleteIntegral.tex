@@ -1,0 +1,130 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{newunicodechar,amssymb}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{ⁿ}{\ensuremath{^{n}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{₀}{\ensuremath{_{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{₃}{\ensuremath{_{3}}}
+\newunicodechar{₄}{\ensuremath{_{4}}}
+\newunicodechar{₅}{\ensuremath{_{5}}}
+\newunicodechar{₆}{\ensuremath{_{6}}}
+\newunicodechar{₇}{\ensuremath{_{7}}}
+\newunicodechar{₈}{\ensuremath{_{8}}}
+\newunicodechar{ₙ}{\ensuremath{_{n}}}
+\newunicodechar{ₚ}{\ensuremath{_{p}}}
+\newunicodechar{×}{\ensuremath{\times }}
+\newunicodechar{Ω}{\ensuremath{\Omega }}
+\newunicodechar{π}{\ensuremath{\pi }}
+\newunicodechar{σ}{\ensuremath{\sigma }}
+\newunicodechar{τ}{\ensuremath{\tau }}
+\newunicodechar{φ}{\ensuremath{\varphi }}
+\newunicodechar{ω}{\ensuremath{\omega }}
+\newunicodechar{ℓ}{\ensuremath{\ell }}
+\newunicodechar{→}{\ensuremath{\to }}
+\newunicodechar{↦}{\ensuremath{\mapsto }}
+\newunicodechar{∈}{\ensuremath{\in }}
+\newunicodechar{∎}{\ensuremath{\square }}
+\newunicodechar{∏}{\ensuremath{\prod }}
+\newunicodechar{∑}{\ensuremath{\sum }}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap }}
+\newunicodechar{≅}{\ensuremath{\cong }}
+\newunicodechar{≠}{\ensuremath{\neq }}
+\newunicodechar{≡}{\ensuremath{\equiv }}
+\newunicodechar{≤}{\ensuremath{\le }}
+\newunicodechar{≥}{\ensuremath{\ge }}
+\newunicodechar{⊆}{\ensuremath{\subseteq }}
+\newunicodechar{⟨}{\ensuremath{\langle }}
+\newunicodechar{⟩}{\ensuremath{\rangle }}
+\newunicodechar{·}{\ensuremath{\cdot }}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The smallest nonabelian group with a complete integral},
+  pdfauthor={Benjamin Liu},
+  colorlinks=true,
+  linkcolor={teal},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={teal},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The smallest nonabelian group with a complete integral}
+\author{Benjamin Liu}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+The \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/complete-integrals/SOURCES.md}{original question and search record} concern minimum order among nonabelian finite groups. A complete integral of G is a finite H with \(H'\) ≅ G such that the isomorphism types of subgroups of G are precisely those of the derived groups of subgroups of H.
+
+\textbf{Theorem.} The least order of a nonabelian finite group admitting a complete integral is twelve, attained precisely by A₄ up to isomorphism. This answers the remark on p.~6 of Fasolă and Tărnăuceanu, \href{https://www.math.uaic.ro/~martar/pdf/articole/articol\%20127.pdf\#page=6}{Completely realizable groups}, J. Algebra Appl. 23 (2024), 2450163. We do not address their full classification Problem 1.
+
+\textbf{Lemma.} Suppose D = \(H'\) is nonabelian. No K ≤ H has X = \(K'\) cyclic of index two in D.
+
+Indeed K normalizes X, as does D by index two. Thus N = \(N_H\)(X) contains K and D. As H/D is abelian, N is normal in H, so \(N'\) is normal in H too. We have X ≤ \(N'\) ≤ D. If \(N'\) = X then X is normal in H and N = H, contradicting the index. Thus \(N'\) = D by multiplicativity of index. But conjugation on X sends N to the abelian group Aut(X) (automorphisms are power maps, which commute). Its kernel contains \(N'\). Consequently X is central in D, and D/X is cyclic. Writing elements as powers of a single lift times central elements shows D abelian, a contradiction.
+
+\textbf{Application.} If G has a cyclic subgroup of index two, completeness would produce K with \(K'\) cyclic of the same order as that subgroup. Since \(K'\) lies in \(H'\) and \textbar{}\(H'\)\textbar{} = \textbar G\textbar, the lemma excludes every nonabelian such G. In particular this covers Q₈ without a bound on \textbar H\textbar.
+
+Every nonabelian group of order below twelve has order 6, 8 or 10, since groups of prime or prime-square order are abelian. At orders 6 and 10 Cauchy's theorem supplies a cyclic subgroup of index two. At order 8 some element has square different from one, since otherwise inversion is the identity and reverses products. This element must have order four by Lagrange and noncyclicity.
+
+\textbf{Attainment.} We verify the witness S₄ from the source. Use the usual facts that \textbar A₄\textbar{} = 12 and \(A_{4}'\) is the normal Klein four group V. For the latter, the quotient by V has order three, and \(A_{4}'\) is nontrivial by noncommutativity and invariant under conjugation, which permutes the three nonidentity double transpositions transitively.
+
+For involutions x,y, the group they generate has derived group generated by c = {[}x,y{]} = (xy)². Indeed both generators invert c, so its cyclic subgroup is normal, and the quotient by this subgroup has commuting generators. In S₄ take x = (01). For y = (02)(13) the product is a four-cycle, so c has order two. For y = (12) the product is a three-cycle, so c has order three.
+
+Sign gives \(S_{4}'\) ≤ A₄. Since \(S_{4}'\) contains V and an element of order three, its order is divisible by twelve, proving equality. By Lagrange the only possible orders of U ≤ A₄ are 1, 2, 3, 4, 6, 12. Order six would give an abelian quotient of order two and hence V ≤ U, impossible. A subgroup of order four equals V since V is a normal Sylow subgroup. Thus U occurs up to isomorphism as a derived subgroup, using the trivial group, the two pairs above for the prime cases, A₄ or S₄. Conversely \(K'\) ≤ \(S_{4}'\) = A₄ for every K ≤ S₄.
+
+\textbf{Equality.} Let G have order twelve and let x have order three. If P = ⟨x⟩ is normal, conjugation on P has kernel of index dividing two, since \textbar Aut(P)\textbar{} = 2. The kernel has even order and contains an involution y. Then yx has order six because the factors commute and have coprime orders. The lemma therefore excludes nonabelian G in this case. Otherwise the action on the four left cosets of P is faithful. Its kernel is normal in G and contained in P, so is trivial by primality and nonnormality. The resulting subgroup of S₄ has index two and equals A₄, since its quotient is abelian and \textbar{}\(S_{4}'\)\textbar{} = 12. This proves the theorem.
+
+The Lean statement uses ambient commutator subgroups {[}K,K{]}. Their canonical identification with the derived subgroup internal to K is mathlib's \texttt{Subgroup.map\_subtype\_commutator}, via the injective inclusion. Isomorphisms for distinct subgroups are independent, as in the definition. The formalization uses mathlib's Klein four and index-two theorems. See \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/complete-integrals/Solution.lean}{Solution.lean} and the \href{https://github.com/BenjaminLiuPenrose/midaslab/blob/main/projects/complete-integrals/Verification.log}{verification log}.
+
+\end{document}

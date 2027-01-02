@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IntegralTest.sym_complete",
+    "IntegralTest.lower_bound",
+    "IntegralTest.smallest",
+    "IntegralTest.equality_case"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
